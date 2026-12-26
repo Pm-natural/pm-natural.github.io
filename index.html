@@ -142,6 +142,9 @@
   label{display:block;font-weight:500;color:var(--vino);margin-bottom:6px}
   #nombre{width:100%;font:inherit;padding:12px 18px;border-radius:999px;border:1px solid var(--fuerte);background:var(--fondo);color:var(--texto)}
   #nombre::placeholder{color:var(--fuerte)}
+  #nombre:focus{outline:2px solid var(--fuerte);outline-offset:2px}
+  /* evita el amarillo del autocompletado del navegador */
+  #nombre:-webkit-autofill,#nombre:-webkit-autofill:hover,#nombre:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px var(--fondo) inset;-webkit-text-fill-color:var(--texto);caret-color:var(--texto);transition:background-color 9999s}
   #nombre[aria-invalid="true"]{border:2px solid #8b0020}
   #errorNombre{color:#8b0020;font-weight:500;font-size:.9rem;min-height:1.4em;margin-top:4px}
   .quitar,.quitar:hover{background:none;border:0;padding:4px 0 0;font-size:.72rem;color:var(--fuerte);text-decoration:underline;text-underline-offset:3px}
@@ -366,7 +369,7 @@
   <div class="total"><span>Total</span><span id="total"></span></div>
   <div>
     <label for="nombre">Tu nombre (obligatorio)</label>
-    <input id="nombre" type="text" autocomplete="name" maxlength="60" required aria-describedby="errorNombre" placeholder="Escribe tu nombre">
+    <input id="nombre" type="text" autocomplete="off" maxlength="60" required aria-describedby="errorNombre" placeholder="Escribe tu nombre">
     <p id="errorNombre" role="alert"></p>
   </div>
   <button id="pedir">Enviar pedido por WhatsApp</button>
@@ -398,7 +401,12 @@ const $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 let estado = "";
 const dinero = n => MONEDA + n.toFixed(2);
+// el carrito se guarda en este navegador para que no se borre al recargar
 const carrito = {};
+try {
+  for (const [id, n] of Object.entries(JSON.parse(localStorage.getItem("pm_carrito")) || {}))
+    if (Number.isInteger(n) && n > 0) carrito[id] = n;
+} catch {}
 
 // Dibujos de ejemplo (reemplazar por fotos reales)
 const FORMAS = {
@@ -428,6 +436,7 @@ const lineas = () => PRODUCTOS.filter(p => carrito[p.id]).map(p => ({...p, n: ca
 const total = () => lineas().reduce((s, l) => s + l.precio * l.n, 0);
 
 function pintarCarrito(){
+  try { localStorage.setItem("pm_carrito", JSON.stringify(carrito)); } catch {}
   $("items").innerHTML = lineas().map(l => `
     <div class="item">
       <div>${esc(l.nombre)}<br><small>${dinero(l.precio * l.n)}</small><br><button class="quitar" data-quitar="${l.id}" aria-label="Eliminar ${esc(l.nombre)}">Eliminar</button></div>
@@ -499,8 +508,6 @@ document.addEventListener("click", e => {
       `*Total: ${dinero(total())}*`,
       "",
       `Mi nombre: ${nombre}`,
-      "Dirección de entrega:",
-      "Forma de pago preferida:",
       "",
       "¡Gracias!"
     ].join("\n");
