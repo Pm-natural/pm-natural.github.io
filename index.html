@@ -7,8 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --fondo:#fbe0e7; --suave:#f8d3dd; --medio:#f2bfce; --rosa:#d97e9b;
-    --fuerte:#9c4a67; --vino:#5e2540; --texto:#3d2430; --linea:#e9aebf;
+    --fondo:#f0b8c9; --suave:#ebaabd; --medio:#e398af; --rosa:#c4617f;
+    --fuerte:#83304f; --vino:#4f1c34; --texto:#2f1621; --linea:#d98aa3;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -138,6 +138,16 @@
   .cant button{padding:0;width:30px;height:30px}
   .total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:500}
 
+  label{display:block;font-weight:500;color:var(--vino);margin-bottom:6px}
+  #nombre{width:100%;font:inherit;padding:12px 18px;border-radius:999px;border:1px solid var(--fuerte);background:var(--fondo);color:var(--texto)}
+  #nombre::placeholder{color:var(--fuerte)}
+  #nombre[aria-invalid="true"]{border:2px solid #8b0020}
+  #errorNombre{color:#8b0020;font-weight:500;font-size:.9rem;min-height:1.4em;margin-top:4px}
+  .quitar,.quitar:hover{background:none;border:0;padding:4px 0 0;font-size:.72rem;color:var(--fuerte);text-decoration:underline;text-underline-offset:3px}
+  #vaciar{align-self:flex-end;padding:8px 18px}
+  #vaciar[hidden]{display:none}
+  .foto img{width:100%;height:100%;object-fit:cover}
+  .completa[hidden]{display:none}
   @media(max-width:900px){
     nav{display:none}
     .dos{grid-template-columns:1fr}
@@ -297,25 +307,40 @@
 <aside id="carrito" aria-label="Carrito de compras">
   <div class="pie"><h3>Tu carrito</h3><button id="cerrar">Cerrar</button></div>
   <div id="items"></div>
+  <button id="vaciar" class="borde">Vaciar carrito</button>
   <div class="total"><span>Total</span><span id="total"></span></div>
+  <div>
+    <label for="nombre">Tu nombre (obligatorio)</label>
+    <input id="nombre" type="text" autocomplete="name" maxlength="60" required aria-describedby="errorNombre" placeholder="Escribe tu nombre">
+    <p id="errorNombre" role="alert"></p>
+  </div>
   <button id="pedir">Enviar pedido por WhatsApp</button>
 </aside>
 
+<script src="config.js"></script>
 <script>
+// Al cargar o recargar, la página empieza siempre arriba
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash) try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+window.addEventListener("load", () => window.scrollTo({top:0, behavior:"instant"}));
+
 // ===== EDITA AQUÍ =====
 const WHATSAPP = "18296265571"; // código de país + número, solo dígitos
 const MONEDA = "$";
-const PRODUCTOS = [
-  {id:1, nombre:"Champú de Romero",        tipo:"Champú",         precio:12, forma:"botella", desc:"Limpieza suave para el uso diario."},
-  {id:2, nombre:"Acondicionador de Aloe",  tipo:"Acondicionador", precio:12, forma:"botella", desc:"Ayuda a desenredar y suavizar."},
-  {id:3, nombre:"Mascarilla de Karité",    tipo:"Tratamiento",    precio:18, forma:"tarro",   desc:"Nutrición intensa para cabello seco."},
-  {id:4, nombre:"Aceite de Argán",         tipo:"Aceite",         precio:15, forma:"gotero",  desc:"Brillo y suavidad en las puntas."},
+// Ejemplos: solo se muestran mientras config.js no esté conectado a Supabase
+let PRODUCTOS = [
+  {id:1, paso_rutina:1, nombre:"Champú de Romero",        tipo:"Champú",         precio:12, forma:"botella", desc:"Limpieza suave para el uso diario."},
+  {id:2, paso_rutina:2, nombre:"Acondicionador de Aloe",  tipo:"Acondicionador", precio:12, forma:"botella", desc:"Ayuda a desenredar y suavizar."},
+  {id:3, paso_rutina:3, nombre:"Mascarilla de Karité",    tipo:"Tratamiento",    precio:18, forma:"tarro",   desc:"Nutrición intensa para cabello seco."},
+  {id:4, paso_rutina:4, nombre:"Aceite de Argán",         tipo:"Aceite",         precio:15, forma:"gotero",  desc:"Brillo y suavidad en las puntas."},
   {id:5, nombre:"Aceite de Ricino",        tipo:"Aceite",         precio:10, forma:"gotero",  desc:"Para masajes en el cuero cabelludo."},
   {id:6, nombre:"Crema para Peinar de Coco", tipo:"Tratamiento",  precio:14, forma:"tarro",   desc:"Define y controla el frizz."}
 ];
 // ======================
 
 const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+let estado = "";
 const dinero = n => MONEDA + n.toFixed(2);
 const carrito = {};
 
@@ -325,16 +350,17 @@ const FORMAS = {
   tarro:`<rect x="18" y="70" width="84" height="30" rx="8"/><rect x="12" y="100" width="96" height="84" rx="22"/>`,
   gotero:`<rect x="50" y="10" width="20" height="34" rx="10"/><rect x="40" y="42" width="40" height="24" rx="5"/><rect x="28" y="66" width="64" height="118" rx="18"/>`
 };
-const dibujo = f => `<svg width="130" height="200" viewBox="0 0 120 195" fill="#fbe0e7" stroke="#9c4a67" stroke-width="1.8" aria-hidden="true">${FORMAS[f]}
-  <text x="60" y="145" text-anchor="middle" font-family="Georgia" font-size="19" fill="#9c4a67" stroke="none">P.M</text></svg>`;
-const FONDOS = ["#f2bfce", "#f8d3dd", "#e9aebf"];
+const dibujo = f => `<svg width="130" height="200" viewBox="0 0 120 195" fill="#f0b8c9" stroke="#83304f" stroke-width="1.8" aria-hidden="true">${FORMAS[f]}
+  <text x="60" y="145" text-anchor="middle" font-family="Georgia" font-size="19" fill="#83304f" stroke="none">P.M</text></svg>`;
+const FORMA_DE = {Aceite:"gotero", Tratamiento:"tarro"};
+const FONDOS = ["#e398af", "#ebaabd", "#d98aa3"];
 
 function pintarCatalogo(filtro = "Todos"){
-  $("catalogo").innerHTML = PRODUCTOS.filter(p => filtro === "Todos" || p.tipo === filtro).map(p => `
+  $("catalogo").innerHTML = estado ? `<p>${estado}</p>` : PRODUCTOS.filter(p => filtro === "Todos" || p.tipo === filtro).map(p => `
     <article class="card">
-      <div class="foto" style="background:${FONDOS[p.id % 3]}"><span class="marca">${p.tipo}</span>${dibujo(p.forma)}</div>
+      <div class="foto" style="background:${FONDOS[p.id % 3]}"><span class="marca">${esc(p.tipo)}</span>${p.foto_url ? `<img src="${esc(p.foto_url)}" alt="${esc(p.nombre)}">` : dibujo(p.forma || FORMA_DE[p.tipo] || "botella")}</div>
       <div class="info">
-        <h3>${p.nombre}</h3><p>${p.desc}</p>
+        <h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
         <div class="pie"><span class="precio">${dinero(p.precio)}</span><button data-add="${p.id}">Agregar</button></div>
       </div>
     </article>`).join("");
@@ -348,24 +374,51 @@ const total = () => lineas().reduce((s, l) => s + l.precio * l.n, 0);
 function pintarCarrito(){
   $("items").innerHTML = lineas().map(l => `
     <div class="item">
-      <div>${l.nombre}<br><small>${dinero(l.precio * l.n)}</small></div>
+      <div>${esc(l.nombre)}<br><small>${dinero(l.precio * l.n)}</small><br><button class="quitar" data-quitar="${l.id}" aria-label="Eliminar ${esc(l.nombre)}">Eliminar</button></div>
       <div class="cant"><button data-menos="${l.id}" aria-label="Quitar uno">−</button> ${l.n}
       <button data-add="${l.id}" aria-label="Agregar uno">+</button></div>
     </div>`).join("") || "<p>Tu carrito está vacío.</p>";
   $("contador").textContent = lineas().reduce((s, l) => s + l.n, 0);
   $("total").textContent = dinero(total());
+  $("vaciar").hidden = !lineas().length;
 }
 
-// Producto de cada paso de la rutina (ids de PRODUCTOS)
-const RUTINA = [1, 2, 3, 4].map(id => PRODUCTOS.find(p => p.id === id));
-RUTINA.forEach((p, i) => document.querySelector(`[data-paso="${i + 1}"]`).innerHTML =
-  `<strong>${p.nombre}</strong><button data-add="${p.id}">Agregar · ${dinero(p.precio)}</button>`);
-$("precioRutina").textContent = dinero(RUTINA.reduce((s, p) => s + p.precio, 0));
+// Producto de cada paso de la rutina
+let RUTINA = [];
+function pintarRutina(){
+  RUTINA = [];
+  for (let paso = 1; paso <= 4; paso++){
+    const p = PRODUCTOS.find(x => x.paso_rutina === paso);
+    document.querySelector(`[data-paso="${paso}"]`).innerHTML = p
+      ? `<strong>${esc(p.nombre)}</strong><button data-add="${p.id}">Agregar · ${dinero(p.precio)}</button>` : "";
+    if (p) RUTINA.push(p);
+  }
+  $("precioRutina").textContent = dinero(RUTINA.reduce((s, p) => s + p.precio, 0));
+  document.querySelector(".completa").hidden = !RUTINA.length;
+  $("rutinaCompleta").textContent = `Agregar ${RUTINA.length === 1 ? "el producto" : `los ${RUTINA.length} productos`}`;
+}
+
+async function cargarProductos(){
+  if (typeof SUPABASE_URL === "undefined" || !SUPABASE_URL) return;   // sin conectar: ejemplos
+  PRODUCTOS = []; estado = "Cargando productos…";
+  pintarCatalogo(); pintarRutina();
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/productos?select=*&activo=is.true&order=id`, {headers: {apikey: SUPABASE_KEY}});
+    if (!r.ok) throw new Error(r.status);
+    PRODUCTOS = (await r.json()).map(p => ({...p, precio: Number(p.precio), desc: p.descripcion}));
+    estado = "";
+  } catch {
+    estado = "No pudimos cargar los productos. Recarga la página en un momento.";
+  }
+  pintarCatalogo(); pintarRutina(); pintarCarrito();
+}
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
-  const {add, menos, filtro, ir} = b.dataset;
+  const {add, menos, filtro, ir, quitar} = b.dataset;
+  if (quitar){ delete carrito[quitar]; pintarCarrito(); }
+  if (b.id === "vaciar"){ Object.keys(carrito).forEach(id => delete carrito[id]); pintarCarrito(); }
   if (add){ carrito[add] = (carrito[add] || 0) + 1; pintarCarrito(); }
   if (menos){ if (--carrito[menos] <= 0) delete carrito[menos]; pintarCarrito(); }
   if (filtro) pintarCatalogo(filtro);
@@ -375,6 +428,12 @@ document.addEventListener("click", e => {
   if (b.id === "cerrar") $("carrito").classList.remove("abierto");
   if (b.id === "pedir"){
     if (!lineas().length) return alert("Agrega al menos un producto.");
+    const nombre = $("nombre").value.trim();
+    if (!nombre){
+      $("errorNombre").textContent = "Escribe tu nombre para enviar el pedido.";
+      $("nombre").setAttribute("aria-invalid", "true");
+      return $("nombre").focus();
+    }
     const texto = [
       "¡Hola, P.M Natural! 🌸",
       "Quiero hacer este pedido:",
@@ -383,7 +442,7 @@ document.addEventListener("click", e => {
       "",
       `*Total: ${dinero(total())}*`,
       "",
-      "Mi nombre:",
+      `Mi nombre: ${nombre}`,
       "Dirección de entrega:",
       "Forma de pago preferida:",
       "",
@@ -392,11 +451,14 @@ document.addEventListener("click", e => {
     window.open(`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(texto)}`, "_blank");
   }
 });
+$("nombre").addEventListener("input", () => { $("errorNombre").textContent = ""; $("nombre").removeAttribute("aria-invalid"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("carrito").classList.remove("abierto"); });
 
 $("anio").textContent = new Date().getFullYear();
 pintarCatalogo();
+pintarRutina();
 pintarCarrito();
+cargarProductos();
 </script>
 </body>
 </html>
