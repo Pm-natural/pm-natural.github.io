@@ -118,7 +118,7 @@
         <div><span>Pedidos</span><b id="nTotal">0</b></div>
         <div><span>Pendientes</span><b id="nPendientes">0</b></div>
         <div><span>Vendidos</span><b id="nVendidos">0</b></div>
-        <div><span>Total vendido</span><b id="dinVendido">$0.00</b></div>
+        <div><span>Total vendido</span><b id="dinVendido">RD$0.00</b></div>
       </div>
       <div class="caja">
         <div class="filtros">
@@ -138,7 +138,7 @@
       <h2 id="titulo">Nuevo producto</h2>
       <label>Nombre<input id="nombre" required maxlength="80"></label>
       <label>Categoría<select id="tipo"><option>Champú</option><option>Acondicionador</option><option>Tratamiento</option><option>Aceite</option></select></label>
-      <label>Precio<input id="precio" type="number" min="0" step="0.01" required></label>
+      <label>Precio (RD$)<input id="precio" type="number" min="0" step="0.01" required></label>
       <label>Descripción<textarea id="descripcion" rows="2" maxlength="200"></textarea></label>
       <label>Foto (JPG, PNG o WebP, máximo 3 MB)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
       <label>Paso de la rutina<select id="paso"><option value="">Ninguno</option><option value="1">1 · Limpia</option><option value="2">2 · Suaviza</option><option value="3">3 · Nutre</option><option value="4">4 · Sella</option></select></label>
@@ -194,13 +194,13 @@ async function cargar(){
   productos = await api("/rest/v1/productos?select=*&order=id");
   $("lista").innerHTML = productos.map(p => `
     <div class="producto fila">
-      <div>${p.foto_url ? `<img src="${esc(p.foto_url)}" alt="">` : ""}<strong>${esc(p.nombre)}</strong> · $${Number(p.precio).toFixed(2)} · ${esc(p.tipo)}${p.activo ? "" : " · (oculto)"}</div>
+      <div>${p.foto_url ? `<img src="${esc(p.foto_url)}" alt="">` : ""}<strong>${esc(p.nombre)}</strong> · ${dinero(p.precio)} · ${esc(p.tipo)}${p.activo ? "" : " · (oculto)"}</div>
       <div><button type="button" data-editar="${p.id}">Editar</button> <button type="button" class="borde" data-borrar="${p.id}">Eliminar</button></div>
     </div>`).join("") || "<p>Todavía no hay productos.</p>";
 }
 
 const ESTADOS = {pendiente: "Pendiente", vendido: "Sí, vendido", "no vendido": "No se vendió"};
-const dinero = n => "$" + Number(n).toFixed(2);
+const dinero = n => "RD$" + Number(n).toFixed(2);
 let pedidos = [];
 
 async function cargarPedidos(){
