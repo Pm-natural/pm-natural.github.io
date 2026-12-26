@@ -141,6 +141,7 @@
       <label>Categoría<select id="tipo"><option>Champú</option><option>Acondicionador</option><option>Tratamiento</option><option>Aceite</option></select></label>
       <label>Precio (RD$)<input id="precio" type="number" min="0" step="0.01" required></label>
       <label>Descripción<textarea id="descripcion" rows="2" maxlength="200"></textarea></label>
+      <label>Ingredientes (se ven en “Ver detalle”)<textarea id="ingredientes" rows="3" maxlength="1000"></textarea></label>
       <label>Foto (JPG, PNG o WebP, máximo 3 MB)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
       <label>Paso de la rutina<select id="paso"><option value="">Ninguno</option><option value="1">1 · Limpia</option><option value="2">2 · Suaviza</option><option value="3">3 · Nutre</option><option value="4">4 · Sella</option></select></label>
       <label class="casilla"><input id="activo" type="checkbox" checked> Visible en la tienda</label>
@@ -299,7 +300,7 @@ $("ficha").addEventListener("submit", async e => {
     aviso("Guardando…");
     const datos = {
       nombre: $("nombre").value.trim(), tipo: $("tipo").value, precio: Number($("precio").value),
-      descripcion: $("descripcion").value.trim(), activo: $("activo").checked,
+      descripcion: $("descripcion").value.trim(), ingredientes: $("ingredientes").value.trim(), activo: $("activo").checked,
       paso_rutina: $("paso").value ? Number($("paso").value) : null
     };
     if (productos.some(p => datos.paso_rutina && p.paso_rutina === datos.paso_rutina && p.id !== editando))
@@ -321,7 +322,7 @@ $("lista").addEventListener("click", async e => {
   if (editar){
     limpiar(); editando = p.id;
     $("titulo").textContent = "Editando: " + p.nombre;
-    for (const c of ["nombre", "tipo", "precio", "descripcion"]) $(c).value = p[c];
+    for (const c of ["nombre", "tipo", "precio", "descripcion", "ingredientes"]) $(c).value = p[c];
     $("paso").value = p.paso_rutina ?? "";
     $("activo").checked = p.activo;
     $("ficha").scrollIntoView({behavior: "smooth"});

@@ -43,3 +43,6 @@ insert into public.productos (nombre, tipo, precio, descripcion, paso_rutina) va
   ('Aceite de Argán',          'Aceite',         15, 'Brillo y suavidad en las puntas.',     4),
   ('Aceite de Ricino',         'Aceite',         10, 'Para masajes en el cuero cabelludo.',  null),
   ('Crema para Peinar de Coco','Tratamiento',    14, 'Define y controla el frizz.',          null);
+
+-- Ingredientes de cada producto (se muestran en "Ver detalle")
+alter table public.productos add column if not exists ingredientes text not null default '' check (char_length(ingredientes) <= 1000);

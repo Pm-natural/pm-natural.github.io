@@ -212,8 +212,20 @@
   aside{border-radius:36px 0 0 36px}
   aside h3{font-size:2.4rem}
   @media(max-width:480px){aside{border-radius:0}.tipo{border-radius:28px;flex-direction:column;gap:4px;text-align:center}.tipo span{text-align:center}}
+  .card .pie .ver{background:#f8d3de;border:1px solid var(--fuerte);color:var(--fuerte);padding:8px 24px}
+  .card .pie .ver:hover{background:var(--fuerte);color:var(--fondo)}
+  dialog{margin:auto;width:min(420px,92%);max-height:92vh;overflow:auto;scrollbar-width:none;border:1px solid var(--rosa);border-radius:36px;padding:20px;background:linear-gradient(180deg,#f8d3de,#f3bdcd);color:var(--texto);text-align:center}
+  dialog::backdrop{background:rgba(79,28,52,.55)}
+  #detalleCuerpo{display:flex;flex-direction:column;align-items:center;gap:10px}
+  #detalleCuerpo .foto{align-self:stretch;height:200px;flex:none;border-radius:24px;overflow:hidden;margin-top:8px}
+  #detalleCuerpo .foto svg{height:160px}
+  #detalleCuerpo .foto img{width:100%;height:100%;object-fit:cover}
+  #detalleCuerpo h3{font:italic 600 1.9rem "Cormorant Garamond",Georgia,serif;color:var(--vino)}
+  #detalleCuerpo .precio{font-size:1.3rem}
+  #detalleCuerpo .ingredientes{white-space:pre-line}
+  #cerrarDetalle{display:block;margin-left:auto}
   /* los precios usan la misma letra que los botones */
-  .precio,.item small,#total,#precioRutina{font-family:Jost,"Segoe UI",system-ui,sans-serif;font-weight:500;font-style:normal;font-variant-numeric:lining-nums;letter-spacing:.09em;color:var(--fuerte)}
+  .precio,#detalleCuerpo .precio,.item small,#total,#precioRutina{font-family:Jost,"Segoe UI",system-ui,sans-serif;font-weight:500;font-style:normal;font-variant-numeric:lining-nums;letter-spacing:.09em;color:var(--fuerte)}
   /* Página unida: un solo fondo continuo, sin cortes entre secciones */
   html{overflow-x:clip}
   body{overflow-x:clip;background-color:var(--suave);background-image:radial-gradient(ellipse 70% 22% at 10% 25%,#f6cdd9,transparent),radial-gradient(ellipse 70% 22% at 90% 75%,#f6cdd9,transparent);background-size:100% 1400px}
@@ -379,6 +391,11 @@
   </div>
 </footer>
 
+<dialog id="detalle" aria-labelledby="detalleNombre">
+  <button type="button" id="cerrarDetalle" class="borde">Cerrar</button>
+  <div id="detalleCuerpo"></div>
+</dialog>
+
 <aside id="carrito" aria-label="Carrito de compras">
   <div class="pie"><h3>Tu carrito</h3><button id="cerrar">Cerrar</button></div>
   <div id="items"></div>
@@ -442,7 +459,7 @@ function pintarCatalogo(filtro = "Todos"){
       <div class="foto" style="background:${FONDOS[p.id % 3]}"><span class="marca">${esc(p.tipo)}</span>${p.foto_url ? `<img src="${esc(p.foto_url)}" alt="${esc(p.nombre)}">` : dibujo(p.forma || FORMA_DE[p.tipo] || "botella")}</div>
       <div class="info">
         <h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
-        <div class="pie"><span class="precio">${dinero(p.precio)}</span><button data-add="${p.id}">Agregar</button></div>
+        <div class="pie"><span class="precio">${dinero(p.precio)}</span><button data-add="${p.id}">Agregar</button><button type="button" class="ver" data-detalle="${p.id}">Ver detalle</button></div>
       </div>
     </article>`).join("");
   $("filtros").innerHTML = ["Todos", ...new Set(PRODUCTOS.map(p => p.tipo))]
@@ -451,6 +468,24 @@ function pintarCatalogo(filtro = "Todos"){
 
 const lineas = () => PRODUCTOS.filter(p => carrito[p.id]).map(p => ({...p, n: carrito[p.id]}));
 const total = () => lineas().reduce((s, l) => s + l.precio * l.n, 0);
+
+function verDetalle(id){
+  const p = PRODUCTOS.find(x => x.id == id);
+  if (!p) return;
+  const paso = document.querySelectorAll(".paso")[p.paso_rutina - 1];
+  $("detalleCuerpo").innerHTML = `
+    <div class="foto" style="background:${FONDOS[p.id % 3]}">${p.foto_url ? `<img src="${esc(p.foto_url)}" alt="${esc(p.nombre)}">` : dibujo(p.forma || FORMA_DE[p.tipo] || "botella")}</div>
+    <span class="etiqueta">${esc(p.tipo)}</span>
+    <h3 id="detalleNombre">${esc(p.nombre)}</h3>
+    <p>${esc(p.desc)}</p>
+    ${p.ingredientes ? `<p class="ingredientes"><strong>Ingredientes:</strong> ${esc(p.ingredientes)}</p>` : ""}
+    ${paso ? `<p><strong>Cómo usarlo:</strong> ${esc(paso.querySelector("p").textContent)} (${esc(paso.querySelector(".momento").textContent.toLowerCase())})</p>` : ""}
+    <span class="precio">${dinero(p.precio)}</span>
+    <button type="button" data-add="${p.id}">Agregar al carrito</button>`;
+  $("detalle").showModal();
+}
+// tocar fuera de la ventana la cierra
+$("detalle").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
 function pintarCarrito(){
   try { localStorage.setItem("pm_carrito", JSON.stringify(carrito)); } catch {}
@@ -499,11 +534,13 @@ document.addEventListener("click", e => {
   // tocar cualquier parte de la tarjeta equivale a pulsar su botón Agregar
   const b = e.target.closest("button") || e.target.closest(".card, .paso")?.querySelector("[data-add]");
   if (!b) return;
+  if (b.dataset.detalle){ verDetalle(b.dataset.detalle); return; }
+  if (b.id === "cerrarDetalle") $("detalle").close();
   const {add, menos, filtro, ir, quitar} = b.dataset;
   if (quitar){ delete carrito[quitar]; pintarCarrito(); }
   if (b.id === "vaciar"){ Object.keys(carrito).forEach(id => delete carrito[id]); pintarCarrito(); }
   if (add){ carrito[add] = (carrito[add] || 0) + 1; pintarCarrito(); }
-  if (add && b.closest(".card, .paso")){ b.dataset.texto ??= b.textContent; b.textContent = "Agregado ✓"; clearTimeout(b.vuelve); b.vuelve = setTimeout(() => b.textContent = b.dataset.texto, 1200); }
+  if (add && b.closest(".card, .paso, dialog")){ b.dataset.texto ??= b.textContent; b.textContent = "Agregado ✓"; clearTimeout(b.vuelve); b.vuelve = setTimeout(() => b.textContent = b.dataset.texto, 1200); }
   if (menos){ if (--carrito[menos] <= 0) delete carrito[menos]; pintarCarrito(); }
   if (filtro) pintarCatalogo(filtro);
   if (ir){ pintarCatalogo(ir); $("productos").scrollIntoView(); }
