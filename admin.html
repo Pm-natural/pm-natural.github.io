@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Panel · P.M Natural</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   :root{--fondo:#f0b8c9;--suave:#ebaabd;--tarjeta:#f6cdd9;--fuerte:#83304f;--vino:#4f1c34;--texto:#2f1621;--linea:#d98aa3}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -57,6 +57,38 @@
     td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 0;text-align:right}
     td::before{content:attr(data-t);font-weight:500;color:var(--fuerte);text-align:left}
   }
+
+  /* Estilo floral, igual que la tienda */
+  body{position:relative;min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 10% 10%,#f6cdd9,transparent 40%),radial-gradient(circle at 90% 80%,#f6cdd9,transparent 40%),var(--suave)}
+  body::before,body::after{content:"";position:fixed;width:340px;height:340px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2383304f%22%20stroke-width%3D%221%22%20opacity%3D%22.35%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(60%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(120%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(240%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(300%2050%2050)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%228%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;pointer-events:none;z-index:-1}
+  body::before{top:40px;left:-190px}
+  body::after{bottom:-130px;right:-120px}
+  body{z-index:0}
+  header{background:linear-gradient(90deg,var(--vino),#a84a6c,var(--vino));border-radius:0 0 40px 40px;box-shadow:0 10px 24px rgba(131,48,79,.25)}
+  header small::before,header small::after{content:" ❀ "}
+  header h1,h2{font-family:"Great Vibes","Segoe Script",cursive;font-weight:400}
+  header h1{font-size:clamp(2.2rem,6vw,3rem)}
+  h2{font-size:2.4rem;text-align:center}
+  h2::after{content:"❀";display:block;font:normal 1rem sans-serif;color:var(--rosa,#c4617f);margin-bottom:12px}
+  button{border-color:transparent;background:linear-gradient(135deg,#a84a6c,var(--fuerte))}
+  .borde{background:#f8d3de;border-color:var(--fuerte);color:var(--fuerte)}
+  header .borde{background:transparent}
+  .borde:hover{color:var(--fondo);background:var(--vino)}
+  .caja,.resumen div{position:relative;background:linear-gradient(180deg,#f8d3de,#f3bdcd);border:0;box-shadow:0 14px 30px rgba(131,48,79,.18)}
+  .caja::before,.resumen div::before{content:"";position:absolute;inset:7px;border:1px solid #c4617f;pointer-events:none}
+  .caja{border-radius:36px;padding:28px}
+  .caja::before{border-radius:30px}
+  #entrar{border-radius:160px 160px 36px 36px;padding:80px 36px 36px;text-align:center}
+  #entrar::before{border-radius:152px 152px 30px 30px}
+  #entrar::after{content:"❀";position:absolute;top:24px;left:0;right:0;font-size:2.2rem;color:var(--fuerte)}
+  #entrar label,#entrar button,.caja form,.filtros,table,.producto{position:relative;z-index:1}
+  #entrar input{text-align:center}
+  .resumen div{border-radius:80px 80px 24px 24px;padding:24px 14px 18px;text-align:center}
+  .resumen div::before{border-radius:73px 73px 18px 18px}
+  .resumen b{font-style:italic;font-weight:600;font-variant-numeric:lining-nums}
+  input,select,textarea{border-radius:999px;background:#fbe4ea}
+  textarea{border-radius:20px}
+  .enlace,.enlace:hover{background:none}
 </style>
 </head>
 <body>
