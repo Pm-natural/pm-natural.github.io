@@ -437,7 +437,8 @@ let PRODUCTOS = [
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 let estado = "";
-const dinero = n => MONEDA + n.toFixed(2);
+const miles = n => Number(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const dinero = n => MONEDA + miles(n);
 // el carrito se guarda en este navegador para que no se borre al recargar
 const carrito = {};
 try {

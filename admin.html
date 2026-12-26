@@ -143,7 +143,7 @@
       <h2 id="titulo">Nuevo producto</h2>
       <label>Nombre<input id="nombre" required maxlength="80"></label>
       <label>Categoría<select id="tipo"><option>Champú</option><option>Acondicionador</option><option>Tratamiento</option><option>Aceite</option></select></label>
-      <label>Precio (RD$)<input id="precio" type="number" min="0" step="0.01" required></label>
+      <label>Precio (RD$)<input id="precio" type="text" inputmode="decimal" placeholder="Ej: 1,200.00" required></label>
       <label>Descripción<textarea id="descripcion" rows="2" maxlength="200"></textarea></label>
       <label>Ingredientes (se ven en “Ver detalle”)<textarea id="ingredientes" rows="3" maxlength="1000"></textarea></label>
       <label>Foto (JPG, PNG o WebP, máximo 3 MB)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
@@ -206,7 +206,17 @@ async function cargar(){
 }
 
 const ESTADOS = {pendiente: "Pendiente", vendido: "Sí, vendido", "no vendido": "No se vendió"};
-const dinero = n => "RD$" + Number(n).toFixed(2);
+const miles = n => Number(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const dinero = n => "RD$" + miles(n);
+// acepta 1200, 1,200 o 1,200.50; devuelve null si no se entiende (p. ej. "12,50")
+function leerPrecio(texto){
+  const t = texto.replace(/RD\$|\s/gi, "");
+  return /^(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/.test(t) ? Number(t.replaceAll(",", "")) : null;
+}
+$("precio").addEventListener("blur", () => {
+  const n = leerPrecio($("precio").value);
+  if (n !== null) $("precio").value = miles(n);
+});
 let pedidos = [];
 let vistaPedidos = "pedidos"; // "pedidos": solo pendientes · "historial": ya marcados
 
@@ -313,10 +323,11 @@ $("ficha").addEventListener("submit", async e => {
   try {
     aviso("Guardando…");
     const datos = {
-      nombre: $("nombre").value.trim(), tipo: $("tipo").value, precio: Number($("precio").value),
+      nombre: $("nombre").value.trim(), tipo: $("tipo").value, precio: leerPrecio($("precio").value),
       descripcion: $("descripcion").value.trim(), ingredientes: $("ingredientes").value.trim(), activo: $("activo").checked,
       paso_rutina: $("paso").value ? Number($("paso").value) : null
     };
+    if (datos.precio === null) throw new Error("Revisa el precio: escríbelo así, 1200 o 1,200.50.");
     if (productos.some(p => datos.paso_rutina && p.paso_rutina === datos.paso_rutina && p.id !== editando))
       throw new Error("Ese paso de la rutina ya lo tiene otro producto. Quítaselo primero.");
     if ($("foto").files[0]) datos.foto_url = await subirFoto($("foto").files[0]);
@@ -336,7 +347,8 @@ $("lista").addEventListener("click", async e => {
   if (editar){
     limpiar(); editando = p.id;
     $("titulo").textContent = "Editando: " + p.nombre;
-    for (const c of ["nombre", "tipo", "precio", "descripcion", "ingredientes"]) $(c).value = p[c];
+    for (const c of ["nombre", "tipo", "descripcion", "ingredientes"]) $(c).value = p[c];
+    $("precio").value = miles(p.precio);
     $("paso").value = p.paso_rutina ?? "";
     $("activo").checked = p.activo;
     $("ficha").scrollIntoView({behavior: "smooth"});
