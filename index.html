@@ -315,6 +315,7 @@
     <p id="errorNombre" role="alert"></p>
   </div>
   <button id="pedir">Enviar pedido por WhatsApp</button>
+  <small>Al enviar, guardamos tu nombre y tu pedido para atenderte.</small>
 </aside>
 
 <script src="config.js"></script>
@@ -448,6 +449,13 @@ document.addEventListener("click", e => {
       "",
       "¡Gracias!"
     ].join("\n");
+    // Guarda el pedido en el historial del panel (no detiene el envío si falla)
+    if (typeof SUPABASE_URL !== "undefined" && SUPABASE_URL)
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/crear_pedido`, {
+        method: "POST", keepalive: true,
+        headers: {apikey: SUPABASE_KEY, "Content-Type": "application/json"},
+        body: JSON.stringify({p_nombre: nombre, p_items: lineas().map(l => ({id: l.id, n: l.n}))})
+      }).catch(() => {});
     window.open(`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(texto)}`, "_blank");
   }
 });
