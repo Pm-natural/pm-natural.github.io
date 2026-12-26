@@ -90,6 +90,9 @@
   input,select,textarea{border-radius:999px;background:#fbe4ea}
   textarea{border-radius:20px}
   .enlace,.enlace:hover{background:none}
+  .pestanas{flex-wrap:wrap}
+  .filtros:has(select[hidden]){grid-template-columns:1fr auto}
+  @media(max-width:700px){.filtros:has(select[hidden]){grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -110,7 +113,8 @@
 
   <div id="panel" hidden>
     <nav class="pestanas">
-      <button type="button" data-vista="pedidos">Historial de pedidos</button>
+      <button type="button" data-vista="pedidos">Pedidos nuevos</button>
+      <button type="button" data-vista="historial" class="borde">Historial</button>
       <button type="button" data-vista="productos" class="borde">Productos</button>
     </nav>
 
@@ -124,7 +128,7 @@
       <div class="caja">
         <div class="filtros">
           <input id="buscar" type="search" placeholder="Buscar por cliente o producto" aria-label="Buscar">
-          <select id="filtroEstado" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option value="pendiente">Pendientes</option><option value="vendido">Vendidos</option><option value="no vendido">No vendidos</option></select>
+          <select id="filtroEstado" hidden aria-label="Filtrar por estado"><option value="">Vendidos y no vendidos</option><option value="vendido">Vendidos</option><option value="no vendido">No vendidos</option></select>
           <button type="button" id="actualizar" class="borde">Actualizar</button>
         </div>
         <table>
@@ -204,6 +208,7 @@ async function cargar(){
 const ESTADOS = {pendiente: "Pendiente", vendido: "Sí, vendido", "no vendido": "No se vendió"};
 const dinero = n => "RD$" + Number(n).toFixed(2);
 let pedidos = [];
+let vistaPedidos = "pedidos"; // "pedidos": solo pendientes · "historial": ya marcados
 
 async function cargarPedidos(){
   pedidos = await api("/rest/v1/pedidos?select=*&order=creado.desc&limit=1000");
@@ -219,7 +224,9 @@ function pintarPedidos(){
 
   const texto = $("buscar").value.trim().toLowerCase();
   const estado = $("filtroEstado").value;
-  const filas = pedidos.filter(p => (!estado || p.estado === estado) &&
+  const historial = vistaPedidos === "historial";
+  const deEstaVista = pedidos.filter(p => (p.estado !== "pendiente") === historial);
+  const filas = deEstaVista.filter(p => (!estado || p.estado === estado) &&
     (!texto || (p.nombre + " " + p.productos.map(x => x.nombre).join(" ")).toLowerCase().includes(texto)));
   $("pedidos").innerHTML = filas.map(p => `
     <tr>
@@ -231,7 +238,7 @@ function pintarPedidos(){
         <select data-estado="${p.id}" data-v="${esc(p.estado)}" aria-label="¿Se vendió?">${Object.entries(ESTADOS).map(([v, t]) => `<option value="${v}"${v === p.estado ? " selected" : ""}>${t}</option>`).join("")}</select>
         <button type="button" class="enlace" data-quitar="${p.id}">Eliminar</button>
       </div></td>
-    </tr>`).join("") || `<tr><td colspan="5">${pedidos.length ? "Ningún pedido coincide." : "Todavía no hay pedidos."}</td></tr>`;
+    </tr>`).join("") || `<tr><td colspan="5">${deEstaVista.length ? "Ningún pedido coincide." : historial ? "Todavía no hay pedidos en el historial." : "No tienes pedidos pendientes."}</td></tr>`;
 }
 
 $("buscar").addEventListener("input", pintarPedidos);
@@ -245,7 +252,7 @@ $("pedidos").addEventListener("change", async e => {
     const filas = await api("/rest/v1/pedidos?id=eq." + id, enJson("PATCH", {estado: e.target.value}));
     if (!filas.length) throw new Error("No se guardó el cambio.");
     pedidos.find(p => p.id == id).estado = e.target.value;
-    aviso("Pedido actualizado.");
+    aviso(e.target.value === "pendiente" ? "El pedido volvió a Pedidos nuevos." : "Pedido guardado en el Historial.");
   } catch (err){ aviso(err.message); }
   pintarPedidos();
 });
@@ -263,8 +270,15 @@ document.querySelector(".pestanas").addEventListener("click", e => {
   const vista = e.target.dataset.vista;
   if (!vista) return;
   for (const b of e.currentTarget.children) b.classList.toggle("borde", b !== e.target);
-  $("vista-pedidos").hidden = vista !== "pedidos";
+  $("vista-pedidos").hidden = vista === "productos";
   $("vista-productos").hidden = vista !== "productos";
+  if (vista === "productos") return;
+  vistaPedidos = vista;
+  $("filtroEstado").hidden = vista !== "historial";
+  $("filtroEstado").value = "";
+  $("buscar").value = "";
+  aviso("");
+  pintarPedidos();
 });
 
 function limpiar(){
