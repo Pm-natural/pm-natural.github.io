@@ -133,7 +133,12 @@
   aside{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--suave);z-index:20;padding:26px;display:flex;flex-direction:column;gap:16px;transform:translateX(100%);visibility:hidden;transition:.3s}
   aside.abierto{transform:none;visibility:visible;box-shadow:-10px 0 40px rgba(94,37,64,.3)}
   aside h3{font-size:1.8rem}
-  #items{flex:1;overflow:auto}
+  #items{flex:1;overflow:auto;padding-right:12px}
+  /* barra de desplazamiento fina y rosada */
+  #items::-webkit-scrollbar{width:6px}
+  #items::-webkit-scrollbar-track{background:rgba(131,48,79,.14);border-radius:999px}
+  #items::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#a84a6c,var(--fuerte));border-radius:999px}
+  @supports not selector(::-webkit-scrollbar){#items{scrollbar-width:thin;scrollbar-color:var(--fuerte) transparent}}
   .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--linea)}
   .cant{white-space:nowrap}
   .cant button{padding:0;width:30px;height:30px}
@@ -187,6 +192,7 @@
   .card .info h3{font-style:italic;font-weight:600}
   .card .info h3::after{content:"❀";display:block;font:normal .9rem sans-serif;color:var(--rosa)}
   .card .pie{flex-direction:column;position:relative;z-index:1}
+  .card,.paso:has([data-add]){cursor:pointer}
 
   .dos h2,.dos .etiqueta{text-align:center}
   .tipo{background:linear-gradient(180deg,#f8d3de,#f3bdcd);border:1px solid var(--rosa);border-radius:999px;padding:14px 28px;margin-bottom:12px;align-items:center;box-shadow:0 8px 18px rgba(131,48,79,.14)}
@@ -479,12 +485,14 @@ async function cargarProductos(){
 }
 
 document.addEventListener("click", e => {
-  const b = e.target.closest("button");
+  // tocar cualquier parte de la tarjeta equivale a pulsar su botón Agregar
+  const b = e.target.closest("button") || e.target.closest(".card, .paso")?.querySelector("[data-add]");
   if (!b) return;
   const {add, menos, filtro, ir, quitar} = b.dataset;
   if (quitar){ delete carrito[quitar]; pintarCarrito(); }
   if (b.id === "vaciar"){ Object.keys(carrito).forEach(id => delete carrito[id]); pintarCarrito(); }
   if (add){ carrito[add] = (carrito[add] || 0) + 1; pintarCarrito(); }
+  if (add && b.closest(".card, .paso")){ b.dataset.texto ??= b.textContent; b.textContent = "Agregado ✓"; clearTimeout(b.vuelve); b.vuelve = setTimeout(() => b.textContent = b.dataset.texto, 1200); }
   if (menos){ if (--carrito[menos] <= 0) delete carrito[menos]; pintarCarrito(); }
   if (filtro) pintarCatalogo(filtro);
   if (ir){ pintarCatalogo(ir); $("productos").scrollIntoView(); }
