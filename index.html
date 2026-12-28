@@ -307,15 +307,19 @@
   #entrada.frase p{opacity:1;filter:none;transform:translateY(-50%);transition:opacity .9s .35s,filter .9s .35s,transform 1.4s .35s cubic-bezier(.2,.8,.2,1)}
   #entrada span{position:absolute;right:18px;top:16px;font-size:.78rem;letter-spacing:.06em;color:var(--vino);background:rgba(248,211,222,.7);border-radius:999px;padding:5px 14px}
   #entrada.fuera{opacity:0;transition:opacity .7s ease;pointer-events:none}
-  .sonidos{position:absolute;left:0;right:0;bottom:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 14px}
-  .sonidos button{border:1px solid #f8d3de;background:rgba(79,28,52,.55);color:#fbe4ea}
+  #entrada.lista{animation:none}
+  #entrada em{position:absolute;left:50%;top:74%;transform:translateX(-50%);white-space:nowrap;font:400 1rem Jost,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fbe4ea;border:1px solid #f8d3de;border-radius:999px;padding:13px 30px;opacity:0;pointer-events:none;transition:opacity .4s}
+  #entrada.espera em{opacity:1;animation:latir 1.8s ease-in-out infinite alternate}
+  #entrada.espera p{opacity:1;filter:none;transform:translateY(-54%);font-size:0;transition:opacity .7s}
+  #entrada.espera span{display:none}
+  @keyframes latir{to{scale:1.06;background:rgba(248,211,222,.18)}}
   @keyframes porSiAcaso{to{visibility:hidden}}
   @media(prefers-reduced-motion:reduce){#entrada{display:none}}
 </style>
 <noscript><style>#entrada{display:none}</style></noscript>
 </head>
 <body>
-<div id="entrada" aria-hidden="true"><i></i><canvas></canvas><p><b></b>Belleza que nace de la naturaleza</p><span>Toca para saltar</span></div>
+<div id="entrada" aria-hidden="true"><i></i><canvas></canvas><p><b></b>Belleza que nace de la naturaleza</p><span>Toca para saltar</span><em>Toca para entrar</em></div>
 <script>document.documentElement.classList.add("con-entrada")</script>
 <script src="entrada.js" defer onerror="document.getElementById('entrada').remove();document.documentElement.classList.remove('con-entrada')"></script>
 

@@ -57,7 +57,7 @@
 
   function petalo(x, y, vx, vy, r){
     petalos.push({x, y, vx, vy, r, c: DIBUJOS[Math.floor(azar() * DIBUJOS.length)], a: entre(0, 6.28), va: entre(-1.6, 1.6),
-      f: entre(0, 6.28), vf: entre(1.8, 4.2), s: entre(0, 6.28), cae: entre(.05, .12), nace: reloj, frente: azar() < .45});
+      f: entre(0, 6.28), vf: entre(1.8, 4.2), s: entre(0, 6.28), cae: entre(.05, .12), nace: reloj || -1, frente: azar() < .45});
   }
 
   function preparar(fotos){
@@ -94,6 +94,7 @@
   }
 
   function avanzar(dt){
+    if (espera) return caerPetalos(dt);
     reloj += dt;
     for (const b of frascos){
       if (reloj < b.t) continue;
@@ -103,7 +104,11 @@
       b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt;
     }
     roce(frascos[6], frascos[5]); roce(frascos[5], frascos[7]);
+    caerPetalos(dt);
+  }
+  function caerPetalos(dt){
     for (const p of petalos){
+      if (espera && p.y > H * 1.08) p.y = -H * .08;
       const freno = Math.exp(-2.6 * dt);
       p.vx *= freno; p.vy = p.vy * freno + p.cae * H * 2.2 * dt; p.s += dt * 2.1;
       p.x += (p.vx + Math.sin(p.s) * U * .34) * dt; p.y += (p.vy + Math.cos(p.s * 1.7) * U * .1) * dt;
@@ -134,7 +139,7 @@
     pintarPetalos(true);
   }
 
-  let ultimo, resto = 0, fuera = false;
+  let ultimo, resto = 0, fuera = false, espera = true;
   function terminar(){
     if (fuera) return;
     fuera = true;
@@ -155,31 +160,28 @@
   }
 
 
-  // Los navegadores no dejan sonar nada hasta que la persona toca la pantalla: por eso va con botón, y al pulsarlo la entrada empieza de nuevo con sonido
+  // La entrada siempre lleva sonido. Los navegadores no dejan sonar nada hasta que la persona toca la pantalla,
+  // así que se abre con una portada ("Toca para entrar") y ese toque arranca la música. Si el navegador ya lo permite, empieza sola.
   let audio, volumen;
-  function botones(fotos){
-    const caja = document.createElement("div");
-    caja.className = "sonidos";
-    caja.innerHTML = "<button>Activar sonido</button>";
-    caja.addEventListener("click", async e => {
-      e.stopPropagation();
-      if (fuera) return;
-      audio ??= new (window.AudioContext || window.webkitAudioContext)();
-      await audio.resume();
-      if (fuera) return;                 // la entrada terminó mientras se activaba
-      caja.remove();
-      preparar(fotos);
-      volumen = sonidoEntrada(audio);
-    });
-    capa.append(caja);
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  function empezar(){
+    if (!espera || !frascos) return;
+    espera = false;
+    capa.classList.remove("espera");
+    if (!audio) return;
+    audio.resume();
+    volumen = sonidoEntrada(audio);
   }
   function callar(){ if (volumen) volumen.gain.setTargetAtTime(0, audio.currentTime, .3); }
+  const tocar = () => espera ? empezar() : terminar();
 
-  capa.addEventListener("click", terminar);
-  addEventListener("keydown", terminar, {once: true});
+  capa.addEventListener("click", tocar);
+  addEventListener("keydown", () => { if (capa.isConnected) tocar(); });
   const limite = new Promise((_, no) => setTimeout(no, 4000));     // con internet muy lento no se hace esperar
   Promise.race([Promise.all(PIEZAS.map(cargar)), limite]).then(fotos => {
-    preparar(fotos); botones(fotos);
+    preparar(fotos);
+    capa.classList.add("lista", "espera");
+    if (Audio){ audio = new Audio(); setTimeout(() => { if (audio.state === "running") empezar(); }, 300); }
     requestAnimationFrame(cuadro);
   }).catch(terminar);
 })();
