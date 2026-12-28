@@ -50,3 +50,7 @@ alter table public.productos add column if not exists ingredientes text not null
 -- Beneficios (uno por línea) y modo de uso, también para "Ver detalle"
 alter table public.productos add column if not exists beneficios text not null default '' check (char_length(beneficios) <= 1000);
 alter table public.productos add column if not exists modo_uso text not null default '' check (char_length(modo_uso) <= 1000);
+
+-- El combo tiene seis pasos
+alter table public.productos drop constraint if exists productos_paso_rutina_check;
+alter table public.productos add constraint productos_paso_rutina_check check (paso_rutina between 1 and 6);

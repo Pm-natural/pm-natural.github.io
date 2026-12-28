@@ -75,7 +75,8 @@
   .rutina h2,.floral h2,.completa h3{font-family:"Great Vibes","Segoe Script",cursive;font-weight:400;color:var(--vino)}
   .rutina h2,.floral h2{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.25}
   .rutina .titulo::after,.floral .titulo::after{content:"❀";display:block;color:var(--fuerte);font-size:1.5rem;margin-top:6px}
-  .pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px}
+  .combo-foto{display:block;width:100%;max-width:820px;margin:0 auto 40px;border-radius:32px;box-shadow:0 18px 40px rgba(94,37,64,.28)}
   .paso{position:relative;background:linear-gradient(180deg,#f8d3de,#f3bdcd);border-radius:160px 160px 40px 40px;padding:34px 18px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 14px 30px rgba(131,48,79,.18);transition:.3s}
   .paso::before{content:"";position:absolute;inset:9px;border:1px solid var(--rosa);border-radius:152px 152px 32px 32px;pointer-events:none}
   .paso:hover{transform:translateY(-8px);box-shadow:0 22px 40px rgba(131,48,79,.28)}
@@ -315,32 +316,43 @@
 
 <section id="rutina" class="rutina">
   <div class="wrap">
-    <div class="titulo"><span class="etiqueta">Paso a paso</span><h2>Tu rutina en cuatro momentos</h2></div>
+    <div class="titulo"><span class="etiqueta">Paso a paso</span><h2>Tu rutina en seis momentos</h2></div>
+    <img class="combo-foto" src="productos/combo.jpg" alt="Combo P.M Natural: shampoo, mascarilla, prepoo, leave-in, gotero y gotas de brillo">
     <div class="pasos">
       <article class="paso">
-        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C18 15 12 22 12 30a12 12 0 0 0 24 0c0-8-6-15-12-24Z"/><path d="M18 31a6 6 0 0 0 6 6"/></svg></span><span class="numero">paso uno</span>
-        <span class="momento">Cada lavado</span><h3>Limpia</h3><p>Masajea el champú en el cuero cabelludo y enjuaga bien.</p>
+        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8c10 8-10 14 0 22s0 10 0 10M24 8c10 8-10 14 0 22s0 10 0 10M36 8c10 8-10 14 0 22s0 10 0 10"/></svg></span><span class="numero">paso uno</span>
+        <span class="momento">Antes del lavado</span><h3>Prepara</h3><p>Aplica el prepoo de medios a puntas, espera de 20 a 30 minutos y lava.</p>
         <div class="producto" data-paso="1"></div>
       </article>
       <article class="paso">
-        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8c10 8-10 14 0 22s0 10 0 10M24 8c10 8-10 14 0 22s0 10 0 10M36 8c10 8-10 14 0 22s0 10 0 10"/></svg></span><span class="numero">paso dos</span>
-        <span class="momento">Después del champú</span><h3>Suaviza</h3><p>Aplica el leave-in de medios a puntas.</p>
+        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C18 15 12 22 12 30a12 12 0 0 0 24 0c0-8-6-15-12-24Z"/><path d="M18 31a6 6 0 0 0 6 6"/></svg></span><span class="numero">paso dos</span>
+        <span class="momento">En cada lavado</span><h3>Limpia</h3><p>Masajea el shampoo en el cuero cabelludo y enjuaga.</p>
         <div class="producto" data-paso="2"></div>
       </article>
       <article class="paso">
         <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="4"/><path d="M24 20c-7-6-4-13 0-14 4 1 7 8 0 14ZM28 24c6-7 13-4 14 0-1 4-8 7-14 0ZM24 28c7 6 4 13 0 14-4-1-7-8 0-14ZM20 24c-6 7-13 4-14 0 1-4 8-7 14 0Z"/></svg></span><span class="numero">paso tres</span>
-        <span class="momento">Una vez por semana</span><h3>Nutre</h3><p>Usa la mascarilla como tratamiento semanal.</p>
+        <span class="momento">Cabello limpio y húmedo</span><h3>Nutre</h3><p>Deja la mascarilla de 15 a 20 minutos y enjuaga.</p>
         <div class="producto" data-paso="3"></div>
       </article>
       <article class="paso">
-        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18Z"/><path d="M38 6v10M33 11h10"/></svg></span><span class="numero">paso cuatro</span>
-        <span class="momento">Toque final</span><h3>Sella</h3><p>Termina con unas gotas de aceite en las puntas.</p>
+        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8c10 8-10 14 0 22s0 10 0 10M24 8c10 8-10 14 0 22s0 10 0 10M36 8c10 8-10 14 0 22s0 10 0 10"/></svg></span><span class="numero">paso cuatro</span>
+        <span class="momento">Sin enjuague</span><h3>Protege</h3><p>Aplica el leave-in y no lo enjuagues.</p>
         <div class="producto" data-paso="4"></div>
+      </article>
+      <article class="paso">
+        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C18 15 12 22 12 30a12 12 0 0 0 24 0c0-8-6-15-12-24Z"/><path d="M18 31a6 6 0 0 0 6 6"/></svg></span><span class="numero">paso cinco</span>
+        <span class="momento">Cuero cabelludo</span><h3>Fortalece</h3><p>Pon unas gotas, masajea suavemente y no enjuagues.</p>
+        <div class="producto" data-paso="5"></div>
+      </article>
+      <article class="paso">
+        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18Z"/><path d="M38 6v10M33 11h10"/></svg></span><span class="numero">paso seis</span>
+        <span class="momento">Toque final</span><h3>Sella</h3><p>Termina con unas gotas de brillo de medios a puntas.</p>
+        <div class="producto" data-paso="6"></div>
       </article>
     </div>
     <div class="completa">
-      <div><h3>Llévate la rutina completa</h3><p>Los cuatro pasos: <strong id="precioRutina"></strong></p></div>
-      <button id="rutinaCompleta">Agregar los 4 productos</button>
+      <div><h3>Llévate el combo completo</h3><p>Los seis productos: <strong id="precioRutina"></strong></p></div>
+      <button id="rutinaCompleta">Agregar el combo</button>
     </div>
   </div>
 </section>
@@ -370,7 +382,7 @@
     <details><summary>¿Cómo hago un pedido?</summary><p>Agrega los productos al carrito y pulsa “Enviar pedido por WhatsApp”. Se abre el chat con el detalle y el total listos para enviar.</p></details>
     <details><summary>¿Puedo cambiar mi pedido antes de enviarlo?</summary><p>Sí. En el carrito puedes sumar o quitar unidades con los botones + y −.</p></details>
     <details><summary>¿Necesito crear una cuenta?</summary><p>No. Armas tu carrito y envías el pedido por WhatsApp.</p></details>
-    <details><summary>¿Puedo pedir la rutina completa?</summary><p>Sí. En “Tu rutina” hay un botón que agrega los cuatro productos a la vez.</p></details>
+    <details><summary>¿Puedo pedir el combo completo?</summary><p>Sí. En “Tu rutina” hay un botón que agrega los seis productos del combo a la vez.</p></details>
     <h3 class="grupo">Pagos y entrega</h3>
     <details><summary>¿Cómo se paga?</summary><p>Acordamos la forma de pago contigo por WhatsApp al recibir tu pedido.</p></details>
     <details><summary>¿Cómo y cuándo recibo mis productos?</summary><p>Coordinamos contigo por WhatsApp el lugar, la fecha y el costo de la entrega, si lo hubiera.</p></details>
@@ -525,7 +537,7 @@ function pintarCarrito(){
 let RUTINA = [];
 function pintarRutina(){
   RUTINA = [];
-  for (let paso = 1; paso <= 4; paso++){
+  for (let paso = 1; paso <= 6; paso++){
     const p = PRODUCTOS.find(x => x.paso_rutina === paso);
     document.querySelector(`[data-paso="${paso}"]`).innerHTML = p
       ? `<strong>${esc(p.nombre)}</strong><button data-add="${p.id}">Agregar · ${dinero(p.precio)}</button>` : "";
@@ -533,7 +545,7 @@ function pintarRutina(){
   }
   $("precioRutina").textContent = sumaTexto(RUTINA);
   document.querySelector(".completa").hidden = !RUTINA.length;
-  $("rutinaCompleta").textContent = `Agregar ${RUTINA.length === 1 ? "el producto" : `los ${RUTINA.length} productos`}`;
+  $("rutinaCompleta").textContent = `Agregar el combo (${RUTINA.length} productos)`;
 }
 
 async function cargarProductos(){
