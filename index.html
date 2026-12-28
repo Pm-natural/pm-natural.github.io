@@ -268,6 +268,8 @@
   .lista-combo strong{display:block;font-weight:500;font-size:.92rem}
   .lista-combo small{display:block;font-size:.76rem;color:var(--vino)}
   .lista-combo em{font-style:normal;font-size:.8rem;color:var(--fuerte);white-space:nowrap}
+  .oferta{display:block;font-size:1.5rem;color:var(--fuerte)}
+  .rebaja{font-size:.9rem;font-weight:500;color:var(--fuerte);text-align:right}
 </style>
 </head>
 <body>
@@ -412,6 +414,7 @@
   <div class="pie"><h3>Tu carrito</h3><button id="cerrar">Cerrar</button></div>
   <div id="items"></div>
   <button id="vaciar" class="borde">Vaciar carrito</button>
+  <div id="rebaja" class="rebaja" hidden></div>
   <div class="total"><span>Total</span><span id="total"></span></div>
   <div>
     <label for="nombre">Tu nombre (obligatorio)</label>
@@ -487,6 +490,16 @@ function pintarCatalogo(filtro = "Todos"){
 
 const lineas = () => PRODUCTOS.filter(p => carrito[p.id]).map(p => ({...p, n: carrito[p.id]}));
 const total = () => lineas().reduce((s, l) => s + l.precio * l.n, 0);
+// Oferta: el combo completo cuesta PRECIO_COMBO (el mismo valor está en crear_pedido, en la base de datos)
+const PRECIO_COMBO = 1500;
+const rebajaCombo = () => {
+  const normal = RUTINA.reduce((s, p) => s + p.precio, 0);
+  return RUTINA.length === 6 && RUTINA.every(p => p.precio) && normal > PRECIO_COMBO ? normal - PRECIO_COMBO : 0;
+};
+const ahorro = () => rebajaCombo() * (rebajaCombo() ? Math.min(...RUTINA.map(p => carrito[p.id] || 0)) : 0);
+const totalTexto = () => ahorro()
+  ? dinero(total() - ahorro()) + (lineas().some(l => !l.precio) ? " + por consultar" : "")
+  : sumaTexto(lineas());
 
 function verDetalle(id){
   const p = PRODUCTOS.find(x => x.id == id);
@@ -516,7 +529,9 @@ function pintarCarrito(){
       <button data-add="${l.id}" aria-label="Agregar uno">+</button></div>
     </div>`).join("") || "<p>Tu carrito está vacío.</p>";
   $("contador").textContent = lineas().reduce((s, l) => s + l.n, 0);
-  $("total").textContent = sumaTexto(lineas());
+  $("total").textContent = totalTexto();
+  $("rebaja").hidden = !ahorro();
+  $("rebaja").textContent = `Oferta del combo: −${dinero(ahorro())}`;
   $("vaciar").hidden = !lineas().length;
 }
 
@@ -531,7 +546,9 @@ function pintarRutina(){
     li.innerHTML = p ? `<span><strong>${esc(p.nombre)}</strong><small>${li.dataset.momento}</small></span><em>${dinero(p.precio)}</em>` : "";
     if (p) RUTINA.push(p);
   }
-  $("precioRutina").textContent = sumaTexto(RUTINA);
+  $("precioRutina").innerHTML = rebajaCombo()
+    ? `<s>${sumaTexto(RUTINA)}</s> <span class="oferta">Oferta ${dinero(PRECIO_COMBO)}</span>`
+    : sumaTexto(RUTINA);
   document.querySelector(".completa").hidden = !RUTINA.length;
   $("rutinaCompleta").textContent = "Agregar el combo";
 }
@@ -582,7 +599,8 @@ document.addEventListener("click", e => {
       "",
       ...lineas().map(l => `• ${l.n} x ${l.nombre} - ${dinero(l.precio * l.n)}`),
       "",
-      `*Total: ${sumaTexto(lineas())}*`,
+      ...(ahorro() ? [`Oferta del combo: -${dinero(ahorro())}`] : []),
+      `*Total: ${totalTexto()}*`,
       "",
       `Mi nombre: ${nombre}`,
       "",
