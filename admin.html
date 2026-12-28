@@ -48,6 +48,8 @@
   .producto{padding:12px 0;border-bottom:1px solid var(--linea)}
   .producto img{width:56px;height:56px;object-fit:cover;border-radius:10px;vertical-align:middle;margin-right:10px}
   #aviso{font-weight:500;color:var(--vino);min-height:1.6em}
+  /* el mensaje queda a la vista aunque se esté abajo en el formulario */
+  #aviso:not(:empty){position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100% - 32px);background:var(--vino);color:#fbe4ea;border-radius:20px;padding:12px 22px;box-shadow:0 10px 26px rgba(79,28,52,.35);text-align:center}
   [hidden]{display:none !important}
   @media(max-width:700px){
     .resumen{grid-template-columns:1fr 1fr}
