@@ -233,13 +233,13 @@
   .precio,#detalleCuerpo .precio,.item small,#total,#precioRutina{font-family:Jost,"Segoe UI",system-ui,sans-serif;font-weight:500;font-style:normal;font-variant-numeric:lining-nums;letter-spacing:.09em;color:var(--fuerte)}
   /* Página unida: un solo fondo continuo, sin cortes entre secciones */
   html{overflow-x:clip}
-  body{overflow-x:clip;background-color:var(--suave);background-image:radial-gradient(ellipse 70% 22% at 10% 25%,#f6cdd9,transparent),radial-gradient(ellipse 70% 22% at 90% 75%,#f6cdd9,transparent);background-size:100% 1400px}
+  body{overflow-x:clip;background-color:#d9819e;background-image:radial-gradient(ellipse 70% 22% at 10% 25%,#e8a3b8,transparent),radial-gradient(ellipse 70% 22% at 90% 75%,#e8a3b8,transparent);background-size:100% 1400px}
   header{background:rgba(240,184,201,.94);border-bottom:0;box-shadow:0 8px 24px rgba(131,48,79,.12)}
   section,.hero,.banda,.rutina,.floral,.cierre{background:none;overflow:visible}
   .hero{isolation:auto}
   section{padding:56px 0}
   .hero{padding:90px 0 60px}
-  footer{background:linear-gradient(180deg,transparent,#d98aa3 45%);border-radius:0;padding-top:70px}
+  footer{background:linear-gradient(180deg,transparent,#c96d8b 45%);border-radius:0;padding-top:70px}
   @media(max-width:900px){
     nav{display:none}
     .dos{grid-template-columns:1fr}
@@ -248,6 +248,14 @@
     section{padding:40px 0}
   }
   @media(max-width:480px){.logo{zoom:.8;gap:4px}#abrir{white-space:nowrap;padding:10px 16px}.categorias,.pasos{grid-template-columns:1fr}.compra{padding:26px}.logo{font-size:1.25rem}}
+  /* Flores en movimiento: las grandes giran y las pequeñas se mecen */
+  @keyframes girar{to{rotate:360deg}}
+  @keyframes mecer{from{rotate:-18deg;scale:.9}to{rotate:18deg;scale:1.2}}
+  .rutina::before,.floral::before{animation:girar 30s linear infinite}
+  .rutina::after,.floral::after{animation:girar 40s linear infinite reverse}
+  .rutina .titulo::after,.floral .titulo::after,.cat b::after,.card .info h3::after,.cierre h2::before,.preguntas summary::before,.anuncio::before,.anuncio::after,.hero .etiqueta::before,.hero .etiqueta::after,.legal::before{display:inline-block;animation:mecer 2.4s ease-in-out infinite alternate}
+  .rutina .titulo::after,.floral .titulo::after,.cat b::after,.card .info h3::after,.cierre h2::before{display:block;width:max-content;margin-inline:auto}
+  @media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
