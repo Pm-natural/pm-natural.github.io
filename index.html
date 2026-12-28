@@ -155,7 +155,9 @@
   .quitar,.quitar:hover{background:none;border:0;padding:4px 0 0;font-size:.72rem;color:var(--fuerte);text-decoration:underline;text-underline-offset:3px}
   #vaciar{align-self:flex-end;padding:8px 18px}
   #vaciar[hidden]{display:none}
-  .foto img{width:100%;height:100%;object-fit:cover}
+  .foto:has(img){background:#fde8ee!important;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+  .card .foto:has(img){height:330px;padding:58px 24px 12px}
+  .foto img{width:100%;height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply}
   .completa[hidden]{display:none}
   .cat{position:relative;text-transform:none;letter-spacing:0;color:var(--texto);border:0;border-radius:160px 160px 36px 36px;background:linear-gradient(180deg,#f8d3de,#f3bdcd);padding:30px 16px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 14px 30px rgba(131,48,79,.18);transition:.3s}
   .cat::before{content:"";position:absolute;inset:9px;border:1px solid var(--rosa);border-radius:152px 152px 28px 28px;pointer-events:none}
@@ -222,7 +224,7 @@
   #detalleCuerpo{display:flex;flex-direction:column;align-items:center;gap:10px}
   #detalleCuerpo .foto{align-self:stretch;height:200px;flex:none;border-radius:24px;overflow:hidden;margin-top:8px}
   #detalleCuerpo .foto svg{height:160px}
-  #detalleCuerpo .foto img{width:100%;height:100%;object-fit:cover}
+  #detalleCuerpo .foto img{width:100%;height:100%;object-fit:contain}
   #detalleCuerpo h3{font:italic 600 1.9rem "Cormorant Garamond",Georgia,serif;color:var(--vino)}
   #detalleCuerpo .precio{font-size:1.3rem}
   #detalleCuerpo .ingredientes{white-space:pre-line}
@@ -314,7 +316,7 @@
       </article>
       <article class="paso">
         <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8c10 8-10 14 0 22s0 10 0 10M24 8c10 8-10 14 0 22s0 10 0 10M36 8c10 8-10 14 0 22s0 10 0 10"/></svg></span><span class="numero">paso dos</span>
-        <span class="momento">Después del champú</span><h3>Suaviza</h3><p>Aplica el acondicionador de medios a puntas.</p>
+        <span class="momento">Después del champú</span><h3>Suaviza</h3><p>Aplica el leave-in de medios a puntas.</p>
         <div class="producto" data-paso="2"></div>
       </article>
       <article class="paso">
@@ -329,7 +331,7 @@
       </article>
     </div>
     <div class="completa">
-      <div><h3>Llévate la rutina completa</h3><p>Los cuatro pasos por <strong id="precioRutina"></strong></p></div>
+      <div><h3>Llévate la rutina completa</h3><p>Los cuatro pasos: <strong id="precioRutina"></strong></p></div>
       <button id="rutinaCompleta">Agregar los 4 productos</button>
     </div>
   </div>
@@ -438,7 +440,13 @@ const $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 let estado = "";
 const miles = n => Number(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-const dinero = n => MONEDA + miles(n);
+// precio 0 = todavía sin precio
+const dinero = n => Number(n) ? MONEDA + miles(n) : "Precio a consultar";
+const sumaTexto = items => {
+  const s = items.reduce((t, l) => t + l.precio * (l.n || 1), 0);
+  if (!items.length) return MONEDA + miles(0);
+  return dinero(s) + (s && items.some(l => !l.precio) ? " + por consultar" : "");
+};
 // el carrito se guarda en este navegador para que no se borre al recargar
 const carrito = {};
 try {
@@ -500,7 +508,7 @@ function pintarCarrito(){
       <button data-add="${l.id}" aria-label="Agregar uno">+</button></div>
     </div>`).join("") || "<p>Tu carrito está vacío.</p>";
   $("contador").textContent = lineas().reduce((s, l) => s + l.n, 0);
-  $("total").textContent = dinero(total());
+  $("total").textContent = sumaTexto(lineas());
   $("vaciar").hidden = !lineas().length;
 }
 
@@ -514,7 +522,7 @@ function pintarRutina(){
       ? `<strong>${esc(p.nombre)}</strong><button data-add="${p.id}">Agregar · ${dinero(p.precio)}</button>` : "";
     if (p) RUTINA.push(p);
   }
-  $("precioRutina").textContent = dinero(RUTINA.reduce((s, p) => s + p.precio, 0));
+  $("precioRutina").textContent = sumaTexto(RUTINA);
   document.querySelector(".completa").hidden = !RUTINA.length;
   $("rutinaCompleta").textContent = `Agregar ${RUTINA.length === 1 ? "el producto" : `los ${RUTINA.length} productos`}`;
 }
@@ -565,7 +573,7 @@ document.addEventListener("click", e => {
       "",
       ...lineas().map(l => `• ${l.n} x ${l.nombre} - ${dinero(l.precio * l.n)}`),
       "",
-      `*Total: ${dinero(total())}*`,
+      `*Total: ${sumaTexto(lineas())}*`,
       "",
       `Mi nombre: ${nombre}`,
       "",
