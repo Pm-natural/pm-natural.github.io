@@ -36,7 +36,6 @@
 
   .hero{background:linear-gradient(180deg,var(--fondo) 40%,var(--medio));padding:100px 0}
   .hero{position:relative;isolation:isolate}
-  .hero::before{content:"";position:absolute;inset:16px 0;z-index:-1;background:url(logo.jpg) center/contain no-repeat;mix-blend-mode:multiply;opacity:.2}
   .hero .wrap{max-width:760px;text-align:center}
   .hero p{margin-left:auto;margin-right:auto}
   .hero .acciones{justify-content:center}
@@ -275,6 +274,11 @@
   .flor.activo .icono{background:var(--fuerte)}
   .flor.activo .icono svg{stroke:#fbe4ea}
   .filtros p{flex-basis:100%;text-align:center;font-size:.95rem}
+  /* Logo de fondo del inicio: termina justo encima de los botones y su "P.M Natural" queda libre */
+  .hero{--logo:min(100vw,540px)}
+  .hero p{margin-bottom:calc(var(--logo)*.27)}
+  .hero .acciones{position:relative}
+  .hero .acciones::before{content:"";position:absolute;bottom:100%;left:50%;width:var(--logo);height:var(--logo);transform:translateX(-50%);z-index:-1;background:url(logo.jpg) center/contain no-repeat;mix-blend-mode:multiply;opacity:.25;pointer-events:none}
 </style>
 </head>
 <body>
