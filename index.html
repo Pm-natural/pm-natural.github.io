@@ -270,6 +270,11 @@
   .lista-combo em{font-style:normal;font-size:.8rem;color:var(--fuerte);white-space:nowrap}
   .oferta{display:block;font-size:1.5rem;color:var(--fuerte)}
   .rebaja{font-size:.9rem;font-weight:500;color:var(--fuerte);text-align:right}
+  /* Carrito abierto: el fondo se oscurece y queda quieto */
+  html:has(#carrito.abierto){overflow:hidden}
+  #velo{position:fixed;inset:0;z-index:15;background:rgba(79,28,52,.7);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.3s;touch-action:none}
+  #velo:has(+ #carrito.abierto){opacity:1;visibility:visible}
+  #carrito,#items{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -410,6 +415,7 @@
   <div id="detalleCuerpo"></div>
 </dialog>
 
+<div id="velo"></div>
 <aside id="carrito" aria-label="Carrito de compras">
   <div class="pie"><h3>Tu carrito</h3><button id="cerrar">Cerrar</button></div>
   <div id="items"></div>
@@ -501,6 +507,13 @@ const totalTexto = () => ahorro()
   ? dinero(total() - ahorro()) + (lineas().some(l => !l.precio) ? " + por consultar" : "")
   : sumaTexto(lineas());
 
+// con el carrito abierto, la página de atrás no se mueve ni responde
+function verCarrito(abrir){
+  $("carrito").classList.toggle("abierto", abrir);
+  document.querySelectorAll("body > :not(#carrito):not(#velo):not(script)").forEach(e => e.inert = abrir);
+  $(abrir ? "cerrar" : "abrir").focus({preventScroll: true});
+}
+
 function verDetalle(id){
   const p = PRODUCTOS.find(x => x.id == id);
   if (!p) return;
@@ -582,9 +595,9 @@ document.addEventListener("click", e => {
   if (menos){ if (--carrito[menos] <= 0) delete carrito[menos]; pintarCarrito(); }
   if (filtro) pintarCatalogo(filtro);
   if (ir){ pintarCatalogo(ir); $("productos").scrollIntoView(); }
-  if (b.id === "rutinaCompleta"){ RUTINA.forEach(p => carrito[p.id] = (carrito[p.id] || 0) + 1); pintarCarrito(); $("carrito").classList.add("abierto"); }
-  if (b.id === "abrir") $("carrito").classList.add("abierto");
-  if (b.id === "cerrar") $("carrito").classList.remove("abierto");
+  if (b.id === "rutinaCompleta"){ RUTINA.forEach(p => carrito[p.id] = (carrito[p.id] || 0) + 1); pintarCarrito(); verCarrito(true); }
+  if (b.id === "abrir") verCarrito(true);
+  if (b.id === "cerrar") verCarrito(false);
   if (b.id === "pedir"){
     if (!lineas().length) return alert("Agrega al menos un producto.");
     const nombre = $("nombre").value.trim();
@@ -617,7 +630,8 @@ document.addEventListener("click", e => {
   }
 });
 $("nombre").addEventListener("input", () => { $("errorNombre").textContent = ""; $("nombre").removeAttribute("aria-invalid"); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") $("carrito").classList.remove("abierto"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("carrito").classList.contains("abierto")) verCarrito(false); });
+$("velo").addEventListener("click", () => verCarrito(false));
 
 $("anio").textContent = new Date().getFullYear();
 pintarCatalogo();
