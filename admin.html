@@ -146,6 +146,8 @@
       <label>Precio (RD$)<input id="precio" type="text" inputmode="decimal" placeholder="Ej: 1,200.00" required></label>
       <label>Descripción<textarea id="descripcion" rows="2" maxlength="200"></textarea></label>
       <label>Ingredientes (se ven en “Ver detalle”)<textarea id="ingredientes" rows="3" maxlength="1000"></textarea></label>
+      <label>Beneficios (uno por línea)<textarea id="beneficios" rows="6" maxlength="1000"></textarea></label>
+      <label>Modo de uso<textarea id="modo_uso" rows="3" maxlength="1000"></textarea></label>
       <label>Foto (JPG, PNG o WebP, máximo 3 MB)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
       <label>Paso de la rutina<select id="paso"><option value="">Ninguno</option><option value="1">1 · Limpia</option><option value="2">2 · Suaviza</option><option value="3">3 · Nutre</option><option value="4">4 · Sella</option></select></label>
       <label class="casilla"><input id="activo" type="checkbox" checked> Visible en la tienda</label>
@@ -324,7 +326,8 @@ $("ficha").addEventListener("submit", async e => {
     aviso("Guardando…");
     const datos = {
       nombre: $("nombre").value.trim(), tipo: $("tipo").value, precio: leerPrecio($("precio").value),
-      descripcion: $("descripcion").value.trim(), ingredientes: $("ingredientes").value.trim(), activo: $("activo").checked,
+      descripcion: $("descripcion").value.trim(), ingredientes: $("ingredientes").value.trim(),
+      beneficios: $("beneficios").value.split("\n").map(l => l.trim()).filter(Boolean).join("\n"), modo_uso: $("modo_uso").value.trim(), activo: $("activo").checked,
       paso_rutina: $("paso").value ? Number($("paso").value) : null
     };
     if (datos.precio === null) throw new Error("Revisa el precio: escríbelo así, 1200 o 1,200.50.");
@@ -347,7 +350,7 @@ $("lista").addEventListener("click", async e => {
   if (editar){
     limpiar(); editando = p.id;
     $("titulo").textContent = "Editando: " + p.nombre;
-    for (const c of ["nombre", "tipo", "descripcion", "ingredientes"]) $(c).value = p[c];
+    for (const c of ["nombre", "tipo", "descripcion", "ingredientes", "beneficios", "modo_uso"]) $(c).value = p[c];
     $("precio").value = miles(p.precio);
     $("paso").value = p.paso_rutina ?? "";
     $("activo").checked = p.activo;
