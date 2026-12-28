@@ -16,7 +16,7 @@
     ["prepoo-capilar",       1,    -.89,  .66, -3.4,  1.3, -.5, .1],
     ["mascarilla-anticaida", 1,     .89,  .66,  3.4,  1.3,  .5, .1]
   ];
-  const FIN = 3.9, PASO = 1 / 120;
+  const FRASE = 3.5, FIN = 6.2, PASO = 1 / 120;
   const lienzo = capa.querySelector("canvas"), g = lienzo.getContext("2d");
   let W, H, U, X, Y, frascos, petalos = [], reloj = 0, toque = -1, semilla = 11;
   const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
@@ -62,6 +62,7 @@
 
   function preparar(fotos){
     const d = Math.min(devicePixelRatio || 1, 2);
+    petalos = []; reloj = 0; toque = -1; semilla = 11; capa.classList.remove("golpe", "frase");
     W = innerWidth; H = innerHeight;
     lienzo.width = W * d; lienzo.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
     U = Math.min(W * .335, H * .25); X = W / 2; Y = H * .6;
@@ -121,13 +122,14 @@
 
   function pintar(){
     g.clearRect(0, 0, W, H);
+    const visible = Math.max(0, 1 - Math.max(0, reloj - FRASE) / .7);      // los frascos se despiden y queda la frase
     pintarPetalos(false);
     for (const b of frascos){
-      if (reloj < b.t) continue;
+      if (reloj < b.t || !visible) continue;
       const e = b.h / (b.im.height / 2), m = b.sombra.m * e;
-      g.save(); g.globalAlpha = .8; g.translate(b.x + U * .05, b.y + U * .1); g.rotate(b.a);
+      g.save(); g.globalAlpha = .8 * visible * visible; g.translate(b.x + U * .05, b.y + U * .1); g.rotate(b.a);
       g.drawImage(b.sombra.c, -b.w / 2 - m, -b.h / 2 - m, b.w + m * 2, b.h + m * 2); g.restore();
-      g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.drawImage(b.im, -b.w / 2, -b.h / 2, b.w, b.h); g.restore();
+      g.save(); g.globalAlpha = visible; g.translate(b.x, b.y); g.rotate(b.a); g.drawImage(b.im, -b.w / 2, -b.h / 2, b.w, b.h); g.restore();
     }
     pintarPetalos(true);
   }
@@ -137,6 +139,7 @@
     if (fuera) return;
     fuera = true;
     capa.classList.add("fuera");
+    callar();
     document.documentElement.classList.remove("con-entrada");
     setTimeout(quitar, 700);
   }
@@ -146,15 +149,89 @@
     ultimo = ahora;
     while (resto >= PASO){ avanzar(PASO); resto -= PASO; }
     pintar();
+    if (reloj > FRASE) capa.classList.add("frase");
     if (reloj > FIN) terminar();
     requestAnimationFrame(cuadro);
   }
+
+
+  // Los navegadores no dejan sonar nada hasta que la persona toca la pantalla: por eso va con botón, y al pulsarlo la entrada empieza de nuevo con sonido
+  let audio, volumen;
+  function botones(fotos){
+    const caja = document.createElement("div");
+    caja.className = "sonidos";
+    caja.innerHTML = "<button>Activar sonido</button>";
+    caja.addEventListener("click", async e => {
+      e.stopPropagation();
+      if (fuera) return;
+      audio ??= new (window.AudioContext || window.webkitAudioContext)();
+      await audio.resume();
+      if (fuera) return;                 // la entrada terminó mientras se activaba
+      caja.remove();
+      preparar(fotos);
+      volumen = sonidoEntrada(audio);
+    });
+    capa.append(caja);
+  }
+  function callar(){ if (volumen) volumen.gain.setTargetAtTime(0, audio.currentTime, .3); }
 
   capa.addEventListener("click", terminar);
   addEventListener("keydown", terminar, {once: true});
   const limite = new Promise((_, no) => setTimeout(no, 4000));     // con internet muy lento no se hace esperar
   Promise.race([Promise.all(PIEZAS.map(cargar)), limite]).then(fotos => {
-    preparar(fotos);
+    preparar(fotos); botones(fotos);
     requestAnimationFrame(cuadro);
   }).catch(terminar);
 })();
+
+// Sonido de arpa creado en el navegador: sin archivos ni música de terceros.
+// Cada nota imita una cuerda pulsada (algoritmo de Karplus-Strong).
+function sonidoEntrada(ctx, t0 = ctx.currentTime + .05, salida = ctx.destination){
+  const sr = ctx.sampleRate, final = ctx.createGain(), limite = ctx.createDynamicsCompressor(), eco = ctx.createConvolver(), nivelEco = ctx.createGain();
+  final.gain.value = .66; limite.threshold.value = -8; limite.ratio.value = 5;
+  final.connect(limite).connect(salida); nivelEco.gain.value = .4; eco.connect(nivelEco).connect(final);
+  const largo = Math.floor(sr * 3.2), sala = ctx.createBuffer(2, largo, sr);
+  for (let c = 0; c < 2; c++){
+    const d = sala.getChannelData(c); let suave = 0;
+    for (let i = 0; i < largo; i++){ suave += ((Math.random() * 2 - 1) - suave) * .3; d[i] = suave * (1 - i / largo) ** 3; }
+  }
+  eco.buffer = sala;
+
+  const cuerdas = {};
+  function cuerda(n){
+    if (cuerdas[n]) return cuerdas[n];
+    const f = 440 * 2 ** ((n - 69) / 12), dura = Math.max(1.6, 4.6 - (n - 40) * .055), b = .35, P = sr / f - b, N = Math.ceil(P) + 2;
+    const total = Math.floor(sr * dura), buf = ctx.createBuffer(1, total, sr), y = buf.getChannelData(0), gana = .001 ** (1 / (f * dura));
+    // el dedo tira de la cuerda a un tercio de su largo y la suelta
+    let media = 0;
+    for (let i = 0; i < N; i++){ const u = i / N; y[i] = (u < .34 ? u / .34 : (1 - u) / .66) * 2 - 1 + (Math.random() - .5) * .22; media += y[i] / N; }
+    for (let i = 0; i < N; i++) y[i] -= media;
+    const entero = Math.floor(P), resto = P - entero;
+    const lee = k => k < 0 ? 0 : y[k];
+    for (let i = N; i < total; i++){
+      const x0 = lee(i - entero) * (1 - resto) + lee(i - entero - 1) * resto, x1 = lee(i - entero - 1) * (1 - resto) + lee(i - entero - 2) * resto;
+      y[i] = gana * ((1 - b) * x0 + b * x1);
+    }
+    const sube = Math.floor(sr * .0025), baja = Math.floor(sr * .25);
+    for (let i = 0; i < sube; i++) y[i] *= i / sube;
+    for (let i = 0; i < baja; i++) y[total - 1 - i] *= i / baja;
+    return cuerdas[n] = buf;
+  }
+  function arpa(n, t, v = .3){
+    const s = ctx.createBufferSource(), g = ctx.createGain(), tono = ctx.createBiquadFilter();
+    s.buffer = cuerda(n); g.gain.value = v; tono.type = "lowpass"; tono.frequency.value = 2200 + v * 9000;
+    s.connect(tono).connect(g);
+    if (ctx.createStereoPanner){ const p = ctx.createStereoPanner(); p.pan.value = Math.max(-.7, Math.min(.7, (n - 68) / 34)); g.connect(p); p.connect(final); p.connect(eco); }
+    else { g.connect(final); g.connect(eco); }
+    s.start(t0 + t);
+  }
+  const melodia = pares => pares.forEach(([n, t, v]) => arpa(n, t, v));
+
+  // tiempos: 0 llegan los frascos · 1.25 se rozan y salen los pétalos · 3.7 aparece el nombre
+  // una melodía tranquila en do mayor, como canción de cuna
+  melodia([[48, 0, .3], [60, .2, .2], [64, .4, .2], [76, .4, .3], [67, .6, .18], [79, .82, .3],
+      [53, 1.25, .3], [65, 1.42, .2], [69, 1.6, .2], [84, 1.25, .32], [72, 1.78, .18], [81, 1.95, .28],
+      [55, 2.45, .3], [67, 2.62, .2], [79, 2.45, .3], [71, 2.8, .2], [77, 2.98, .26], [74, 3.3, .26],
+      [36, 3.7, .26], [48, 3.74, .3], [55, 3.86, .24], [64, 3.98, .24], [67, 4.1, .24], [72, 4.22, .26], [76, 4.34, .3], [84, 4.9, .2]]);
+  return final;             // para poder bajar el volumen al saltar la entrada
+}

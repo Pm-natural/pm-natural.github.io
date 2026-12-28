@@ -297,24 +297,30 @@
   }
   /* Entrada: los frascos llegan flotando antes de mostrar la tienda */
   html.con-entrada{overflow:hidden;background:#5e2140}
-  #entrada{position:fixed;inset:0;z-index:100;cursor:pointer;touch-action:none;background:radial-gradient(ellipse 85% 65% at 50% 55%,#c9688a,#97405f 60%,#5e2140);animation:porSiAcaso 0s 9s forwards}
+  #entrada{position:fixed;inset:0;z-index:100;cursor:pointer;touch-action:none;background:radial-gradient(ellipse 85% 65% at 50% 55%,#c9688a,#97405f 60%,#5e2140);animation:porSiAcaso 0s 12s forwards}
   #entrada canvas{position:absolute;inset:0;width:100%;height:100%}
   #entrada i{position:absolute;clip-path:inset(0 0 3% 0);left:50%;top:15%;width:min(62vw,25vh);aspect-ratio:1;transform:translate(-50%,-42%) scale(.94);background:url(logo.jpg) center/contain no-repeat;filter:invert(1);mix-blend-mode:screen;opacity:0;transition:opacity 1.1s .15s,transform 1.6s .15s cubic-bezier(.2,.8,.2,1)}
   #entrada.golpe i{opacity:.85;transform:translate(-50%,-50%)}
+  #entrada.frase i{opacity:0;transition:opacity .6s}
+  #entrada p{position:absolute;left:24px;right:24px;top:46%;transform:translateY(-40%);text-align:center;color:#fbe4ea;font-size:clamp(1rem,4.4vw,1.35rem);letter-spacing:.08em;line-height:1.5;opacity:0;filter:blur(6px);text-shadow:0 3px 18px rgba(35,6,20,.7)}
+  #entrada p b{display:block;width:min(66vw,36vh,340px);aspect-ratio:685/1025;margin:0 auto 16px;background:url(logo.jpg) 40.5% 36%/157.7% no-repeat;filter:url(#tintaClara)}
+  #entrada.frase p{opacity:1;filter:none;transform:translateY(-50%);transition:opacity .9s .35s,filter .9s .35s,transform 1.4s .35s cubic-bezier(.2,.8,.2,1)}
   #entrada span{position:absolute;right:18px;top:16px;font-size:.78rem;letter-spacing:.06em;color:var(--vino);background:rgba(248,211,222,.7);border-radius:999px;padding:5px 14px}
   #entrada.fuera{opacity:0;transition:opacity .7s ease;pointer-events:none}
+  .sonidos{position:absolute;left:0;right:0;bottom:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 14px}
+  .sonidos button{border:1px solid #f8d3de;background:rgba(79,28,52,.55);color:#fbe4ea}
   @keyframes porSiAcaso{to{visibility:hidden}}
   @media(prefers-reduced-motion:reduce){#entrada{display:none}}
 </style>
 <noscript><style>#entrada{display:none}</style></noscript>
 </head>
 <body>
-<div id="entrada" aria-hidden="true"><i></i><canvas></canvas><span>Toca para saltar</span></div>
+<div id="entrada" aria-hidden="true"><i></i><canvas></canvas><p><b></b>Belleza que nace de la naturaleza</p><span>Toca para saltar</span></div>
 <script>document.documentElement.classList.add("con-entrada")</script>
 <script src="entrada.js" defer onerror="document.getElementById('entrada').remove();document.documentElement.classList.remove('con-entrada')"></script>
 
 <!-- Tiñe el logo de color vino y vuelve transparente su fondo blanco -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tinta" color-interpolation-filters="sRGB">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tintaClara" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .984  0 0 0 0 .894  0 0 0 0 .918  -2 0 0 1.9 0"/></filter><filter id="tinta" color-interpolation-filters="sRGB">
   <feColorMatrix type="matrix" values="0 0 0 0 .37  0 0 0 0 .145  0 0 0 0 .25  -2 0 0 0 1.9"/></filter></svg>
 
 <div class="anuncio">Cuidado capilar para mujer · Pedidos por WhatsApp</div>
