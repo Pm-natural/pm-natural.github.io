@@ -116,9 +116,6 @@
   details[open] summary::after{content:"−"}
   .grupo{font-size:1.7rem;margin:34px 0 14px}
   .titulo+.grupo{margin-top:0}
-  .duda{margin-top:36px;text-align:center;background:var(--medio);border-radius:24px;padding:32px 24px}
-  .duda h3{font-size:1.8rem}
-  .duda p{margin:6px 0 18px}
 
   .cierre{background:linear-gradient(120deg,var(--medio),var(--rosa));text-align:center}
   .cierre p{margin-bottom:26px}
@@ -176,9 +173,7 @@
   .preguntas details p{font-size:.97rem;padding:12px 4px 2px}
   .preguntas .grupo{font:400 2.4rem/1.3 "Great Vibes","Segoe Script",cursive;color:var(--vino);text-align:center;margin:40px 0 16px}
   .preguntas .titulo+.grupo{margin-top:0}
-  .preguntas .duda{background:linear-gradient(135deg,#e398af,#d98aa3);border-radius:999px;box-shadow:0 14px 30px rgba(131,48,79,.2)}
-  .preguntas .duda h3{font:400 2.4rem/1.3 "Great Vibes","Segoe Script",cursive}
-  @media(max-width:700px){.preguntas details{padding:18px 20px}.preguntas .duda{border-radius:36px}}
+  @media(max-width:700px){.preguntas details{padding:18px 20px}}
   /* Estilo floral para el resto de la tienda */
   .anuncio{background:linear-gradient(90deg,var(--fuerte),#a84a6c,var(--fuerte))}
   .anuncio::before,.anuncio::after{content:" ❀ "}
@@ -275,6 +270,12 @@
   #velo{position:fixed;inset:0;z-index:15;background:rgba(79,28,52,.7);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.3s;touch-action:none}
   #velo:has(+ #carrito.abierto){opacity:1;visibility:visible}
   #carrito,#items{overscroll-behavior:contain}
+  /* Cierre: invitación a comprar y dudas en una sola tarjeta */
+  .cierre.floral{padding-top:0}
+  .fusion{max-width:620px;margin:0 auto;padding:28px 24px 32px;border-radius:36px;background:linear-gradient(180deg,#f8d3de,#f3bdcd);box-shadow:0 14px 30px rgba(131,48,79,.22)}
+  .fusion h2{font-size:clamp(2rem,7vw,2.8rem);line-height:1.2}
+  .fusion p{max-width:440px;margin:10px auto 22px}
+  .acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 </style>
 </head>
 <body>
@@ -388,15 +389,19 @@
     <details><summary>¿Cada cuánto uso la mascarilla?</summary><p>Como punto de partida, una vez por semana. Ajusta según lo que note tu cabello.</p></details>
     <details><summary>¿Cuánto aceite debo aplicar?</summary><p>Empieza con pocas gotas, sobre todo en las puntas, y agrega más solo si hace falta.</p></details>
     <details><summary>¿Y si tengo el cuero cabelludo sensible o alergias?</summary><p>Revisa los ingredientes y prueba primero en una zona pequeña de la piel. Ante cualquier molestia, deja de usarlo y consulta a un profesional.</p></details>
-    <div class="duda"><h3>¿Te quedó alguna duda?</h3><p>Arma tu pedido y escríbenos tu consulta en el mismo chat.</p><a href="#productos" class="btn">Ver productos</a></div>
   </div>
 </section>
 
 <section class="cierre floral">
   <div class="wrap">
-    <h2>Dedícale un momento a tu cabello</h2>
-    <p>Arma tu pedido en pocos pasos.</p>
-    <a href="#productos" class="btn">Comprar ahora</a>
+    <div class="fusion">
+      <h2>Dedícale un momento a tu cabello</h2>
+      <p>Arma tu pedido en pocos pasos. ¿Te quedó alguna duda? Escríbenos y te ayudamos a elegir.</p>
+      <div class="acciones">
+        <a href="#productos" class="btn">Comprar ahora</a>
+        <a id="consulta" class="btn borde" target="_blank" rel="noopener">Tengo una duda</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -441,6 +446,7 @@ window.addEventListener("load", () => window.scrollTo({top:0, behavior:"instant"
 
 // ===== EDITA AQUÍ =====
 const WHATSAPP = "18296265571"; // código de país + número, solo dígitos
+document.getElementById("consulta").href = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent("¡Hola, P.M Natural! 🌸 Tengo una consulta: ")}`;
 const MONEDA = "RD$";
 // Ejemplos: solo se muestran mientras config.js no esté conectado a Supabase
 let PRODUCTOS = [
