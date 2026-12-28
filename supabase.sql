@@ -46,3 +46,7 @@ insert into public.productos (nombre, tipo, precio, descripcion, paso_rutina) va
 
 -- Ingredientes de cada producto (se muestran en "Ver detalle")
 alter table public.productos add column if not exists ingredientes text not null default '' check (char_length(ingredientes) <= 1000);
+
+-- Beneficios (uno por línea) y modo de uso, también para "Ver detalle"
+alter table public.productos add column if not exists beneficios text not null default '' check (char_length(beneficios) <= 1000);
+alter table public.productos add column if not exists modo_uso text not null default '' check (char_length(modo_uso) <= 1000);

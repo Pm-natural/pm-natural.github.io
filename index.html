@@ -491,7 +491,8 @@ function verDetalle(id){
     <h3 id="detalleNombre">${esc(p.nombre)}</h3>
     <p>${esc(p.desc)}</p>
     ${p.ingredientes ? `<p class="ingredientes"><strong>Ingredientes:</strong> ${esc(p.ingredientes)}</p>` : ""}
-    ${paso ? `<p><strong>Cómo usarlo:</strong> ${esc(paso.querySelector("p").textContent)} (${esc(paso.querySelector(".momento").textContent.toLowerCase())})</p>` : ""}
+    ${p.beneficios ? `<p class="ingredientes"><strong>Beneficios:</strong>\n${p.beneficios.split("\n").map(b => "✓ " + esc(b)).join("\n")}</p>` : ""}
+    ${p.modo_uso ? `<p class="ingredientes"><strong>Modo de uso:</strong> ${esc(p.modo_uso)}</p>` : paso ? `<p><strong>Cómo usarlo:</strong> ${esc(paso.querySelector("p").textContent)} (${esc(paso.querySelector(".momento").textContent.toLowerCase())})</p>` : ""}
     <span class="precio">${dinero(p.precio)}</span>
     <button type="button" data-add="${p.id}">Agregar al carrito</button>`;
   $("detalle").showModal();
