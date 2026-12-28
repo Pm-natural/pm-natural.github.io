@@ -256,6 +256,18 @@
   .rutina .titulo::after,.floral .titulo::after,.cat b::after,.card .info h3::after,.cierre h2::before,.preguntas summary::before,.anuncio::before,.anuncio::after,.hero .etiqueta::before,.hero .etiqueta::after,.legal::before{display:inline-block;animation:mecer 2.4s ease-in-out infinite alternate}
   .rutina .titulo::after,.floral .titulo::after,.cat b::after,.card .info h3::after,.cierre h2::before{display:block;width:max-content;margin-inline:auto}
   @media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important}}
+  /* Combo abreviado: una sola tarjeta, pensada para el teléfono */
+  #rutina{padding:28px 0}
+  .completa.combo{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:440px;margin:0 auto;padding:24px 20px;border-radius:30px;background:#f6c6d4;text-align:center}
+  .combo h3{font-size:2rem}
+  .lista-combo{list-style:none;counter-reset:paso;text-align:left}
+  .lista-combo li{counter-increment:paso;display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linea)}
+  .lista-combo li[hidden]{display:none}
+  .lista-combo li::before{content:counter(paso);flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--fuerte);color:#fbe4ea;font-size:.8rem;font-weight:500}
+  .lista-combo span{flex:1;min-width:0;line-height:1.3}
+  .lista-combo strong{display:block;font-weight:500;font-size:.92rem}
+  .lista-combo small{display:block;font-size:.76rem;color:var(--vino)}
+  .lista-combo em{font-style:normal;font-size:.8rem;color:var(--fuerte);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -315,41 +327,18 @@
 
 <section id="rutina" class="rutina">
   <div class="wrap">
-    <div class="titulo"><span class="etiqueta">Paso a paso</span><h2>Tu rutina en seis momentos</h2></div>
-    <div class="pasos">
-      <article class="paso">
-        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8c10 8-10 14 0 22s0 10 0 10M24 8c10 8-10 14 0 22s0 10 0 10M36 8c10 8-10 14 0 22s0 10 0 10"/></svg></span><span class="numero">paso uno</span>
-        <span class="momento">Antes del lavado</span><h3>Prepara</h3><p>Aplica el prepoo de medios a puntas, espera de 20 a 30 minutos y lava.</p>
-        <div class="producto" data-paso="1"></div>
-      </article>
-      <article class="paso">
-        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C18 15 12 22 12 30a12 12 0 0 0 24 0c0-8-6-15-12-24Z"/><path d="M18 31a6 6 0 0 0 6 6"/></svg></span><span class="numero">paso dos</span>
-        <span class="momento">En cada lavado</span><h3>Limpia</h3><p>Masajea el shampoo en el cuero cabelludo y enjuaga.</p>
-        <div class="producto" data-paso="2"></div>
-      </article>
-      <article class="paso">
-        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="4"/><path d="M24 20c-7-6-4-13 0-14 4 1 7 8 0 14ZM28 24c6-7 13-4 14 0-1 4-8 7-14 0ZM24 28c7 6 4 13 0 14-4-1-7-8 0-14ZM20 24c-6 7-13 4-14 0 1-4 8-7 14 0Z"/></svg></span><span class="numero">paso tres</span>
-        <span class="momento">Cabello limpio y húmedo</span><h3>Nutre</h3><p>Deja la mascarilla de 15 a 20 minutos y enjuaga.</p>
-        <div class="producto" data-paso="3"></div>
-      </article>
-      <article class="paso">
-        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8c10 8-10 14 0 22s0 10 0 10M24 8c10 8-10 14 0 22s0 10 0 10M36 8c10 8-10 14 0 22s0 10 0 10"/></svg></span><span class="numero">paso cuatro</span>
-        <span class="momento">Sin enjuague</span><h3>Protege</h3><p>Aplica el leave-in y no lo enjuagues.</p>
-        <div class="producto" data-paso="4"></div>
-      </article>
-      <article class="paso">
-        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6C18 15 12 22 12 30a12 12 0 0 0 24 0c0-8-6-15-12-24Z"/><path d="M18 31a6 6 0 0 0 6 6"/></svg></span><span class="numero">paso cinco</span>
-        <span class="momento">Cuero cabelludo</span><h3>Fortalece</h3><p>Pon unas gotas, masajea suavemente y no enjuagues.</p>
-        <div class="producto" data-paso="5"></div>
-      </article>
-      <article class="paso">
-        <span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18Z"/><path d="M38 6v10M33 11h10"/></svg></span><span class="numero">paso seis</span>
-        <span class="momento">Toque final</span><h3>Sella</h3><p>Termina con unas gotas de brillo de medios a puntas.</p>
-        <div class="producto" data-paso="6"></div>
-      </article>
-    </div>
-    <div class="completa">
-      <div><h3>Llévate el combo completo</h3><p>Los seis productos: <strong id="precioRutina"></strong></p></div>
+    <div class="completa combo">
+      <span class="etiqueta">Tu rutina en seis pasos</span>
+      <h3>Llévate el combo completo</h3>
+      <ol class="lista-combo">
+        <li data-paso="1" data-momento="Antes del lavado"></li>
+        <li data-paso="2" data-momento="Lavado"></li>
+        <li data-paso="3" data-momento="Mascarilla, 15 a 20 min"></li>
+        <li data-paso="4" data-momento="Sin enjuague"></li>
+        <li data-paso="5" data-momento="En el cuero cabelludo"></li>
+        <li data-paso="6" data-momento="Toque final"></li>
+      </ol>
+      <p>Los seis productos: <strong id="precioRutina"></strong></p>
       <button id="rutinaCompleta">Agregar el combo</button>
     </div>
   </div>
@@ -537,13 +526,14 @@ function pintarRutina(){
   RUTINA = [];
   for (let paso = 1; paso <= 6; paso++){
     const p = PRODUCTOS.find(x => x.paso_rutina === paso);
-    document.querySelector(`[data-paso="${paso}"]`).innerHTML = p
-      ? `<strong>${esc(p.nombre)}</strong><button data-add="${p.id}">Agregar · ${dinero(p.precio)}</button>` : "";
+    const li = document.querySelector(`[data-paso="${paso}"]`);
+    li.hidden = !p;
+    li.innerHTML = p ? `<span><strong>${esc(p.nombre)}</strong><small>${li.dataset.momento}</small></span><em>${dinero(p.precio)}</em>` : "";
     if (p) RUTINA.push(p);
   }
   $("precioRutina").textContent = sumaTexto(RUTINA);
   document.querySelector(".completa").hidden = !RUTINA.length;
-  $("rutinaCompleta").textContent = `Agregar el combo (${RUTINA.length} productos)`;
+  $("rutinaCompleta").textContent = "Agregar el combo";
 }
 
 async function cargarProductos(){
