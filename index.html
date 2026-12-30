@@ -209,6 +209,11 @@
   /* Página unida: un solo fondo continuo, sin cortes entre secciones */
   html{overflow-x:clip}
   body{overflow-x:clip;background-color:#d9819e;background-image:radial-gradient(ellipse 70% 22% at 10% 25%,#e8a3b8,transparent),radial-gradient(ellipse 70% 22% at 90% 75%,#e8a3b8,transparent);background-size:100% 1400px}
+  .etiqueta,.rutina .etiqueta,.floral .etiqueta,.card .precio,.borde{color:var(--vino)}
+  .hero h1 em{color:#6b2340}
+  .hero h1,.hero p{text-shadow:0 0 6px #e2a0b6,0 0 12px #e2a0b6,0 0 3px #e2a0b6}
+  .card .info p,.hero p{font-weight:400}
+  #fondo{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;pointer-events:none}
   header{background:rgba(240,184,201,.94);border-bottom:0;box-shadow:0 8px 24px rgba(131,48,79,.12)}
   section,.hero,.banda,.rutina,.floral,.cierre{background:none;overflow:visible}
   .hero{isolation:auto}
@@ -271,7 +276,7 @@
   .hero{--logo:min(100vw,540px)}
   .hero p{margin-bottom:calc(var(--logo)*.27)}
   .hero .acciones{position:relative}
-  .hero .acciones::before{content:"";position:absolute;bottom:100%;left:50%;width:var(--logo);height:var(--logo);transform:translateX(-50%);z-index:-1;background:url(logo.jpg) center/contain no-repeat;mix-blend-mode:multiply;opacity:.25;pointer-events:none}
+  .hero .acciones::before{content:"";position:absolute;bottom:100%;left:50%;width:var(--logo);height:var(--logo);transform:translateX(-50%);z-index:-1;background:url(logo.jpg) center/contain no-repeat;mix-blend-mode:multiply;filter:brightness(1.12);opacity:.6;pointer-events:none}
   /* Productos: cada uno sobre su flor, igual que las categorías */
   .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:40px 24px}
   .card{position:relative;display:flex;flex-direction:column;text-align:center}
@@ -296,10 +301,10 @@
     .sello svg{width:17px;height:17px}
   }
   /* Entrada: los frascos llegan flotando antes de mostrar la tienda */
-  html.con-entrada{overflow:hidden;background:#5e2140}
-  #entrada{position:fixed;inset:0;z-index:100;cursor:pointer;touch-action:none;background:radial-gradient(ellipse 85% 65% at 50% 55%,#c9688a,#97405f 60%,#5e2140);animation:porSiAcaso 0s 12s forwards}
+  html.con-entrada{overflow:hidden;background:#49112f}
+  #entrada{position:fixed;inset:0;z-index:100;cursor:pointer;touch-action:none;background:radial-gradient(ellipse 85% 65% at 50% 55%,#c25a7d,#8b3155 60%,#49112f);animation:porSiAcaso 0s 12s forwards}
   #entrada canvas{position:absolute;inset:0;width:100%;height:100%}
-  #entrada i{position:absolute;clip-path:inset(0 0 3% 0);left:50%;top:15%;width:min(62vw,25vh);aspect-ratio:1;transform:translate(-50%,-42%) scale(.94);background:url(logo.jpg) center/contain no-repeat;filter:invert(1);mix-blend-mode:screen;opacity:0;transition:opacity 1.1s .15s,transform 1.6s .15s cubic-bezier(.2,.8,.2,1)}
+  #entrada i{position:absolute;z-index:1;clip-path:inset(0 0 3% 0);left:50%;top:15%;width:min(62vw,25vh);aspect-ratio:1;transform:translate(-50%,-42%) scale(.94);background:url(logo.jpg) center/contain no-repeat;filter:invert(1);mix-blend-mode:screen;opacity:0;transition:opacity 1.1s .15s,transform 1.6s .15s cubic-bezier(.2,.8,.2,1)}
   #entrada.golpe i{opacity:.85;transform:translate(-50%,-50%)}
   #entrada.frase i{opacity:0;transition:opacity .6s}
   #entrada p{position:absolute;left:24px;right:24px;top:46%;transform:translateY(-40%);text-align:center;color:#fbe4ea;font-size:clamp(1rem,4.4vw,1.35rem);letter-spacing:.08em;line-height:1.5;opacity:0;filter:blur(6px);text-shadow:0 3px 18px rgba(35,6,20,.7)}
@@ -327,6 +332,8 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tintaClara" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .984  0 0 0 0 .894  0 0 0 0 .918  -2 0 0 1.9 0"/></filter><filter id="tinta" color-interpolation-filters="sRGB">
   <feColorMatrix type="matrix" values="0 0 0 0 .37  0 0 0 0 .145  0 0 0 0 .25  -2 0 0 0 1.9"/></filter></svg>
 
+<canvas id="fondo" aria-hidden="true"></canvas>
+<script src="fondo.js" defer></script>
 <div class="anuncio">Cuidado capilar para mujer · Pedidos por WhatsApp</div>
 
 <header>
