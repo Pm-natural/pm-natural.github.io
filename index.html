@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P.M Natural · Cuidado natural para tu cabello</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&family=Parisienne&display=swap" rel="stylesheet">
 <style>
   :root{
     --fondo:#f0b8c9; --suave:#ebaabd; --medio:#e398af; --rosa:#c4617f;
@@ -210,7 +210,8 @@
   html{overflow-x:clip}
   body{overflow-x:clip;background-color:#d9819e;background-image:radial-gradient(ellipse 70% 22% at 10% 25%,#e8a3b8,transparent),radial-gradient(ellipse 70% 22% at 90% 75%,#e8a3b8,transparent);background-size:100% 1400px}
   .etiqueta,.rutina .etiqueta,.floral .etiqueta,.card .precio,.borde{color:var(--vino)}
-  .hero h1 em{color:#6b2340}
+  .hero h1{font-family:Parisienne,"Great Vibes","Segoe Script",cursive;font-size:clamp(2.3rem,10.4vw,4.4rem);line-height:1.5;-webkit-text-stroke:.6px currentColor}
+  .hero h1 em{color:#6b2340;font-style:normal;font-weight:400}
   .hero h1,.hero p{text-shadow:0 0 6px #e2a0b6,0 0 12px #e2a0b6,0 0 3px #e2a0b6}
   .card .info p,.hero p{font-weight:400}
   #fondo{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;pointer-events:none}
@@ -323,17 +324,17 @@
   .lista-combo em,.lista-combo small,.completa.combo p,.tipo span,.preguntas details p{font-weight:400}
   /* Flores realistas: se abren al llegar a ellas y reaccionan al cursor o al toque */
   .florece{perspective:600px;-webkit-tap-highlight-color:transparent}
-  .florece .icono.icono{position:relative;background:none;-webkit-mask:none;mask:none;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out,filter .5s;filter:drop-shadow(0 6px 7px rgba(79,28,52,.32))}
+  .florece .icono.icono{position:relative;background:none;-webkit-mask:none;mask:none;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .24s ease-out,filter .35s;filter:drop-shadow(0 6px 7px rgba(79,28,52,.32))}
   .florece .icono>*{grid-area:1/1}
   .florece .icono .rosa.rosa{width:100%;height:100%;overflow:visible;stroke:none}
   .rosa .vuelta{transform-origin:50px 50px;transform:rotate(var(--a))}
-  .rosa .petalo{transform-origin:50px 50px;transform:scale(.5,.42);opacity:0;transition:transform .9s cubic-bezier(.2,1.25,.4,1) var(--d),opacity .4s var(--d)}
-  .rosa .estambres{transform-origin:50px 50px;transform:scale(.6);transition:transform .8s cubic-bezier(.2,1.4,.4,1)}
+  .rosa .petalo{transform-origin:50px 50px;transform:scale(.5,.42);opacity:0;transition:transform .63s cubic-bezier(.2,1.25,.4,1) var(--d),opacity .28s var(--d)}
+  .rosa .estambres{transform-origin:50px 50px;transform:scale(.6);transition:transform .56s cubic-bezier(.2,1.4,.4,1)}
   .abierta .rosa .petalo{transform:none;opacity:1}
   .abierta .rosa .atras .petalo{transform:scale(.96)}
   .abierta .rosa .estambres{transform:none}
-  .florece .icono.icono>svg:not(.rosa){width:var(--dibujo,23%);height:var(--dibujo,23%);transform:translateZ(18px);transition:transform .5s cubic-bezier(.2,1.4,.4,1);stroke-width:2.4}
-  .florece .icono::after{content:"";grid-area:1/1;width:100%;height:100%;pointer-events:none;background:radial-gradient(circle at var(--mx,38%) var(--my,30%),rgba(255,250,248,.75),transparent 34%);mix-blend-mode:soft-light;opacity:.55;transition:opacity .4s}
+  .florece .icono.icono>svg:not(.rosa){width:var(--dibujo,23%);height:var(--dibujo,23%);transform:translateZ(18px);transition:transform .35s cubic-bezier(.2,1.4,.4,1);stroke-width:2.4}
+  .florece .icono::after{content:"";grid-area:1/1;width:100%;height:100%;pointer-events:none;background:radial-gradient(circle at var(--mx,38%) var(--my,30%),rgba(255,250,248,.75),transparent 34%);mix-blend-mode:soft-light;opacity:.55;transition:opacity .28s}
   .florece:is(:hover,.tocada) .icono.icono{filter:drop-shadow(0 16px 14px rgba(79,28,52,.42))}
   .florece:is(:hover,.tocada) .icono::after{opacity:1}
   .florece:is(:hover,.tocada) .rosa .petalo{transform:translateY(-2.5px) scale(1.05,1.07)}
@@ -341,7 +342,7 @@
   .florece:is(:hover,.tocada) .rosa .estambres{transform:rotate(24deg) scale(1.16)}
   .florece:is(:hover,.tocada) .icono.icono>svg:not(.rosa){transform:translateZ(42px) scale(1.14)}
   .florece:focus-visible{outline:2px solid var(--vino);outline-offset:4px;border-radius:18px}
-  .compra .florece::before{transition:scale .4s cubic-bezier(.2,1.6,.4,1);box-shadow:0 3px 7px rgba(79,28,52,.35)}
+  .compra .florece::before{transition:scale .28s cubic-bezier(.2,1.6,.4,1);box-shadow:0 3px 7px rgba(79,28,52,.35)}
   .compra .florece:is(:hover,.tocada)::before{scale:1.14}
   .flor,#abrir{--dibujo:29%}
   #abrir .icono.icono>svg:not(.rosa){stroke-width:3.6}
@@ -356,8 +357,8 @@
   .isotipo{position:relative}
   .isotipo img{position:relative}
   .flor-original{position:absolute;left:-15px;top:0;width:105px;height:105px}
-  .flor-original .fp{transform-origin:390px 208px;animation:abreLogo 1.1s cubic-bezier(.2,1.2,.4,1) backwards;transition:filter .4s}
-  .flor-original .fp:nth-of-type(4){animation-delay:.12s}.flor-original .fp:nth-of-type(5){animation-delay:.24s}.flor-original .fp:nth-of-type(6){animation-delay:.36s}.flor-original .fp:nth-of-type(7){animation-delay:.48s}
+  .flor-original .fp{transform-origin:390px 208px;animation:abreLogo .8s cubic-bezier(.2,1.2,.4,1) backwards;transition:filter .4s}
+  .flor-original .fp:nth-of-type(4){animation-delay:.08s}.flor-original .fp:nth-of-type(5){animation-delay:.16s}.flor-original .fp:nth-of-type(6){animation-delay:.24s}.flor-original .fp:nth-of-type(7){animation-delay:.32s}
   @keyframes abreLogo{from{transform:scale(.2) rotate(-25deg);opacity:0}}
   .logo:hover .fp{filter:brightness(1.1) saturate(1.25)}
   @media(prefers-reduced-motion:reduce){.logo::after,.flor-original .fp{animation:none}}
@@ -429,30 +430,38 @@
   @media(max-width:480px){#carrito{padding:18px 16px}.cabeza{padding-left:70px}}
   @media(max-height:620px){.flor-vacia .icono{width:140px;height:140px}#cerrar .icono{width:50px;height:50px}}
   /* Entrada: los frascos llegan flotando antes de mostrar la tienda */
-  html.con-entrada{overflow:hidden;background:#49112f}
-  #entrada{position:fixed;inset:0;z-index:100;cursor:pointer;touch-action:none;background:radial-gradient(ellipse 85% 65% at 50% 55%,#c25a7d,#8b3155 60%,#49112f);animation:porSiAcaso 0s 12s forwards}
+  html.con-entrada{overflow:hidden;background:#b85a7e}
+  html.con-entrada body>:not(#entrada):not(svg){visibility:hidden}      /* la tienda no gasta mientras está la entrada */
+  #entrada{position:fixed;inset:0;z-index:100;cursor:pointer;touch-action:none;background:radial-gradient(ellipse 85% 65% at 50% 55%,#e092ac,#cf7292 60%,#ab4c71);animation:porSiAcaso 0s 12s forwards}
   #entrada canvas{position:absolute;inset:0;width:100%;height:100%}
-  #entrada i{position:absolute;z-index:1;clip-path:inset(0 0 3% 0);left:50%;top:15%;width:min(62vw,25vh);aspect-ratio:1;transform:translate(-50%,-42%) scale(.94);background:url(logo.jpg) center/contain no-repeat;filter:invert(1);mix-blend-mode:screen;opacity:0;transition:opacity 1.1s .15s,transform 1.6s .15s cubic-bezier(.2,.8,.2,1)}
-  #entrada.golpe i{opacity:.85;transform:translate(-50%,-50%)}
-  #entrada.frase i{opacity:0;transition:opacity .6s}
-  #entrada p{position:absolute;left:24px;right:24px;top:46%;transform:translateY(-40%);text-align:center;color:#fbe4ea;font-size:clamp(1rem,4.4vw,1.35rem);letter-spacing:.08em;line-height:1.5;opacity:0;filter:blur(6px);text-shadow:0 3px 18px rgba(35,6,20,.7)}
-  #entrada p b{display:block;width:min(66vw,36vh,340px);aspect-ratio:685/1025;margin:0 auto 16px;background:url(logo.jpg) 40.5% 36%/157.7% no-repeat;filter:url(#tintaClara)}
-  #entrada.frase p{opacity:1;filter:none;transform:translateY(-50%);transition:opacity .9s .35s,filter .9s .35s,transform 1.4s .35s cubic-bezier(.2,.8,.2,1)}
-  #entrada span{position:absolute;right:18px;top:16px;font-size:.78rem;letter-spacing:.06em;color:var(--vino);background:rgba(248,211,222,.7);border-radius:999px;padding:5px 14px}
+  #entrada .esquina{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(79,28,52,.3))}
+  #entrada .esquina .rosa{width:100%;height:100%;overflow:visible}
+  #entrada .arriba{width:210px;height:210px;left:-96px;top:-92px;opacity:.85}
+  #entrada .abajo{width:290px;height:290px;right:-140px;bottom:-130px;opacity:.7}
+  #entrada p{position:absolute;left:24px;right:24px;top:46%;transform:translateY(-50%);text-align:center;color:transparent;font-weight:500;font-size:clamp(1rem,4.4vw,1.35rem);letter-spacing:.08em;line-height:1.5;opacity:0}
+  #entrada p b{display:block;position:relative;width:min(66vw,36vh,340px);aspect-ratio:685/1025;margin:0 auto 16px;will-change:transform}
+  #entrada p canvas{left:-13.14%;top:0;width:126.28%;height:100%}
+  #entrada.medio p{opacity:1}
+  #entrada q{quotes:none;display:block;width:max-content;max-width:100%;margin:0 auto;padding:4px 14px 8px;text-wrap:balance;font:400 clamp(1.8rem,8.7vw,2.4rem)/1.25 Parisienne,"Great Vibes","Segoe Script",cursive;letter-spacing:.01em;color:var(--vino);text-shadow:0 0 6px #edbccb,0 0 14px #edbccb;opacity:0;-webkit-mask:linear-gradient(100deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;mask:linear-gradient(100deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat}
+  #entrada q::after{content:"❀";display:block;margin-top:2px;font:400 1.05rem/1 sans-serif;color:var(--fuerte)}
+  #entrada.frase q{opacity:1;-webkit-mask-position:0 0;mask-position:0 0;transition:opacity .3s .3s,-webkit-mask-position 1.5s .3s ease-in-out,mask-position 1.5s .3s ease-in-out}      /* aparece como si se escribiera a mano */
+  #entrada>span{position:absolute;right:18px;top:16px;font-size:.78rem;letter-spacing:.06em;color:var(--vino);background:rgba(248,211,222,.7);border-radius:999px;padding:5px 14px}
   #entrada.fuera{opacity:0;transition:opacity .7s ease;pointer-events:none}
   #entrada.lista{animation:none}
-  #entrada em{position:absolute;left:50%;top:74%;transform:translateX(-50%);white-space:nowrap;font:400 1rem Jost,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fbe4ea;border:1px solid #f8d3de;border-radius:999px;padding:13px 30px;opacity:0;pointer-events:none;transition:opacity .4s}
+  #entrada em{position:absolute;z-index:2;left:50%;top:71%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap;font:500 1.1rem Jost,system-ui,sans-serif;letter-spacing:.02em;color:var(--vino);text-shadow:0 0 6px #e9b0c2,0 0 12px #e9b0c2;opacity:0;pointer-events:none;transition:opacity .4s}
+  #entrada em .icono{display:grid;place-items:center;width:128px;height:128px}
+  #entrada em .icono>svg:not(.rosa){fill:none;stroke:var(--vino);stroke-linecap:round;stroke-linejoin:round}
   #entrada.espera em{opacity:1;animation:latir 1.8s ease-in-out infinite alternate}
-  #entrada.espera p{opacity:1;filter:none;transform:translateY(-54%);font-size:0;transition:opacity .7s}
-  #entrada.espera span{display:none}
-  @keyframes latir{to{scale:1.06;background:rgba(248,211,222,.18)}}
+  #entrada.espera p{opacity:1;transition:opacity .7s}
+  #entrada.espera>span{display:none}
+  @keyframes latir{to{scale:1.06}}
   @keyframes porSiAcaso{to{visibility:hidden}}
   @media(prefers-reduced-motion:reduce){#entrada{display:none}}
 </style>
 <noscript><style>#entrada{display:none}</style></noscript>
 </head>
 <body>
-<div id="entrada" aria-hidden="true"><i></i><canvas></canvas><p><b></b>Belleza que nace de la naturaleza</p><span>Toca para saltar</span><em>Toca para entrar</em></div>
+<div id="entrada" aria-hidden="true"><canvas></canvas><u class="esquina arriba"></u><u class="esquina abajo"></u><p><b></b><q>Belleza que nace de la naturaleza</q></p><span>Toca para saltar</span><em><span class="icono"><svg viewBox="0 0 48 48"><path d="M10 24h28M27 13l11 11-11 11"/></svg></span>Toca para entrar</em></div>
 <script>document.documentElement.classList.add("con-entrada")</script>
 <script src="entrada.js" defer onerror="document.getElementById('entrada').remove();document.documentElement.classList.remove('con-entrada')"></script>
 
@@ -859,12 +868,12 @@ document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style=
 function dibujarFlor({tono = "Claro", centro = 15.5, texto = false, fondo = false} = {}){
   const petalo = "M50 51C40 45 33 28 36 14C38 5 45 2 50 5.5C55 2 62 5 64 14C67 28 60 45 50 51Z";
   const venas = "M50 46C49.5 34 49.8 22 50 10M49 42C45 33 42.5 24 42 14M51 42C55 33 57.5 24 58 14M48 40C42 34 39 27 38 20M52 40C58 34 61 27 62 20";
-  const capa = (clase, giro, espera) => `<g class="${clase}">${Array.from({length: 8}, (_, i) => `<g class="vuelta" style="--a:${i * 45 + giro}deg"><g class="petalo" style="--d:${espera + i * 35}ms"><path d="${petalo}" fill="url(#${clase}${tono})" stroke="#7d2a4a" stroke-opacity=".35" stroke-width="${texto || fondo ? .25 : .5}"/><path d="${venas}" fill="none" stroke="${tono === "Oscuro" ? "#e58fab" : "#a03f63"}" stroke-opacity="${texto ? .5 : .28}" stroke-width="${texto ? .25 : .45}" stroke-linecap="round"/><path d="M39.5 13C41 7 46 5 49 8" fill="none" stroke="#fff3f5" stroke-opacity="${tono === "Claro" ? .7 : .4}" stroke-width="${texto ? .3 : .9}" stroke-linecap="round"/></g></g>`).join("")}</g>`;
+  const capa = (clase, giro, espera) => `<g class="${clase}">${Array.from({length: 8}, (_, i) => `<g class="vuelta" style="--a:${i * 45 + giro}deg"><g class="petalo" style="--d:${espera + i * 24}ms"><path d="${petalo}" fill="url(#${clase}${tono})" stroke="#7d2a4a" stroke-opacity=".35" stroke-width="${texto || fondo ? .25 : .5}"/><path d="${venas}" fill="none" stroke="${tono === "Oscuro" ? "#e58fab" : "#a03f63"}" stroke-opacity="${texto ? .5 : .28}" stroke-width="${texto ? .25 : .45}" stroke-linecap="round"/><path d="M39.5 13C41 7 46 5 49 8" fill="none" stroke="#fff3f5" stroke-opacity="${tono === "Claro" ? .7 : .4}" stroke-width="${texto ? .3 : .9}" stroke-linecap="round"/></g></g>`).join("")}</g>`;
   const cuantos = 18, estambres = Array.from({length: cuantos}, (_, i) => {
     const a = i * 2 * Math.PI / cuantos, r = centro + (i % 2 ? 5 : 2.5), x = (50 + Math.cos(a) * r).toFixed(1), y = (50 + Math.sin(a) * r).toFixed(1);
     return `<path d="M50 50L${x} ${y}" stroke="#c4617f" stroke-width=".5"/><circle cx="${x}" cy="${y}" r="1.25" fill="url(#polen)"/>`;
   }).join("");
-  return `<svg class="rosa" viewBox="0 0 100 100" aria-hidden="true">${capa("atras", 22.5, 0)}${capa("frente", 0, 160)}${texto ? `<circle cx="50" cy="50" r="41" fill="url(#centroTexto)"/>` : ""}${texto || fondo ? "" : `<g class="estambres">${estambres}</g>`}${texto || fondo ? "" : `<circle cx="50" cy="50" r="${centro}" fill="url(#centro)"/>`}</svg>`;
+  return `<svg class="rosa" viewBox="0 0 100 100" aria-hidden="true">${capa("atras", 22.5, 0)}${capa("frente", 0, 110)}${texto ? `<circle cx="50" cy="50" r="41" fill="url(#centroTexto)"/>` : ""}${texto || fondo ? "" : `<g class="estambres">${estambres}</g>`}${texto || fondo ? "" : `<circle cx="50" cy="50" r="${centro}" fill="url(#centro)"/>`}</svg>`;
 }
 const abrirFlor = new IntersectionObserver(vistas => vistas.forEach(v => { if (v.isIntersecting){ v.target.classList.add("abierta"); abrirFlor.unobserve(v.target); } }), {threshold: .35});
 function florecer(e, opciones){

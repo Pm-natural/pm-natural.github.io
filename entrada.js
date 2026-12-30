@@ -1,36 +1,32 @@
-// Entrada de la tienda: los frascos llegan flotando, se rozan y sueltan pétalos.
+// Entrada de la tienda: al tocar, a la chica del logo le vuela el cabello, su flor suelta pétalos y aparece la frase.
 (() => {
   const capa = document.getElementById("entrada");
   if (!capa) return;
   const quitar = () => { capa.remove(); document.documentElement.classList.remove("con-entrada"); };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return quitar();
 
-  // nombre, alto, lugar final (x, y), de dónde llega (x, y), giro inicial y segundo de salida; medidas en frascos
-  const PIEZAS = [
-    ["gotas-de-brillo",      .98, -1.14, -.38, -3.2, -1.6, -.7, .30],
-    ["gotero-capilar",       1.1,  1.14, -.42,  3.2, -1.6,  .7, .34],
-    ["aceite-crecimiento",   1.32, -.6,  -.54, -2.4, -3,    .6, .20],
-    ["leave-in-capilar",     1.28,  .6,  -.52,  2.4, -3,   -.6, .24],
-    ["shampoo-capilar",      1.5,   0,   -.62,  0,   -4,    .35, .12],
-    ["mascarilla-chocolate", 1,     0,    .62,  0,    3.4, -.3, 0],
-    ["prepoo-capilar",       1,    -.89,  .66, -3.4,  1.3, -.5, .1],
-    ["mascarilla-anticaida", 1,     .89,  .66,  3.4,  1.3,  .5, .1]
-  ];
+  // logo con su flor a color, flores en las esquinas y el botón con forma de flor, igual que en la tienda
+  const florLogo = document.querySelector(".flor-original"), dibujar = typeof dibujarFlor === "function";
+  if (dibujar){
+    capa.querySelectorAll(".esquina").forEach(e => { e.innerHTML = dibujarFlor(); setTimeout(() => e.classList.add("abierta"), 60); });
+    florecer(capa.querySelector("em"), {tono: "Oscuro"});
+  }
   const FRASE = 3.5, FIN = 6.2, PASO = 1 / 120;
   const lienzo = capa.querySelector("canvas"), g = lienzo.getContext("2d");
-  let W, H, U, X, Y, frascos, petalos = [], reloj = 0, toque = -1, brisa = 0, lento = false, semilla = 11;
+  let W, H, U, X, Y, petalos = [], reloj = 0, brotaron = false, brisa = 0, lento = false, semilla = 11;
   const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
   const entre = (a, b) => a + azar() * (b - a);
 
-  const cargar = datos => new Promise((si, no) => {
-    const im = new Image();
-    im.onload = () => si({im, datos}); im.onerror = no;
-    im.src = `productos/entrada/${datos[0]}.webp`;
-  });
+  const cargar = src => new Promise((si, no) => { const im = new Image(); im.onload = () => si(im); im.onerror = no; im.src = src; });
+  const dibujoFlor = () => {                             // la flor a color del logo de la barra, como imagen
+    if (!florLogo) return null;
+    const c = florLogo.cloneNode(true); c.setAttribute("xmlns", "http://www.w3.org/2000/svg"); c.setAttribute("width", 1080); c.setAttribute("height", 1080);
+    return cargar("data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(c))).catch(() => null);
+  };
   const hoja = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };
 
 
-  // Ruido procedural: valores al azar unidos con curvas suaves (x, y, tiempo). Mueve la neblina, los pétalos y los frascos.
+  // Ruido procedural: valores al azar unidos con curvas suaves (x, y, tiempo). Mueve la neblina, y los pétalos.
   const TABLA = new Float32Array(512), ORDEN = new Uint8Array(512);
   for (let i = 0; i < 256; i++){ TABLA[i] = TABLA[i + 256] = azar(); ORDEN[i] = i; }
   for (let i = 255; i > 0; i--){ const j = Math.floor(azar() * (i + 1)), t = ORDEN[i]; ORDEN[i] = ORDEN[j]; ORDEN[j] = t; }
@@ -89,7 +85,7 @@
     }
     x.globalCompositeOperation = "source-over";           // bordes en penumbra
     const v = x.createRadialGradient(w / 2, h * .55, m * .2, w / 2, h * .55, m * .68);
-    v.addColorStop(0, "rgba(50,8,30,0)"); v.addColorStop(1, "rgba(50,8,30,.6)"); x.fillStyle = v; x.fillRect(0, 0, w, h);
+    v.addColorStop(0, "rgba(112,32,66,0)"); v.addColorStop(1, "rgba(112,32,66,.42)"); x.fillStyle = v; x.fillRect(0, 0, w, h);
     estudio = c;
   }
 
@@ -100,8 +96,8 @@
     return Math.min(1, Math.max(0, (vecinos - alto[m + x]) * fuerza));
   }
 
-  // gradación de color, solo en la escena: sombras vino, medios rosados y luces cálidas. Los frascos conservan su color real.
-  const TONO = [[38, 3, 26], [176, 52, 96], [255, 206, 196]], tono = [0, 0, 0];
+  // gradación de color, solo en la escena: los mismos rosados del fondo de la tienda.
+  const TONO = [[112, 32, 66], [205, 104, 141], [255, 224, 230]], tono = [0, 0, 0];
   function gradar(v){
     v = v * v * (3 - 2 * v);                             // curva de contraste
     const i = v < .5 ? 0 : 1, f = v * 2 - i;
@@ -128,7 +124,7 @@
       for (let y = 0, k = 0; y < h; y++) for (let x = 0; x < w; x++, k++){
         const dx = (relieve[x < w - 1 ? k + 1 : k] - relieve[x ? k - 1 : k]) * 9, dy = (relieve[y < h - 1 ? k + w : k] - relieve[y ? k - w : k]) * 9;
         const dif = iluminar(dx, dy, .36 + ruido(x * .06, y * .06, 60 + t * .1) * .4);
-        const claro = Math.min(.42, brillo[0] * brillo[0] * .22), sombra = Math.min(.88, .16 + Math.max(0, .86 - dif) * 1.9 + hundido(relieve, w, h, x, y, 5, 5) * .5);
+        const claro = Math.min(.42, brillo[0] * brillo[0] * .22), sombra = Math.min(.8, .05 + Math.max(0, .86 - dif) * 1.9 + hundido(relieve, w, h, x, y, 5, 5) * .5);
         const total = claro + sombra * (1 - claro), m = total ? claro / total : 0, o = k * 4;
         gradar(m);                                         // de vino profundo a rosa cálido
         d[o] = tono[0]; d[o + 1] = tono[1]; d[o + 2] = tono[2]; d[o + 3] = total * 255;
@@ -183,39 +179,78 @@
     g.restore();
   }
 
-  // reflejo planar: los tres potes de delante se repiten al revés en un suelo pulido y se van apagando hacia abajo
-  let espejo, ex, suelo;
-  function crearEspejo(){ suelo = Y + U * 1.17; [espejo, ex] = hoja(Math.ceil(W), Math.ceil(U * .8)); }
-  function pintarReflejo(visible){
-    ex.setTransform(1, 0, 0, 1, 0, 0); ex.globalCompositeOperation = "source-over"; ex.clearRect(0, 0, espejo.width, espejo.height);
-    for (const b of frascos) if (b.jarro && reloj > b.t){
-      ex.globalAlpha = Math.max(0, 1 - Math.hypot(b.x - b.fx, b.y - b.fy) / U);
-      ex.setTransform(1, 0, 0, 1, b.x, suelo - b.y); ex.scale(1, -1); ex.rotate(b.a); ex.drawImage(b.im, -b.w / 2, -b.h / 2, b.w, b.h);
+  // La chica del logo. Su cara, su cuello y la flor quedan quietos; el cabello se peina punto por punto con el viento,
+  // más cuanto más cerca de las puntas. Medidas en los 1080 puntos del logo original.
+  const ZONA = {x: 70, y: 20, w: 865, h: 1025}, TINTA = [94, 37, 64];
+  const suave = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const tramo = (pares, v) => { for (let i = 1; i < pares.length; i++) if (v <= pares[i][0]){ const [a, p] = pares[i - 1], [b, q] = pares[i]; return p + (q - p) * Math.max(0, (v - a) / (b - a)); } return pares[pares.length - 1][1]; };
+  // hasta dónde llegan los mechones sueltos: la línea que baja de la oreja al hombro es el cuello y no se mueve
+  const BORDE_IZQ = [[300, 364], [370, 382], [480, 384], [550, 372], [620, 344], [680, 304], [720, 268]];
+  const BORDE_DER = [[230, 694], [420, 697], [500, 712], [560, 731], [760, 731]];
+  const soltura = (x, y) => x < 560
+    ? suave(300, 720, y) * (1 - suave(0, y < 590 ? 24 : 14, x - tramo(BORDE_IZQ, y))) * (y < 760 ? 1 : 0)
+    : suave(230, 690, y) * suave(0, 24, x - tramo(BORDE_DER, y)) * (y < 760 ? 1 : 0);
+  let chica;
+  function crearChica(logo, flor){
+    const marco = capa.querySelector("p b"), e = marco.clientWidth / 685 * Math.min(devicePixelRatio || 1, 2), w = Math.round(ZONA.w * e), h = Math.round(ZONA.h * e);
+    const [lona, x] = hoja(w, h), [, t] = hoja(w, h);
+    t.fillStyle = "#fff"; t.fillRect(0, 0, w, h); t.drawImage(logo, -ZONA.x * e, -ZONA.y * e, 1080 * e, 1080 * e);
+    const d = t.getImageData(0, 0, w, h).data, trazo = new Uint8ClampedArray(w * h), fijo = x.createImageData(w, h), letras = x.createImageData(w, h), puntos = [], pesos = [];
+    for (let k = 0; k < w * h; k++){
+      trazo[k] = 484 - 2 * d[k * 4];
+      const px = k % w / e + ZONA.x, py = Math.floor(k / w) / e + ZONA.y, s = soltura(px, py);
+      if (s > .004){ puntos.push(k); pesos.push(s); continue; }
+      const quieto = px < 560 ? py > 330 : py > 260 && px < 760;                  // cara, cuello y hombro: el cabello no puede copiar sus trazos
+      const destino = py > 805 ? letras : fijo; TINTA.forEach((c, j) => destino.data[k * 4 + j] = c); destino.data[k * 4 + 3] = py > 1052 ? 0 : trazo[k]; if (quieto) trazo[k] = 0;
     }
-    ex.setTransform(1, 0, 0, 1, 0, 0); ex.globalAlpha = 1; ex.globalCompositeOperation = "destination-in";
-    const f = ex.createLinearGradient(0, 0, 0, espejo.height);
-    f.addColorStop(0, "rgba(0,0,0,.5)"); f.addColorStop(.4, "rgba(0,0,0,.2)"); f.addColorStop(1, "rgba(0,0,0,0)");
-    ex.fillStyle = f; ex.fillRect(0, 0, espejo.width, espejo.height);
-    g.save(); g.globalAlpha = visible; g.translate(0, suelo);
-    for (let y = 0; y < espejo.height; y += 3){          // el suelo ondula apenas, como agua quieta
-      const mueve = (ruido(y * .09, brisa * .8, 150) - .5) * y * .07;
-      g.drawImage(espejo, 0, y, espejo.width, 3, mueve, y, espejo.width, 3);
+    const capas = [fijo, letras].map(f => { const [c, q] = hoja(w, h); q.putImageData(f, 0, 0); return c; });
+    const [base, bx] = hoja(w, h); if (flor) bx.drawImage(flor, -ZONA.x * e, -ZONA.y * e, 1080 * e, 1080 * e); bx.drawImage(capas[0], 0, 0);
+    // piel: un velo claro en el rostro, el cuello y el hombro, con sombra bajo la mandíbula, para que se vea su volumen
+    const [piel, px] = hoja(w, h); px.scale(e, e); px.translate(-ZONA.x, -ZONA.y);
+    const cuerpo = new Path2D("M545 98C590 105 622 140 632 188C640 218 664 236 681 246C688 262 672 278 674 292C686 304 684 318 682 330C692 342 684 352 688 366C696 384 696 404 680 409C662 416 640 416 626 422C604 450 594 500 596 552C598 580 612 590 640 592C690 594 722 620 725 660C726 700 720 730 711 755L700 830L330 830L292 720C330 672 400 610 430 545C452 498 462 440 448 398C444 386 438 384 430 382C446 380 458 366 466 366C440 340 420 330 400 300L400 210L500 170C520 150 530 120 545 98Z");
+    let f = px.createLinearGradient(0, 380, 0, 800); f.addColorStop(0, "rgba(255,228,234,.62)"); f.addColorStop(.55, "rgba(255,220,229,.46)"); f.addColorStop(1, "rgba(255,214,225,0)");
+    px.fillStyle = f; px.fill(cuerpo); px.save(); px.clip(cuerpo);
+    f = px.createRadialGradient(0, 0, 0, 0, 0, 1); f.addColorStop(0, "rgba(150,52,92,.42)"); f.addColorStop(1, "rgba(150,52,92,0)");
+    for (const [sx, sy, rx, ry, giro] of [[560, 446, 150, 62, .16], [452, 520, 46, 170, .28], [604, 560, 34, 120, 0]]){ px.save(); px.translate(sx, sy); px.rotate(giro); px.scale(rx, ry); px.fillStyle = f; px.beginPath(); px.arc(0, 0, 1, 0, 7); px.fill(); px.restore(); }
+    f = px.createRadialGradient(590, 300, 0, 590, 300, 90); f.addColorStop(0, "rgba(240,120,150,.3)"); f.addColorStop(1, "rgba(240,120,150,0)");
+    px.fillStyle = f; px.beginPath(); px.rect(400, 200, 300, 210); px.fill(); px.restore();
+    px.globalCompositeOperation = "destination-out"; f = px.createLinearGradient(0, 640, 0, 800); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(1, "#000"); px.fillStyle = f; px.fillRect(0, 640, 1080, 440);
+    const [melena, mx] = hoja(w, h), pelo = mx.createImageData(w, h);
+    for (const k of puntos) TINTA.forEach((c, j) => pelo.data[k * 4 + j] = c);
+    marco.append(lona);
+    chica = {marco, x, w, h, e, trazo, base, piel, letras: capas[1], melena, mx, pelo, puntos: Int32Array.from(puntos), pesos: Float32Array.from(pesos), ondas: new Float32Array(h * 4)};
+  }
+  function peinar(t, fuerza, golpe, letras){
+    const {x, w, h, e, trazo, base, melena, mx, pelo, puntos, pesos, ondas} = chica, d = pelo.data, brisaLenta = (ruido(t * .7, 3, 200) - .5) * 34;
+    for (let y = 0; y < h; y++) for (let lado = 0; lado < 2; lado++){           // la ondulación baja de la raíz a las puntas
+      const v = y / e, f = lado * 1.7, vuela = lado ? 26 * fuerza + golpe * golpe / 70 : -16 * fuerza - golpe * golpe / 90;      // se abre hacia afuera, sin cruzar la cara ni el cuello
+      ondas[y * 4 + lado * 2] = ((Math.sin(v * .0112 - t * 3 + f) * 36 + Math.sin(v * .023 - t * 4.4 + f * 2) * 12 + brisaLenta) * fuerza + vuela) * e;
+      ondas[y * 4 + lado * 2 + 1] = (Math.cos(v * .0112 - t * 3 + f) * 14 * fuerza - Math.abs(golpe) * .4) * e;
     }
-    g.restore();
+    const medio = (560 - ZONA.x) * e;
+    for (let i = 0; i < puntos.length; i++){
+      const k = puntos[i], s = pesos[i], py = k / w | 0, px = k - py * w, o = py * 4 + (px > medio ? 2 : 0);
+      const sx = px - ondas[o] * s, sy = py - ondas[o + 1] * s, x0 = Math.floor(sx), y0 = Math.floor(sy);
+      if (x0 < 0 || y0 < 0 || x0 > w - 2 || y0 > h - 2){ d[k * 4 + 3] = 0; continue; }
+      const u = sx - x0, v = sy - y0, q = y0 * w + x0;
+      d[k * 4 + 3] = (trazo[q] * (1 - u) + trazo[q + 1] * u) * (1 - v) + (trazo[q + w] * (1 - u) + trazo[q + w + 1] * u) * v;
+    }
+    mx.putImageData(pelo, 0, 0);
+    x.clearRect(0, 0, w, h); x.globalAlpha = Math.min(1, fuerza * 2); x.drawImage(chica.piel, 0, 0); x.globalAlpha = 1; x.drawImage(base, 0, 0); x.drawImage(melena, 0, 0);
+    if (letras > 0){ x.globalAlpha = letras; x.drawImage(chica.letras, 0, 0); }
   }
 
-  // sombra suave: varias capas, cada una más lejos, más abierta y más tenue, así el borde se va deshaciendo
-  function sombraDe(im){
-    const m = 130, [c, x] = hoja(im.width / 2 + m * 2, im.height / 2 + m * 2);
-    for (const [difuso, baja, a] of [[10, 3, .42], [26, 12, .34], [52, 28, .3], [84, 46, .26]]){
-      x.shadowColor = `rgba(35,6,20,${a})`; x.shadowBlur = difuso; x.shadowOffsetX = 2000 + baja * .55; x.shadowOffsetY = baja;
-      x.drawImage(im, m - 2000, m, im.width / 2, im.height / 2);
-    }
-    return {c, m};
+  const SALE = 1.15;                                     // la ráfaga de viento llega con el acorde del arpa
+  function moverChica(){
+    const s = Math.max(0, reloj - SALE), empieza = suave(0, 1, reloj);
+    chica.marco.style.transform = `scale(${1 + .05 * suave(.2, 1.6, reloj) * (1 - suave(2.8, 3.9, reloj))})`;
+    if (lento && turno % 2) return;
+    peinar(reloj, empieza * (.62 + .9 * suave(0, .5, s) * Math.exp(-s * .6)), 105 * Math.exp(-s * 1.1) * Math.sin(s * 3.2),
+      reloj < 2 ? 1 - suave(0, .5, reloj) : suave(FRASE, FRASE + .7, reloj));
   }
 
   // pétalos dibujados una sola vez, con luz, nervios y borde claro
-  const TONOS = [["#ff6b6b", "#e01f2d", "#8f0a18"], ["#ff8578", "#ee2f35", "#a30f1c"], ["#f04a4f", "#c4101f", "#6e0512"], ["#ff5a55", "#d61626", "#7d0714"]];
+  const TONOS = [["#ffa3bd", "#ec6d95", "#a02c56"], ["#ffb6ca", "#f187a7", "#b84f74"], ["#cf4f7c", "#92264f", "#4f1c34"], ["#ffc6d6", "#f69db8", "#c4517a"]];
   const DIBUJOS = TONOS.map(([luz, medio, fondo], i) => {
     const [c, x] = hoja(120, 150);
     x.translate(60, 140);
@@ -232,8 +267,8 @@
   });
 
   // cada pétalo se ilumina de antemano en 16 giros, así al moverse solo hay que elegir el dibujo
-  const GIROS = 16;
-  const ILUMINADOS = DIBUJOS.map((dibujo, i) => {
+  const GIROS = 16, [HOJA, hx] = hoja(72 * GIROS, 90 * DIBUJOS.length);      // todos en una sola hoja: así el teléfono los pinta de un tirón
+  DIBUJOS.forEach((dibujo, i) => {
     const w = 72, h = 90, [, x] = hoja(w, h); x.drawImage(dibujo, 0, 0, w, h);
     const color = x.getImageData(0, 0, w, h).data, alto = new Float32Array(w * h), rugoso = new Float32Array(w * h), fino = new Float32Array(w * h);
     for (let y = 0; y < h; y++) for (let q = 0; q < w; q++){
@@ -242,90 +277,46 @@
       rugoso[y * w + q] = Math.min(.85, .3 + ruido(u * 3 + i * 5, v * 4, 40) * .4 + nervio * .05);
       fino[y * w + q] = Math.min(1, Math.max(0, .12 + u * u * .75 + v * v * .4 - nervio * .12));      // borde y punta finos, base y nervios gruesos
     }
-    return Array.from({length: GIROS}, (_, k) => {
-      const [c, z] = hoja(w, h), foto = z.createImageData(w, h), d = foto.data, a = k / GIROS * 2 * Math.PI, co = Math.cos(a), si = Math.sin(a);
+    for (let k = 0; k < GIROS; k++){
+      const foto = hx.createImageData(w, h), d = foto.data, a = k / GIROS * 2 * Math.PI, co = Math.cos(a), si = Math.sin(a);
       for (let y = 1; y < h - 1; y++) for (let q = 1; q < w - 1; q++){
         const p = y * w + q, o = p * 4; if (!color[o + 3]) continue;
         const dif = iluminar((alto[p + 1] - alto[p - 1]) * .8, (alto[p + w] - alto[p - w]) * .8, rugoso[p], co, si);
         const luz = (.3 + dif * .85) * (1 - .6 * hundido(alto, w, h, q, y, 9, .55));
-        const pasa = detras * fino[p];                       // dispersión subsuperficial: la luz sale por lo fino, teñida de rojo cálido
-        d[o] = revelar(color[o] / 255 * luz * 1.15 + pasa * 1.1 + brillo[0] * .3);
-        d[o + 1] = revelar(color[o + 1] / 255 * luz * .8 + pasa * .13 + brillo[1] * .24);
-        d[o + 2] = revelar(color[o + 2] / 255 * luz * .8 + pasa * .07 + brillo[2] * .24);
+        const pasa = detras * fino[p];                       // dispersión subsuperficial: la luz sale por lo fino, teñida de rosa cálido
+        d[o] = revelar(color[o] / 255 * luz * 1.18 + pasa * .6 + brillo[0] * .3);
+        d[o + 1] = revelar(color[o + 1] / 255 * luz * .84 + pasa * .16 + brillo[1] * .13);
+        d[o + 2] = revelar(color[o + 2] / 255 * luz * .95 + pasa * .28 + brillo[2] * .17);
         d[o + 3] = color[o + 3];
       }
-      z.putImageData(foto, 0, 0);
-      return c;
-    });
+      hx.putImageData(foto, k * w, i * h);
+    }
   });
 
-  // el aceite y el ámbar dejan pasar la luz: se encienden por dentro, más hacia el centro; la etiqueta no cambia
-  function translucido(im){
-    const w = im.width, h = im.height, [c, x] = hoja(w, h); x.drawImage(im, 0, 0);
-    try {
-      const foto = x.getImageData(0, 0, w, h), d = foto.data;
-      for (let o = 0; o < d.length; o += 4){
-        const r = d[o], v = d[o + 1], a = d[o + 2]; if (!d[o + 3] || r < 50 || r < v || v < a) continue;
-        const color = Math.min(1, Math.max(0, (r - a) / r - .35) * 2.2), q = o / 4, u = (q % w) / w * 2 - 1, y = Math.floor(q / w) / h;
-        const k = color * (1 - u * u * .8) * Math.max(0, 1 - ((y - .68) / .4) ** 2) * .5;
-        d[o] += (255 - r) * k; d[o + 1] += (r * .72 - v) * k * .6 + v * k * .35;
-      }
-      x.putImageData(foto, 0, 0);
-    } catch { return im; }
-    return c;
-  }
-
   function petalo(x, y, vx, vy, r){
-    petalos.push({x, y, vx, vy, r, c: ILUMINADOS[Math.floor(azar() * ILUMINADOS.length)], a: entre(0, 6.28), va: entre(-1.6, 1.6),
+    petalos.push({x, y, vx, vy, r, c: Math.floor(azar() * DIBUJOS.length), a: entre(0, 6.28), va: entre(-1.6, 1.6),
       f: entre(0, 6.28), vf: entre(1.8, 4.2), s: entre(0, 6.28), cae: entre(.05, .12), nace: reloj || -1, frente: azar() < .45});
   }
 
-  function preparar(fotos){
+  function preparar(logo, flor){
     const d = Math.min(devicePixelRatio || 1, 2);
-    petalos = []; reloj = 0; toque = -1; semilla = 11; capa.classList.remove("golpe", "frase");
     W = innerWidth; H = innerHeight;
     lienzo.width = W * d; lienzo.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
-    U = Math.min(W * .335, H * .25); X = W / 2; Y = H * .6;
-    const lejos = Math.max(1, W / U / 6);              // en pantallas anchas salen de más lejos
-    frascos = fotos.map(({im, datos: [, alto, fx, fy, x, y, giro, t]}, i) => {
-      const h = U * alto;
-      return {im: i === 1 || i === 2 ? translucido(im) : im, sombra: sombraDe(im), h, w: h * im.width / im.height, fx: X + fx * U, fy: Y + fy * U,
-        x: X + x * U * lejos, y: Y + y * U, vx: 0, vy: 0, a: giro, va: 0, t, i, jarro: i >= 5};
-    });
-    crearNiebla(); crearEstudio(); crearEspejo(); crearPolvo();
+    U = Math.min(W * .335, H * .25);
+    crearNiebla(); crearEstudio(); crearPolvo(); crearChica(logo, flor); peinar(0, 0, 0, 1);
+    const m = chica.marco.getBoundingClientRect();
+    X = m.left + m.width * .336; Y = m.top + m.height * .183;                              // la flor de su cabello, de donde salen los pétalos
+    chica.marco.style.transformOrigin = "50% 40%";
     for (let i = 0; i < 9; i++) petalo(entre(0, W), entre(-.1, .55) * H, 0, 0, U * entre(.07, .13));
-  }
-
-  function roce(a, b){                                  // dos frascos que se tocan de lado
-    const junto = (a.w + b.w) * .49 - (b.x - a.x);
-    if (junto <= 0) return;
-    const v = a.vx - b.vx;
-    if (v > 0){
-      const p = v * .72;
-      a.vx -= p; b.vx += p; a.va -= p / U * .35; b.va += p / U * .35;
-    }
-    a.x -= junto * .25; b.x += junto * .25;
-    if (toque < 0 && v > U * .15){
-      toque = reloj; capa.classList.add("golpe");
-      for (let i = 0; i < 64; i++){
-        const lado = i % 2 ? 1 : -1, t = -Math.PI / 2 + entre(-1.35, 1.35), f = U * entre(2.2, 9.5);
-        petalo(X + lado * U * entre(.35, .5), Y + U * entre(.15, .7), Math.cos(t) * f, Math.sin(t) * f, U * entre(.06, .15));
-      }
-    }
   }
 
   function avanzar(dt){
     if (espera) return caerPetalos(dt);
     reloj += dt;
-    for (const b of frascos){
-      if (reloj < b.t) continue;
-      const vaiven = Math.min(1, reloj / 2.2), py = b.fy + (ruido(b.i * 5.7, 0, reloj * .9) - .5) * U * .13 * vaiven,
-        px = b.fx + (ruido(b.i * 5.7, 9, reloj * .8) - .5) * U * .06 * vaiven;
-      b.vx += ((px - b.x) * 15 - b.vx * 5.6) * dt; b.vy += ((py - b.y) * 15 - b.vy * 6.4) * dt;
-      b.va += (((ruido(b.i * 5.7, 18, reloj * .7) - .5) * .1 - b.a) * 15 - b.va * 5) * dt;
-      b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt;
+    if (!brotaron && reloj > SALE + .05){                 // con la ráfaga, su flor suelta pétalos
+      brotaron = true;
+      for (let i = 0; i < 64; i++){ const t = entre(0, 6.28), f = U * entre(1.5, 10); petalo(X + Math.cos(t) * U * .16, Y + Math.sin(t) * U * .16, Math.cos(t) * f, Math.sin(t) * f - U * 1.5, U * entre(.06, .15)); }
     }
-    roce(frascos[6], frascos[5]); roce(frascos[5], frascos[7]);
     caerPetalos(dt);
   }
   function caerPetalos(dt){
@@ -355,7 +346,7 @@
       const k = Math.round((p.a + Math.sin(p.f) * .5) / (2 * Math.PI) * GIROS);
       estela(p.vx, p.vy, Math.min(1, (reloj - p.nace) * 7), 4, (dx, dy) => {
         g.translate(p.x + dx, p.y + dy); g.rotate(p.a); g.transform(1, 0, Math.sin(p.f) * .35, 1, 0, 0);
-        g.drawImage(p.c[(k % GIROS + GIROS) % GIROS], -ancho / 2, -alto / 2, ancho, alto);
+        g.drawImage(HOJA, (k % GIROS + GIROS) % GIROS * 72, p.c * 90, 72, 90, -ancho / 2, -alto / 2, ancho, alto);
       });
     }
   }
@@ -366,17 +357,9 @@
     g.drawImage(estudio, lado - W * .05, -H * .03, W * 1.1, H * 1.06);
     pintarNiebla(brisa);
     pintarRayos(.8);
-    const visible = Math.max(0, 1 - Math.max(0, reloj - FRASE) / .7);      // los frascos se despiden y queda la frase
     pintarPetalos(false);
-    if (visible) pintarReflejo(visible * visible);
-    for (const b of frascos){
-      if (reloj < b.t || !visible) continue;
-      const e = b.h / (b.im.height / 2), m = b.sombra.m * e;
-      g.save(); g.globalAlpha = visible * visible; g.translate(b.x, b.y); g.rotate(b.a);
-      g.drawImage(b.sombra.c, -b.w / 2 - m, -b.h / 2 - m, b.w + m * 2, b.h + m * 2); g.restore();
-      estela(b.vx, b.vy, visible, 7, (dx, dy) => { g.translate(b.x + dx, b.y + dy); g.rotate(b.a); g.drawImage(b.im, -b.w / 2, -b.h / 2, b.w, b.h); });
-    }
-    pintarRayos(.3);                                    // parte de la luz pasa por delante de los frascos
+    if (!espera) moverChica();
+    pintarRayos(.3);
     pintarPetalos(true);
     pintarPolvo();
   }
@@ -416,9 +399,9 @@
   let audio, volumen;
   const Audio = window.AudioContext || window.webkitAudioContext;
   function empezar(){
-    if (!espera || !frascos) return;
+    if (!espera || !chica) return;
     espera = false;
-    capa.classList.remove("espera");
+    capa.classList.remove("espera"); capa.classList.add("medio");
     if (!audio) return;
     audio.resume();
     volumen = sonidoEntrada(audio);
@@ -429,8 +412,8 @@
   capa.addEventListener("click", tocar);
   addEventListener("keydown", () => { if (capa.isConnected) tocar(); });
   const limite = new Promise((_, no) => setTimeout(no, 4000));     // con internet muy lento no se hace esperar
-  Promise.race([Promise.all(PIEZAS.map(cargar)), limite]).then(fotos => {
-    preparar(fotos);
+  Promise.race([Promise.all([cargar("logo.jpg"), dibujoFlor()]), limite]).then(([logo, flor]) => {
+    preparar(logo, flor);
     capa.classList.add("lista", "espera");
     if (Audio){ audio = new Audio(); setTimeout(() => { if (audio.state === "running") empezar(); }, 300); }
     requestAnimationFrame(cuadro);
@@ -480,7 +463,7 @@ function sonidoEntrada(ctx, t0 = ctx.currentTime + .05, salida = ctx.destination
   }
   const melodia = pares => pares.forEach(([n, t, v]) => arpa(n, t, v));
 
-  // tiempos: 0 llegan los frascos · 1.25 se rozan y salen los pétalos · 3.7 aparece el nombre
+  // tiempos: 0 el cabello empieza a moverse · 1.15 ráfaga y pétalos · 3.7 aparece el nombre
   // una melodía tranquila en do mayor, como canción de cuna
   melodia([[48, 0, .3], [60, .2, .2], [64, .4, .2], [76, .4, .3], [67, .6, .18], [79, .82, .3],
       [53, 1.25, .3], [65, 1.42, .2], [69, 1.6, .2], [84, 1.25, .32], [72, 1.78, .18], [81, 1.95, .28],

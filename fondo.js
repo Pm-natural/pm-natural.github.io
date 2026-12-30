@@ -67,7 +67,7 @@
   let W = 0, H = 0, paso = 1, seda, sx, puntos, alto, polvo;
   function medir(){
     const w = lienzo.clientWidth, h = lienzo.clientHeight;
-    if (w === W && h === H) return;
+    if (!w || !h || w === W && h === H) return;          // sin tamaño todavía: se espera
     W = lienzo.width = w; H = lienzo.height = h;
     const lado = Math.max(W, H), n = Math.min(144, Math.max(84, lado / 8.5)), e = n / lado;      // se calcula pequeña y se estira: no pesa en el teléfono
     paso = 84 / n;
@@ -77,6 +77,7 @@
   }
 
   function pintar(t){
+    if (!seda) return;
     const w = seda.width, h = seda.height, d = puntos.data, baja = scrollY / H * 11 / paso, m = .036 * paso, fuerza = 8 / paso;     // al deslizar, la seda acompaña despacio
     for (let y = 0, k = 0; y < h; y++) for (let x = 0; x < w; x++, k++){
       const a = x * m, b = (y + baja) * m, q = ruido(a, b, t * .07), r = ruido(a + 7.3, b + 2.1, t * .07 + 9);
