@@ -64,21 +64,22 @@
     g.globalAlpha = 1;
   }
 
-  let W = 0, H = 0, seda, sx, puntos, alto, polvo;
+  let W = 0, H = 0, paso = 1, seda, sx, puntos, alto, polvo;
   function medir(){
     const w = lienzo.clientWidth, h = lienzo.clientHeight;
     if (w === W && h === H) return;
     W = lienzo.width = w; H = lienzo.height = h;
-    const e = 84 / Math.max(W, H);                       // se calcula pequeña y se estira: no pesa en el teléfono
+    const lado = Math.max(W, H), n = Math.min(144, Math.max(84, lado / 8.5)), e = n / lado;      // se calcula pequeña y se estira: no pesa en el teléfono
+    paso = 84 / n;
     seda = document.createElement("canvas"); seda.width = Math.max(30, Math.round(W * e)); seda.height = Math.max(30, Math.round(H * e));
     sx = seda.getContext("2d"); puntos = sx.createImageData(seda.width, seda.height); alto = new Float32Array(seda.width * seda.height);
     polvo = Array.from({length: Math.min(60, Math.round(W * H / 11000))}, () => ({x: azar(), y: azar(), z: .4 + azar() * .6}));
   }
 
   function pintar(t){
-    const w = seda.width, h = seda.height, d = puntos.data, baja = scrollY / H * 11;     // al deslizar, la seda acompaña despacio
+    const w = seda.width, h = seda.height, d = puntos.data, baja = scrollY / H * 11 / paso, m = .036 * paso, fuerza = 8 / paso;     // al deslizar, la seda acompaña despacio
     for (let y = 0, k = 0; y < h; y++) for (let x = 0; x < w; x++, k++){
-      const a = x * .036, b = (y + baja) * .036, q = ruido(a, b, t * .07), r = ruido(a + 7.3, b + 2.1, t * .07 + 9);
+      const a = x * m, b = (y + baja) * m, q = ruido(a, b, t * .07), r = ruido(a + 7.3, b + 2.1, t * .07 + 9);
       const px = a + q * 3, py = b * 1.4 + r * 3 - t * .05;
       alto[k] = ruido(px, py, t * .05) * .72 + ruido(px * 2.2, py * 2.2, t * .08 + 4) * .28;
     }
@@ -86,13 +87,13 @@
     const giro = t * .22 + scrollY / H * .9, lx = .5 + Math.sin(giro) * .35, ly = .62 + Math.cos(giro * .8) * .2;      // la luz se mueve con el tiempo y al deslizar
     for (let y = 0, k = 0; y < h; y++) for (let x = 0; x < w; x++, k++){
       const iz = alto[x ? k - 1 : k], de = alto[x < w - 1 ? k + 1 : k], ar = alto[y ? k - w : k], ab = alto[y < h - 1 ? k + w : k];
-      const dx = (de - iz) * 8, dy = (ab - ar) * 8, l = 1 / Math.sqrt(dx * dx + dy * dy + 1), luz = (dx * lx + dy * ly + .6) * l;
+      const dx = (de - iz) * fuerza, dy = (ab - ar) * fuerza, l = 1 / Math.sqrt(dx * dx + dy * dy + 1), luz = (dx * lx + dy * ly + .6) * l;
       const lejos = alto[k + (x > 4 ? -4 : 0)] + alto[k + (x < w - 5 ? 4 : 0)] + alto[k + (y > 4 ? -4 * w : 0)] + alto[k + (y < h - 5 ? 4 * w : 0)];
       const oclusion = Math.min(1, Math.max(0, lejos / 4 - alto[k]) * 5);
-      const rugoso = .28 + ruido(x * .05, (y + baja) * .05, 60 + t * .04) * .42;
+      const rugoso = .36 + ruido(x * m * 1.4, (y + baja) * m * 1.4, 60 + t * .04) * .42;
       const reflejo = Math.max(0, (dx * lx * .56 + dy * ly * .56 + .88) * l) ** (3 / rugoso ** 3) * (1 - rugoso);
       const borde = (1 - l) ** 3 * 1.6;                   // la tela de canto refleja más (Fresnel)
-      const v = Math.min(2.999, Math.max(0, .12 + luz * 1.15 + reflejo * 1.15 + borde + (alto[k] - .5) * .4 - oclusion * .7)), i = Math.floor(v), f = v - i, o = k * 4;
+      const v = Math.min(2.999, Math.max(0, .12 + luz * 1.15 + Math.min(.6, reflejo) * .95 + borde + (alto[k] - .5) * .4 - oclusion * .7)), i = Math.floor(v), f = v - i, o = k * 4;
       // luz volumétrica: rayos desde arriba a la izquierda, más visibles donde la tela se levanta
       const hx = x / w + .25, hy = (y / h + .12) * h / w, ang = Math.atan2(hy, hx), n = ruido(ang * 8.5, t * .09, 80) * .7 + ruido(ang * 21, t * .13, 95) * .3;
       const rayo = Math.min(.36, Math.max(0, n - .46) * 2 * Math.exp(-Math.sqrt(hx * hx + hy * hy) * w / Math.max(w, h) * .95) * (.5 + alto[k]));
@@ -118,9 +119,9 @@
   const tapado = () => document.documentElement.classList.contains("con-entrada") || document.querySelector("dialog[open], aside.abierto");
   function cuadro(ahora){
     requestAnimationFrame(cuadro);
-    const paso = ahora - antes;
-    if (paso < 40 || antes && tapado()) return;
-    antes = ahora; tiempo += Math.min(.1, paso / 1000);
+    const espera = ahora - antes;
+    if (espera < 40 || antes && tapado()) return;
+    antes = ahora; tiempo += Math.min(.1, espera / 1000);
     medir(); pintar(tiempo);
   }
   medir(); pintar(tiempo);

@@ -242,7 +242,7 @@
   .combo h3{font-size:2rem}
   .lista-combo{list-style:none;counter-reset:paso;text-align:left}
   .lista-combo li{counter-increment:paso;display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linea)}
-  .lista-combo li[hidden]{display:none}
+  #rutina[hidden],a[href="#rutina"][hidden]{display:none}
   .lista-combo li::before{content:counter(paso);flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--fuerte);color:#fbe4ea;font-size:.8rem;font-weight:500}
   .lista-combo span{flex:1;min-width:0;line-height:1.3}
   .lista-combo strong{display:block;font-weight:500;font-size:.92rem}
@@ -266,11 +266,7 @@
   .filtros .flor,.filtros .flor:hover{width:100px;padding:0;border:0;border-radius:18px;background:none;color:var(--vino);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.72rem;letter-spacing:.02em;text-transform:none}
   .flor .icono{width:72px;height:72px;background:#f8d0db;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;transition:.4s}
   .flor .icono svg{width:28px;height:28px}
-  .flor:hover .icono{transform:rotate(45deg)}
-  .flor:hover .icono svg{transform:rotate(-45deg)}
   .flor.activo{font-weight:600}
-  .flor.activo .icono{background:var(--fuerte)}
-  .flor.activo .icono svg{stroke:#fbe4ea}
   .filtros p{flex-basis:100%;text-align:center;font-size:.95rem}
   /* Logo de fondo del inicio: termina justo encima de los botones y su "P.M Natural" queda libre */
   .hero{--logo:min(100vw,540px)}
@@ -280,12 +276,14 @@
   /* Productos: cada uno sobre su flor, igual que las categorías */
   .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:40px 24px}
   .card{position:relative;display:flex;flex-direction:column;text-align:center}
-  .card .foto,.card .foto:has(img){width:100%;max-width:280px;height:auto;aspect-ratio:1;margin:0 auto;padding:0;background:#fbdfe7!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;transition:transform .6s}
-  .card:hover .foto{transform:rotate(45deg)}
+  .card .foto,.card .foto:has(img){width:100%;max-width:280px;height:auto;aspect-ratio:1;margin:0 auto;padding:0;background:var(--petalo)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;transition:transform .6s}
+  .foto:has(img){background:var(--petalo)!important}
+  .foto img.recorte{mix-blend-mode:normal;filter:drop-shadow(0 5px 6px rgba(79,28,52,.3))}
+  .card .foto img.recorte{inset:13% 20%;width:60%;height:74%}
+  #detalleCuerpo .foto img.recorte{padding:12px}
   .card .foto img{position:absolute;inset:9%;width:82%;height:82%}
   .card .foto>svg{height:70%}
   .card .foto img,.card .foto>svg{transition:transform .6s}
-  .card:hover .foto img,.card:hover .foto>svg{transform:rotate(-45deg)}
   .sello.icono{position:absolute;right:max(4%,calc(50% - 130px));top:-50px;z-index:1;width:54px;height:54px;background:var(--fuerte);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
   .sello svg{width:22px;height:22px;stroke:#fbe4ea}
   .card .info{position:relative;padding:12px 4px 0;gap:6px}
@@ -300,6 +298,78 @@
     .sello.icono{width:42px;height:42px;top:-38px}
     .sello svg{width:17px;height:17px}
   }
+  /* Pasos de compra, cierre y carrito con la misma flor de las categorías */
+  :root{--flor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E")}
+  .compra{background:none;border:0;box-shadow:none;border-radius:0;padding:0;max-width:560px;margin:0 auto;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-self:center}
+  .compra li{position:relative;display:block;padding:0;text-align:center}
+  .compra .icono{width:min(100%,128px);height:auto;aspect-ratio:1;margin:0 auto 8px;background:#f8d0db;-webkit-mask:var(--flor) center/contain no-repeat;mask:var(--flor) center/contain no-repeat;transition:rotate .6s}
+  .compra .icono svg{width:36%;height:36%}
+  .compra li::before{position:absolute;z-index:1;top:0;left:calc(50% + min(50%,64px) - 26px);width:26px;height:26px;font-size:.8rem;color:#fbe4ea}
+  .compra h3{font-size:clamp(1.35rem,5.6vw,1.8rem);line-height:1.1;margin-bottom:6px}
+  .compra p{font-size:.84rem;font-weight:400;line-height:1.35}
+  .fusion{position:relative;z-index:0;left:50%;translate:-50% 0;--lado:min(112vw,620px);width:var(--lado);max-width:none;aspect-ratio:1;margin:0;padding:0 calc(var(--lado) * .19);border-radius:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .fusion h2{font-size:clamp(1.8rem,7.4vw,2.7rem);line-height:1.1;text-wrap:balance}
+  .fusion p{margin:8px 0 14px;text-wrap:balance;font-size:.95rem;font-weight:400;line-height:1.45}
+  .fusion .acciones{gap:8px}
+  .boton-flor{display:flex;flex-direction:column;align-items:center;gap:6px;width:132px;color:var(--vino);text-decoration:none;font-size:1rem;font-weight:500;letter-spacing:.02em}
+  .boton-flor .icono{width:104px;height:104px;background:#f8d0db;-webkit-mask:var(--flor) center/contain no-repeat;mask:var(--flor) center/contain no-repeat;transition:rotate .6s}
+  #abrir,#abrir:hover{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0 4px;border:0;border-radius:14px;background:none;color:var(--vino);font-size:.7rem;letter-spacing:.06em;text-transform:none}
+  #abrir .icono{width:62px;height:62px;margin-bottom:-2px}
+  #contador{position:absolute;top:-3px;right:0;min-width:22px;height:22px;padding:0 5px;border-radius:999px;display:grid;place-items:center;background:#fbe4ea;border:1px solid var(--fuerte);color:var(--vino);font-size:.74rem;font-weight:500;letter-spacing:0}
+  /* Un mismo rosado para la barra, las flores claras, el combo, la guía y el fondo de las fotos */
+  :root{--petalo:#f1b4c7}
+  header,.completa.combo,.tipo,.preguntas details{background:var(--petalo)}
+  .lista-combo em,.oferta,.completa.combo p,.tipo span{color:var(--vino)}
+  .lista-combo em,.lista-combo small,.completa.combo p,.tipo span,.preguntas details p{font-weight:400}
+  /* Flores realistas: se abren al llegar a ellas y reaccionan al cursor o al toque */
+  .florece{perspective:600px;-webkit-tap-highlight-color:transparent}
+  .florece .icono.icono{position:relative;background:none;-webkit-mask:none;mask:none;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out,filter .5s;filter:drop-shadow(0 6px 7px rgba(79,28,52,.32))}
+  .florece .icono>*{grid-area:1/1}
+  .florece .icono .rosa.rosa{width:100%;height:100%;overflow:visible;stroke:none}
+  .rosa .vuelta{transform-origin:50px 50px;transform:rotate(var(--a))}
+  .rosa .petalo{transform-origin:50px 50px;transform:scale(.5,.42);opacity:0;transition:transform .9s cubic-bezier(.2,1.25,.4,1) var(--d),opacity .4s var(--d)}
+  .rosa .estambres{transform-origin:50px 50px;transform:scale(.6);transition:transform .8s cubic-bezier(.2,1.4,.4,1)}
+  .abierta .rosa .petalo{transform:none;opacity:1}
+  .abierta .rosa .atras .petalo{transform:scale(.96)}
+  .abierta .rosa .estambres{transform:none}
+  .florece .icono.icono>svg:not(.rosa){width:var(--dibujo,23%);height:var(--dibujo,23%);transform:translateZ(18px);transition:transform .5s cubic-bezier(.2,1.4,.4,1);stroke-width:2.4}
+  .florece .icono::after{content:"";grid-area:1/1;width:100%;height:100%;pointer-events:none;background:radial-gradient(circle at var(--mx,38%) var(--my,30%),rgba(255,250,248,.75),transparent 34%);mix-blend-mode:soft-light;opacity:.55;transition:opacity .4s}
+  .florece:is(:hover,.tocada) .icono.icono{filter:drop-shadow(0 16px 14px rgba(79,28,52,.42))}
+  .florece:is(:hover,.tocada) .icono::after{opacity:1}
+  .florece:is(:hover,.tocada) .rosa .petalo{transform:translateY(-2.5px) scale(1.05,1.07)}
+  .florece:is(:hover,.tocada) .rosa .atras .petalo{transform:rotate(9deg) scale(1.1)}
+  .florece:is(:hover,.tocada) .rosa .estambres{transform:rotate(24deg) scale(1.16)}
+  .florece:is(:hover,.tocada) .icono.icono>svg:not(.rosa){transform:translateZ(42px) scale(1.14)}
+  .florece:focus-visible{outline:2px solid var(--vino);outline-offset:4px;border-radius:18px}
+  .compra .florece::before{transition:scale .4s cubic-bezier(.2,1.6,.4,1);box-shadow:0 3px 7px rgba(79,28,52,.35)}
+  .compra .florece:is(:hover,.tocada)::before{scale:1.14}
+  .flor,#abrir{--dibujo:29%}
+  #abrir .icono.icono>svg:not(.rosa){stroke-width:3.6}
+  .filtros .flor .icono{width:86px;height:86px}
+  .boton-flor .icono{width:124px;height:124px}
+  #contador{z-index:2}
+  /* detrás de cada producto: la flor se mueve y el frasco queda siempre delante */
+  .card .foto.florece,.card .foto.florece:has(img){background:none!important;-webkit-mask:none;mask:none;perspective:900px}
+  .card .florece .icono.icono{position:absolute;inset:0;width:100%;height:100%}
+  .card .foto.florece>:is(img,svg){z-index:1;transition:transform .6s cubic-bezier(.2,1.3,.4,1),filter .6s}
+  .card .foto.florece img:not(.recorte){mix-blend-mode:normal;inset:17%;width:66%;height:66%;object-fit:contain;padding:5%;background:#fff;border-radius:50%;box-shadow:0 6px 12px rgba(60,16,38,.4)}
+  .card .foto.florece:is(:hover,.tocada)>:is(img,svg){transform:translateY(-3%) scale(1.07)}
+  .card .foto.florece:is(:hover,.tocada)>.recorte{filter:drop-shadow(0 14px 11px rgba(60,16,38,.45))}
+  .card .sello.icono{background:none;-webkit-mask:none;mask:none;filter:drop-shadow(0 3px 4px rgba(79,28,52,.35))}
+  .card .sello>*{grid-area:1/1}
+  .card .sello .rosa.rosa{width:100%;height:100%;overflow:visible;stroke:none}
+  .card .sello.icono>svg:not(.rosa){width:33%;height:33%;stroke:var(--vino);stroke-width:3.6}
+  /* la del cierre es grande y lleva el texto en su centro */
+  .fusion.florece{perspective:1600px}
+  .florece .icono>svg:not(.rosa){z-index:1}
+  .fusion>:not(.icono){position:relative;z-index:1}
+  .fusion h2,.fusion .borde{color:var(--vino)}
+  .fusion h2{-webkit-text-stroke:.4px var(--vino)}
+  .fusion .borde{background:rgba(251,224,232,.45)}
+  .fusion .icono.icono{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+  .fusion.florece:is(:hover,.tocada) .rosa .petalo{transform:scale(1.025)}
+  .fusion.florece:is(:hover,.tocada) .rosa .atras .petalo{transform:rotate(4deg) scale(1.03)}
+  @media(prefers-reduced-motion:reduce){.florece,.florece *,.florece::before{transition:none!important}}
   /* Entrada: los frascos llegan flotando antes de mostrar la tienda */
   html.con-entrada{overflow:hidden;background:#49112f}
   #entrada{position:fixed;inset:0;z-index:100;cursor:pointer;touch-action:none;background:radial-gradient(ellipse 85% 65% at 50% 55%,#c25a7d,#8b3155 60%,#49112f);animation:porSiAcaso 0s 12s forwards}
@@ -345,7 +415,7 @@
       <a href="#guia">Guía</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
-    <button id="abrir">Carrito (<span id="contador">0</span>)</button>
+    <button id="abrir"><span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 17h28l-3 23H13L10 17Z"/><path d="M17 21v-6a7 7 0 0 1 14 0v6"/></svg></span>Carrito <b id="contador">0</b></button>
   </div>
 </header>
 
@@ -356,8 +426,8 @@
       <h1>Tu cabello,<br><em>cuidado al natural</em></h1>
       <p>Champús, mascarillas y aceites inspirados en ingredientes de la naturaleza, para hacer de tu rutina un momento para ti.</p>
       <div class="acciones">
-        <a href="#productos" class="btn">Ver productos</a>
-        <a href="#rutina" class="btn borde">Ver rutina</a>
+        <a href="#productos" class="boton-flor oscura"><span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 8h10v8H19zM16 16h16a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4Z"/><path d="M12 25h24M12 35h24"/></svg></span>Ver productos</a>
+        <a href="#rutina" class="boton-flor"><span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 13l3 3 5-6M10 25l3 3 5-6M10 37l3 3 5-6M24 14h15M24 26h15M24 38h15"/></svg></span>Ver rutina</a>
       </div>
     </div>
   </div>
@@ -371,20 +441,13 @@
   </div>
 </section>
 
-<section id="rutina" class="rutina">
+<section id="rutina" class="rutina" hidden>
   <div class="wrap">
     <div class="completa combo">
-      <span class="etiqueta">Tu rutina en seis pasos</span>
-      <h3>Llévate el combo completo</h3>
-      <ol class="lista-combo">
-        <li data-paso="1" data-momento="Antes del lavado"></li>
-        <li data-paso="2" data-momento="Lavado"></li>
-        <li data-paso="3" data-momento="Mascarilla, 15 a 20 min"></li>
-        <li data-paso="4" data-momento="Sin enjuague"></li>
-        <li data-paso="5" data-momento="En el cuero cabelludo"></li>
-        <li data-paso="6" data-momento="Toque final"></li>
-      </ol>
-      <p>Los seis productos: <strong id="precioRutina"></strong></p>
+      <span class="etiqueta" id="comboEtiqueta"></span>
+      <h3 id="comboTitulo"></h3>
+      <ol class="lista-combo" id="comboLista"></ol>
+      <p><span id="comboCuantos"></span> <strong id="precioRutina"></strong></p>
       <button id="rutinaCompleta">Agregar el combo</button>
     </div>
   </div>
@@ -402,9 +465,9 @@
       <div class="tipo"><b>Uso diario</b><span>Shampoo y Leave-in Capilar</span></div>
     </div>
     <ol class="compra">
-      <li><div><h3>Elige tus productos</h3><p>Agrégalos al carrito.</p></div></li>
-      <li><div><h3>Envía tu pedido</h3><p>Se abre WhatsApp con el detalle listo.</p></div></li>
-      <li><div><h3>Coordinamos contigo</h3><p>Acordamos el pago y la entrega.</p></div></li>
+      <li><span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 17h28l-3 23H13L10 17Z"/><path d="M17 21v-6a7 7 0 0 1 14 0v6"/></svg></span><h3>Elige tus productos</h3><p>Agrégalos al carrito.</p></li>
+      <li><span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l3-9a16 16 0 1 1 6 6l-9 3Z"/><path d="M17 21h14M17 27h9"/></svg></span><h3>Envía tu pedido</h3><p>Se abre WhatsApp con el detalle listo.</p></li>
+      <li><span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40C10 30 8 22 8 17a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 5-2 13-16 23Z"/><path d="M17 23l5 5 9-9"/></svg></span><h3>Coordinamos contigo</h3><p>Acordamos el pago y la entrega.</p></li>
     </ol>
   </div>
 </section>
@@ -416,7 +479,7 @@
     <details><summary>¿Cómo hago un pedido?</summary><p>Agrega los productos al carrito y pulsa “Enviar pedido por WhatsApp”. Se abre el chat con el detalle y el total listos para enviar.</p></details>
     <details><summary>¿Puedo cambiar mi pedido antes de enviarlo?</summary><p>Sí. En el carrito puedes sumar o quitar unidades con los botones + y −.</p></details>
     <details><summary>¿Necesito crear una cuenta?</summary><p>No. Armas tu carrito y envías el pedido por WhatsApp.</p></details>
-    <details><summary>¿Puedo pedir el combo completo?</summary><p>Sí. En “Tu rutina” hay un botón que agrega los seis productos del combo a la vez.</p></details>
+    <details><summary>¿Puedo pedir el combo completo?</summary><p>Sí. En “Tu rutina” hay un botón que agrega todos los productos del combo a la vez.</p></details>
     <h3 class="grupo">Pagos y entrega</h3>
     <details><summary>¿Cómo se paga?</summary><p>Acordamos la forma de pago contigo por WhatsApp al recibir tu pedido.</p></details>
     <details><summary>¿Cómo y cuándo recibo mis productos?</summary><p>Coordinamos contigo por WhatsApp el lugar, la fecha y el costo de la entrega, si lo hubiera.</p></details>
@@ -525,6 +588,12 @@ const dibujo = f => `<svg width="130" height="200" viewBox="0 0 120 195" fill="#
   <text x="60" y="145" text-anchor="middle" font-family="Georgia" font-size="19" fill="#83304f" stroke="none">P.M</text></svg>`;
 const FORMA_DE = {Aceite:"gotero", Tratamiento:"tarro"};
 const FONDOS = ["#e398af", "#ebaabd", "#d98aa3"];
+// las fotos propias tienen versión recortada, que no se tiñe con el fondo; las que se suben desde el panel se mezclan con él
+const foto = p => {
+  if (!p.foto_url) return dibujo(p.forma || FORMA_DE[p.tipo] || "botella");
+  const propia = /^productos\/([\w-]+)\.jpg$/.exec(p.foto_url);
+  return `<img src="${propia ? `productos/entrada/${propia[1]}.webp` : esc(p.foto_url)}" alt="${esc(p.nombre)}"${propia ? ' class="recorte"' : ""}>`;
+};
 
 // icono y frase de cada categoría
 const CATEGORIAS = {
@@ -535,29 +604,40 @@ const CATEGORIAS = {
   "Aceite": ["El toque final para tu cabello", `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18Z"/><path d="M38 6v10M33 11h10"/></svg>`]
 };
 
+let filtrosAbiertos = false;
 function pintarCatalogo(filtro = "Todos"){
   $("catalogo").innerHTML = estado ? `<p>${estado}</p>` : PRODUCTOS.filter(p => filtro === "Todos" || p.tipo === filtro).map(p => `
     <article class="card">
-      <div class="foto" style="background:${FONDOS[p.id % 3]}">${p.foto_url ? `<img src="${esc(p.foto_url)}" alt="${esc(p.nombre)}">` : dibujo(p.forma || FORMA_DE[p.tipo] || "botella")}</div>
+      <div class="foto" style="background:${FONDOS[p.id % 3]}">${foto(p)}</div>
       <div class="info"><span class="sello icono" role="img" aria-label="${esc(p.tipo)}" title="${esc(p.tipo)}">${(CATEGORIAS[p.tipo] || CATEGORIAS.Todos)[1]}</span>
         <h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
         <div class="pie"><span class="precio">${dinero(p.precio)}</span><button data-add="${p.id}">Agregar</button><button type="button" class="ver" data-detalle="${p.id}">Ver detalle</button></div>
       </div>
     </article>`).join("");
+  document.querySelectorAll("#catalogo .card").forEach(c => {
+    const flor = c.querySelector(".foto"), sello = c.querySelector(".sello");
+    flor.insertAdjacentHTML("afterbegin", `<span class="icono"></span>`);
+    florecer(flor, {tono: "Grande", fondo: true});
+    sello.classList.add("abierta");
+    sello.insertAdjacentHTML("afterbegin", dibujarFlor({tono: "Oscuro", centro: 21}));
+  });
   $("filtros").innerHTML = ["Todos", ...new Set(PRODUCTOS.map(p => p.tipo))]
     .map(t => `<button data-filtro="${t}" class="flor${t === filtro ? " activo" : ""}" aria-pressed="${t === filtro}"><span class="icono">${(CATEGORIAS[t] || CATEGORIAS.Todos)[1]}</span>${t}</button>`).join("")
     + `<p>${(CATEGORIAS[filtro] || CATEGORIAS.Todos)[0]}</p>`;
+  document.querySelectorAll("#filtros .flor").forEach(e => {
+    florecer(e, {tono: e.matches(".activo") ? "Oscuro" : "Claro", centro: 19});
+    if (filtrosAbiertos) e.classList.add("abierta");        // al cambiar de categoría no vuelven a abrirse desde cero
+  });
 }
 
 const lineas = () => PRODUCTOS.filter(p => carrito[p.id]).map(p => ({...p, n: carrito[p.id]}));
 const total = () => lineas().reduce((s, l) => s + l.precio * l.n, 0);
-// Oferta: el combo completo cuesta PRECIO_COMBO (el mismo valor está en crear_pedido, en la base de datos)
-const PRECIO_COMBO = 1500;
-const rebajaCombo = () => {
-  const normal = RUTINA.reduce((s, p) => s + p.precio, 0);
-  return RUTINA.length === 6 && RUTINA.every(p => p.precio) && normal > PRECIO_COMBO ? normal - PRECIO_COMBO : 0;
-};
-const ahorro = () => rebajaCombo() * (rebajaCombo() ? Math.min(...RUTINA.map(p => carrito[p.id] || 0)) : 0);
+// El combo se edita en el panel (pestaña Combo). La base de datos aplica la misma oferta al guardar el pedido.
+let COMBO = null, RUTINA = [];
+const normalCombo = () => RUTINA.reduce((s, p) => s + p.precio * p.cantidad, 0);
+const rebajaCombo = () => COMBO && COMBO.precio_oferta && RUTINA.length === COMBO.productos.length && RUTINA.every(p => p.precio) && normalCombo() > COMBO.precio_oferta
+  ? normalCombo() - COMBO.precio_oferta : 0;
+const ahorro = () => rebajaCombo() ? rebajaCombo() * Math.min(...RUTINA.map(p => Math.floor((carrito[p.id] || 0) / p.cantidad))) : 0;
 const totalTexto = () => ahorro()
   ? dinero(total() - ahorro()) + (lineas().some(l => !l.precio) ? " + por consultar" : "")
   : sumaTexto(lineas());
@@ -574,7 +654,7 @@ function verDetalle(id){
   if (!p) return;
   const paso = document.querySelectorAll(".paso")[p.paso_rutina - 1];
   $("detalleCuerpo").innerHTML = `
-    <div class="foto" style="background:${FONDOS[p.id % 3]}">${p.foto_url ? `<img src="${esc(p.foto_url)}" alt="${esc(p.nombre)}">` : dibujo(p.forma || FORMA_DE[p.tipo] || "botella")}</div>
+    <div class="foto" style="background:${FONDOS[p.id % 3]}">${foto(p)}</div>
     <span class="etiqueta">${esc(p.tipo)}</span>
     <h3 id="detalleNombre">${esc(p.nombre)}</h3>
     <p>${esc(p.desc)}</p>
@@ -603,22 +683,20 @@ function pintarCarrito(){
   $("vaciar").hidden = !lineas().length;
 }
 
-// Producto de cada paso de la rutina
-let RUTINA = [];
+const NUMEROS = ["", "", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce"];
 function pintarRutina(){
-  RUTINA = [];
-  for (let paso = 1; paso <= 6; paso++){
-    const p = PRODUCTOS.find(x => x.paso_rutina === paso);
-    const li = document.querySelector(`[data-paso="${paso}"]`);
-    li.hidden = !p;
-    li.innerHTML = p ? `<span><strong>${esc(p.nombre)}</strong><small>${li.dataset.momento}</small></span><em>${dinero(p.precio)}</em>` : "";
-    if (p) RUTINA.push(p);
-  }
-  $("precioRutina").innerHTML = rebajaCombo()
-    ? `<s>${sumaTexto(RUTINA)}</s> <span class="oferta">Oferta ${dinero(PRECIO_COMBO)}</span>`
-    : sumaTexto(RUTINA);
-  document.querySelector(".completa").hidden = !RUTINA.length;
-  $("rutinaCompleta").textContent = "Agregar el combo";
+  // los productos ocultos o eliminados salen solos del combo
+  RUTINA = COMBO && COMBO.activo ? COMBO.productos.map(c => ({...PRODUCTOS.find(p => p.id === c.id), cantidad: Math.max(1, c.cantidad || 1), nota: c.nota})).filter(p => p.nombre) : [];
+  document.querySelectorAll('#rutina, a[href="#rutina"]').forEach(e => e.hidden = !RUTINA.length);
+  if (!RUTINA.length) return;
+  $("comboEtiqueta").textContent = COMBO.etiqueta;
+  $("comboTitulo").textContent = COMBO.titulo;
+  $("rutinaCompleta").textContent = COMBO.boton;
+  $("comboLista").innerHTML = RUTINA.map(p => `<li><span><strong>${p.cantidad > 1 ? p.cantidad + " × " : ""}${esc(p.nombre)}</strong><small>${esc(p.nota)}</small></span><em>${dinero(p.precio * p.cantidad)}</em></li>`).join("");
+  const piezas = RUTINA.reduce((s, p) => s + p.cantidad, 0);
+  $("comboCuantos").textContent = piezas > 1 ? `Los ${NUMEROS[piezas] || piezas} productos:` : "Precio:";
+  const suma = sumaTexto(RUTINA.map(p => ({...p, n: p.cantidad})));
+  $("precioRutina").innerHTML = rebajaCombo() ? `<s>${suma}</s> <span class="oferta">Oferta ${dinero(COMBO.precio_oferta)}</span>` : suma;
 }
 
 async function cargarProductos(){
@@ -626,9 +704,12 @@ async function cargarProductos(){
   PRODUCTOS = []; estado = "Cargando productos…";
   pintarCatalogo(); pintarRutina();
   try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/productos?select=*&activo=is.true&order=id`, {headers: {apikey: SUPABASE_KEY}});
+    const pedir = ruta => fetch(`${SUPABASE_URL}/rest/v1/${ruta}`, {headers: {apikey: SUPABASE_KEY}});
+    const [r, c] = await Promise.all([pedir("productos?select=*&activo=is.true&order=id"), pedir("combo?select=*").catch(() => null)]);
     if (!r.ok) throw new Error(r.status);
     PRODUCTOS = (await r.json()).map(p => ({...p, precio: Number(p.precio), desc: p.descripcion}));
+    COMBO = c && c.ok ? (await c.json())[0] || null : null;
+    if (COMBO) COMBO.precio_oferta = Number(COMBO.precio_oferta);
     estado = "";
   } catch {
     estado = "No pudimos cargar los productos. Recarga la página en un momento.";
@@ -648,8 +729,8 @@ document.addEventListener("click", e => {
   if (add){ carrito[add] = (carrito[add] || 0) + 1; pintarCarrito(); }
   if (add && b.closest(".card, .paso, dialog")){ b.dataset.texto ??= b.textContent; b.textContent = "Agregado ✓"; clearTimeout(b.vuelve); b.vuelve = setTimeout(() => b.textContent = b.dataset.texto, 1200); }
   if (menos){ if (--carrito[menos] <= 0) delete carrito[menos]; pintarCarrito(); }
-  if (filtro) pintarCatalogo(filtro);
-  if (b.id === "rutinaCompleta"){ RUTINA.forEach(p => carrito[p.id] = (carrito[p.id] || 0) + 1); pintarCarrito(); verCarrito(true); }
+  if (filtro){ filtrosAbiertos = true; pintarCatalogo(filtro); }
+  if (b.id === "rutinaCompleta"){ RUTINA.forEach(p => carrito[p.id] = (carrito[p.id] || 0) + p.cantidad); pintarCarrito(); verCarrito(true); }
   if (b.id === "abrir") verCarrito(true);
   if (b.id === "cerrar") verCarrito(false);
   if (b.id === "pedir"){
@@ -686,6 +767,51 @@ document.addEventListener("click", e => {
 $("nombre").addEventListener("input", () => { $("errorNombre").textContent = ""; $("nombre").removeAttribute("aria-invalid"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("carrito").classList.contains("abierto")) verCarrito(false); });
 $("velo").addEventListener("click", () => verCarrito(false));
+
+// Flores realistas: dos capas de pétalos con luz y venas, y estambres alrededor del centro
+document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  ${[["Claro", ["#b84f74", "#e595b0", "#f1b4c7", "#f8cbd8"], ["#a03f63", "#d47c9a", "#e59ab3"]], ["Grande", ["#8f3358", "#c96c8e", "#e79ab4", "#f9d0dc"], ["#8f3358", "#b8587c", "#cf7896"]], ["Oscuro", ["#3f1228", "#7a2a4a", "#a04467", "#bd6484"], ["#340d20", "#6b2340", "#8d3a5b"]]].map(([n, f, a]) => `
+  <linearGradient id="frente${n}" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="50" y2="3"><stop offset=".18" stop-color="${f[0]}"/><stop offset=".48" stop-color="${f[1]}"/><stop offset=".78" stop-color="${f[2]}"/><stop offset="1" stop-color="${f[3]}"/></linearGradient>
+  <linearGradient id="atras${n}" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="50" y2="3"><stop offset=".3" stop-color="${a[0]}"/><stop offset=".75" stop-color="${a[1]}"/><stop offset="1" stop-color="${a[2]}"/></linearGradient>`).join("")}
+  <radialGradient id="centro" cx=".4" cy=".34" r=".75"><stop offset="0" stop-color="#fdeaf0"/><stop offset=".6" stop-color="#f3bfcf"/><stop offset="1" stop-color="#cf7594"/></radialGradient>
+  <radialGradient id="centroTexto"><stop offset="0" stop-color="#f6c6d5"/><stop offset=".6" stop-color="#f1b4c7"/><stop offset=".8" stop-color="#f1b4c7" stop-opacity=".55"/><stop offset="1" stop-color="#f1b4c7" stop-opacity="0"/></radialGradient>
+  <radialGradient id="polen" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0c4"/><stop offset="1" stop-color="#d9973f"/></radialGradient></defs></svg>`);
+function dibujarFlor({tono = "Claro", centro = 15.5, texto = false, fondo = false} = {}){
+  const petalo = "M50 51C40 45 33 28 36 14C38 5 45 2 50 5.5C55 2 62 5 64 14C67 28 60 45 50 51Z";
+  const venas = "M50 46C49.5 34 49.8 22 50 10M49 42C45 33 42.5 24 42 14M51 42C55 33 57.5 24 58 14M48 40C42 34 39 27 38 20M52 40C58 34 61 27 62 20";
+  const capa = (clase, giro, espera) => `<g class="${clase}">${Array.from({length: 8}, (_, i) => `<g class="vuelta" style="--a:${i * 45 + giro}deg"><g class="petalo" style="--d:${espera + i * 35}ms"><path d="${petalo}" fill="url(#${clase}${tono})" stroke="#7d2a4a" stroke-opacity=".35" stroke-width="${texto || fondo ? .25 : .5}"/><path d="${venas}" fill="none" stroke="${tono === "Oscuro" ? "#e58fab" : "#a03f63"}" stroke-opacity="${texto ? .5 : .28}" stroke-width="${texto ? .25 : .45}" stroke-linecap="round"/><path d="M39.5 13C41 7 46 5 49 8" fill="none" stroke="#fff3f5" stroke-opacity="${tono === "Claro" ? .7 : .4}" stroke-width="${texto ? .3 : .9}" stroke-linecap="round"/></g></g>`).join("")}</g>`;
+  const cuantos = 18, estambres = Array.from({length: cuantos}, (_, i) => {
+    const a = i * 2 * Math.PI / cuantos, r = centro + (i % 2 ? 5 : 2.5), x = (50 + Math.cos(a) * r).toFixed(1), y = (50 + Math.sin(a) * r).toFixed(1);
+    return `<path d="M50 50L${x} ${y}" stroke="#c4617f" stroke-width=".5"/><circle cx="${x}" cy="${y}" r="1.25" fill="url(#polen)"/>`;
+  }).join("");
+  return `<svg class="rosa" viewBox="0 0 100 100" aria-hidden="true">${capa("atras", 22.5, 0)}${capa("frente", 0, 160)}${texto ? `<circle cx="50" cy="50" r="41" fill="url(#centroTexto)"/>` : ""}${texto || fondo ? "" : `<g class="estambres">${estambres}</g>`}${texto || fondo ? "" : `<circle cx="50" cy="50" r="${centro}" fill="url(#centro)"/>`}</svg>`;
+}
+const abrirFlor = new IntersectionObserver(vistas => vistas.forEach(v => { if (v.isIntersecting){ v.target.classList.add("abierta"); abrirFlor.unobserve(v.target); } }), {threshold: .35});
+function florecer(e, opciones){
+  e.classList.add("florece");
+  e.querySelector(".icono").insertAdjacentHTML("afterbegin", dibujarFlor(opciones));
+  abrirFlor.observe(e);
+}
+document.querySelectorAll(".compra li").forEach(e => florecer(e));
+document.querySelectorAll(".boton-flor").forEach(e => florecer(e, {tono: e.matches(".oscura") ? "Oscuro" : "Claro"}));
+florecer($("abrir"), {tono: "Oscuro", centro: 19});
+document.querySelector(".fusion").insertAdjacentHTML("afterbegin", `<span class="icono"></span>`);
+florecer(document.querySelector(".fusion"), {texto: true, tono: "Grande"});
+// la flor se inclina hacia el cursor y la luz lo sigue; en el teléfono, un toque la hace florecer un momento
+let florActual = null;
+document.addEventListener("pointermove", e => {
+  const flor = e.target.closest?.(".florece"), icono = flor?.querySelector(".icono");
+  if (florActual && florActual !== icono) ["--rx", "--ry", "--mx", "--my"].forEach(v => florActual.style.removeProperty(v));
+  florActual = icono;
+  if (!icono) return;
+  const c = icono.getBoundingClientRect(), x = Math.min(1, Math.max(0, (e.clientX - c.left) / c.width)), y = Math.min(1, Math.max(0, (e.clientY - c.top) / c.height)), giro = flor.matches(".fusion") ? 9 : 34;
+  for (const [v, n] of [["--ry", (x - .5) * giro + "deg"], ["--rx", (.5 - y) * giro + "deg"], ["--mx", 20 + x * 60 + "%"], ["--my", 20 + y * 60 + "%"]]) icono.style.setProperty(v, n);
+}, {passive: true});
+document.addEventListener("click", e => {
+  const flor = e.target.closest(".florece");
+  if (!flor) return;
+  flor.classList.add("tocada"); clearTimeout(flor.cierra); flor.cierra = setTimeout(() => flor.classList.remove("tocada"), 1400);
+});
 
 $("anio").textContent = new Date().getFullYear();
 pintarCatalogo();
