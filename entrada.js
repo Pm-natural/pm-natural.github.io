@@ -316,8 +316,8 @@
   addEventListener("resize", () => { if (chica && capa.isConnected && (capa.clientWidth !== W || capa.clientHeight !== H)) medirPantalla(); });
   function preparar(logo, flor){
     medirPantalla(); crearChica(logo, flor); peinar(0, 0, 0, 1);
-    const m = chica.marco.getBoundingClientRect();
-    X = m.left + m.width * .336; Y = m.top + m.height * .183;                              // la flor de su cabello, de donde salen los pétalos
+    const m = chica.marco.getBoundingClientRect(), c = capa.getBoundingClientRect();
+    X = m.left - c.left + m.width * .336; Y = m.top - c.top + m.height * .183;                              // la flor de su cabello, de donde salen los pétalos
     chica.marco.style.transformOrigin = "50% 40%";
     for (let i = 0; i < 9; i++) petalo(entre(0, W), entre(-.1, .55) * H, 0, 0, U * entre(.07, .13));
   }

@@ -432,24 +432,25 @@
   @media(max-height:620px){.flor-vacia .icono{width:140px;height:140px}#cerrar .icono{width:50px;height:50px}}
   /* Entrada: los frascos llegan flotando antes de mostrar la tienda */
   html.con-entrada{overflow:hidden;scrollbar-gutter:auto;background:#b85a7e}
+  html.con-entrada body{background:#b85a7e}               /* Safari pinta con este color la zona del reloj y la de abajo */
   html.con-entrada body>:not(#entrada):not(svg){visibility:hidden}      /* la tienda no gasta mientras está la entrada */
-  #entrada{position:fixed;left:-1px;top:-1px;width:calc(100vw + 2px);height:calc(100vh + 2px);height:calc(100lvh + 2px);overflow:hidden;z-index:100;cursor:pointer;touch-action:none;background:radial-gradient(ellipse 85% 65% at 50% 55%,#e092ac,#cf7292 60%,#ab4c71);animation:porSiAcaso 0s 12s forwards}
+  #entrada{--arriba:1px;--abajo:1px;position:fixed;left:-1px;top:calc(0px - var(--arriba));width:calc(100vw + 2px);height:calc(100vh + var(--arriba) + var(--abajo));height:calc(100lvh + var(--arriba) + var(--abajo));overflow:hidden;z-index:100;cursor:pointer;touch-action:none;background:#b85a7e radial-gradient(ellipse 85% 65% at 50% 55%,#e092ac,#cf7292 60%,#ab4c71);animation:porSiAcaso 0s 12s forwards}
   #entrada canvas{position:absolute;inset:0;width:100%;height:100%}
   #entrada .esquina{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(79,28,52,.3))}
   #entrada .esquina .rosa{width:100%;height:100%;overflow:visible}
-  #entrada .arriba{width:210px;height:210px;left:-96px;top:-92px;opacity:.85}
-  #entrada .abajo{width:290px;height:290px;right:-140px;bottom:-130px;opacity:.7}
-  #entrada p{position:absolute;left:24px;right:24px;top:46%;top:46dvh;transform:translateY(-50%);text-align:center;color:transparent;font-weight:500;font-size:clamp(1rem,4.4vw,1.35rem);letter-spacing:.08em;line-height:1.5;opacity:0}
+  #entrada .arriba{width:210px;height:210px;left:-96px;top:calc(var(--arriba) - 92px);opacity:.85}
+  #entrada .abajo{width:290px;height:290px;right:-140px;bottom:calc(var(--abajo) - 130px);opacity:.7}
+  #entrada p{position:absolute;left:24px;right:24px;top:46%;top:calc(46dvh + var(--arriba));transform:translateY(-50%);text-align:center;color:transparent;font-weight:500;font-size:clamp(1rem,4.4vw,1.35rem);letter-spacing:.08em;line-height:1.5;opacity:0}
   #entrada p b{display:block;position:relative;width:min(66vw,36vh,340px);aspect-ratio:685/1025;margin:0 auto 16px;will-change:transform}
   #entrada p canvas{left:-13.14%;top:0;width:126.28%;height:100%}
   #entrada.medio p{opacity:1}
   #entrada q{quotes:none;display:block;width:max-content;max-width:100%;margin:0 auto;padding:4px 14px 8px;text-wrap:balance;font:400 clamp(1.8rem,8.7vw,2.4rem)/1.25 Parisienne,"Great Vibes","Segoe Script",cursive;letter-spacing:.01em;color:var(--vino);text-shadow:0 0 6px #edbccb,0 0 14px #edbccb;opacity:0;-webkit-mask:linear-gradient(100deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;mask:linear-gradient(100deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat}
   #entrada q::after{content:"❀";display:block;margin-top:2px;font:400 1.05rem/1 sans-serif;color:var(--fuerte)}
   #entrada.frase q{opacity:1;-webkit-mask-position:0 0;mask-position:0 0;transition:opacity .3s .3s,-webkit-mask-position 1.5s .3s ease-in-out,mask-position 1.5s .3s ease-in-out}      /* aparece como si se escribiera a mano */
-  #entrada>span{position:absolute;right:calc(18px + env(safe-area-inset-right));top:calc(16px + env(safe-area-inset-top));font-size:.78rem;letter-spacing:.06em;color:var(--vino);background:rgba(248,211,222,.7);border-radius:999px;padding:5px 14px}
+  #entrada>span{position:absolute;right:calc(18px + env(safe-area-inset-right));top:calc(16px + var(--arriba) + env(safe-area-inset-top));font-size:.78rem;letter-spacing:.06em;color:var(--vino);background:rgba(248,211,222,.7);border-radius:999px;padding:5px 14px}
   #entrada.fuera{opacity:0;transition:opacity .7s ease;pointer-events:none}
   #entrada.lista{animation:none}
-  #entrada em{position:absolute;z-index:2;left:50%;top:71%;top:71dvh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap;font:500 1.1rem Jost,system-ui,sans-serif;letter-spacing:.02em;color:var(--vino);text-shadow:0 0 6px #e9b0c2,0 0 12px #e9b0c2;opacity:0;pointer-events:none;transition:opacity .4s}
+  #entrada em{position:absolute;z-index:2;left:50%;top:71%;top:calc(71dvh + var(--arriba));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap;font:500 1.1rem Jost,system-ui,sans-serif;letter-spacing:.02em;color:var(--vino);text-shadow:0 0 6px #e9b0c2,0 0 12px #e9b0c2;opacity:0;pointer-events:none;transition:opacity .4s}
   #entrada em .icono{display:grid;place-items:center;width:128px;height:128px}
   #entrada em .icono>svg:not(.rosa){fill:none;stroke:var(--vino);stroke-linecap:round;stroke-linejoin:round}
   #entrada.espera em{opacity:1;animation:latir 1.8s ease-in-out infinite alternate}
@@ -457,6 +458,12 @@
   #entrada.espera>span{display:none}
   @keyframes latir{to{scale:1.06}}
   @keyframes porSiAcaso{to{visibility:hidden}}
+  /* iPhone: la entrada se pasa por detrás de las barras de Safari y sus orillas se funden con el color de ellas */
+  @supports(-webkit-touch-callout:none){
+    #entrada{--arriba:70px;--abajo:140px}
+    #entrada::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#b85a7e var(--arriba),rgba(184,90,126,.55) calc(var(--arriba) + 24px),rgba(184,90,126,0) calc(var(--arriba) + 80px),rgba(184,90,126,0) calc(100% - var(--abajo) - 110px),rgba(184,90,126,.55) calc(100% - var(--abajo) - 34px),#b85a7e calc(100% - var(--abajo)))}
+    #entrada>span{z-index:2}
+  }
   @media(prefers-reduced-motion:reduce){#entrada{display:none}}
 </style>
 <noscript><style>#entrada{display:none}</style></noscript>
