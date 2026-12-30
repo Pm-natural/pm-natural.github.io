@@ -206,7 +206,7 @@
   #detalleCuerpo .ingredientes{white-space:pre-line}
   #cerrarDetalle{display:block;margin-left:auto}
   /* los precios usan la misma letra que los botones */
-  .precio,#detalleCuerpo .precio,.item small,#total,#precioRutina{font-family:Jost,"Segoe UI",system-ui,sans-serif;font-weight:500;font-style:normal;font-variant-numeric:lining-nums;letter-spacing:.09em;color:var(--fuerte)}
+  .precio,#detalleCuerpo .precio,.item small,#total,.precio-combo{font-family:Jost,"Segoe UI",system-ui,sans-serif;font-weight:500;font-style:normal;font-variant-numeric:lining-nums;letter-spacing:.09em;color:var(--fuerte)}
   /* Página unida: un solo fondo continuo, sin cortes entre secciones */
   html{overflow-x:clip}
   body{overflow-x:clip;background-color:#d9819e;background-image:radial-gradient(ellipse 70% 22% at 10% 25%,#e8a3b8,transparent),radial-gradient(ellipse 70% 22% at 90% 75%,#e8a3b8,transparent);background-size:100% 1400px}
@@ -241,6 +241,8 @@
   /* Combo abreviado: una sola tarjeta, pensada para el teléfono */
   #rutina{padding:28px 0}
   .completa.combo{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:440px;margin:0 auto;padding:24px 20px;border-radius:30px;background:#f6c6d4;text-align:center}
+  #combos{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:26px}
+  .completa.combo{width:min(440px,100%);margin:0}
   .combo h3{font-size:2rem}
   .lista-combo{list-style:none;counter-reset:paso;text-align:left}
   .lista-combo li{counter-increment:paso;display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--linea)}
@@ -418,8 +420,9 @@
   .cant button:hover{rotate:45deg}
   #cierreCarrito{display:flex;flex-direction:column}
   #vaciar,#vaciar:hover{align-self:flex-end;padding:0 4px 6px;border:0;background:none;color:var(--vino);font-size:.76rem;text-decoration:underline;text-underline-offset:3px;text-transform:none;letter-spacing:.03em}
-  #rebaja{align-self:stretch;margin-bottom:8px;padding:7px 14px;border-radius:999px;background:rgba(253,230,237,.8);color:var(--vino);text-align:center}
-  #rebaja::before{content:"❀ "}
+  #rebaja{align-self:stretch;margin-bottom:8px;padding:7px 14px;border-radius:20px;background:rgba(253,230,237,.8);color:var(--vino);text-align:center}
+  #rebaja span{display:block}
+  #rebaja span::before{content:"❀ "}
   #carrito .total{align-items:baseline;padding:10px 0 12px;border-top:1px solid rgba(131,48,79,.4);font-size:1.2rem;color:var(--vino)}
   #carrito #total{font-size:1.55rem;color:var(--vino);letter-spacing:.04em}
   #carrito #nombre{background:#fbe4ea}
@@ -529,13 +532,7 @@
 
 <section id="rutina" class="rutina" hidden>
   <div class="wrap">
-    <div class="completa combo">
-      <span class="etiqueta" id="comboEtiqueta"></span>
-      <h3 id="comboTitulo"></h3>
-      <ol class="lista-combo" id="comboLista"></ol>
-      <p><span id="comboCuantos"></span> <strong id="precioRutina"></strong></p>
-      <button id="rutinaCompleta">Agregar el combo</button>
-    </div>
+    <div id="combos"></div>
   </div>
 </section>
 
@@ -627,7 +624,7 @@
     <input id="nombre" type="text" autocomplete="off" maxlength="60" required aria-describedby="errorNombre" placeholder="Escribe tu nombre">
     <p id="errorNombre" role="alert"></p>
     <button id="pedir"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l3-9a16 16 0 1 1 6 6l-9 3Z"/><path d="M18 18c0 7 5 12 12 12l2-4-5-2-2 2c-2-1-3-2-4-4l2-2-2-5-3 3Z"/></svg>Enviar pedido por WhatsApp</button>
-    <small>Al enviar, guardamos tu nombre y tu pedido para atenderte.</small>
+    <small>Se abre WhatsApp con tu pedido listo para enviar.</small>
   </div>
 </aside>
 
@@ -725,12 +722,18 @@ function pintarCatalogo(filtro = "Todos"){
 
 const lineas = () => PRODUCTOS.filter(p => carrito[p.id]).map(p => ({...p, n: carrito[p.id]}));
 const total = () => lineas().reduce((s, l) => s + l.precio * l.n, 0);
-// El combo se edita en el panel (pestaña Combo). La base de datos aplica la misma oferta al guardar el pedido.
-let COMBO = null, RUTINA = [];
-const normalCombo = () => RUTINA.reduce((s, p) => s + p.precio * p.cantidad, 0);
-const rebajaCombo = () => COMBO && COMBO.precio_oferta && RUTINA.length === COMBO.productos.length && RUTINA.every(p => p.precio) && normalCombo() > COMBO.precio_oferta
-  ? normalCombo() - COMBO.precio_oferta : 0;
-const ahorro = () => rebajaCombo() ? rebajaCombo() * Math.min(...RUTINA.map(p => Math.floor((carrito[p.id] || 0) / p.cantidad))) : 0;
+// Los combos se crean, editan y borran en el panel (pestaña Combos)
+let GUARDADOS = [], COMBOS = [];
+// ofertas que cumple el carrito: primero las que más ahorran, sin contar dos veces el mismo producto
+function ofertas(){
+  const resto = {...carrito};
+  return COMBOS.filter(c => c.rebaja).sort((a, b) => b.rebaja - a.rebaja).map(c => {
+    const veces = Math.min(...c.piezas.map(p => Math.floor((resto[p.id] || 0) / p.cantidad)));
+    c.piezas.forEach(p => resto[p.id] -= veces * p.cantidad);
+    return {titulo: c.titulo, ahorro: veces * c.rebaja};
+  }).filter(o => o.ahorro);
+}
+const ahorro = () => ofertas().reduce((s, o) => s + o.ahorro, 0);
 const totalTexto = () => ahorro()
   ? dinero(total() - ahorro()) + (lineas().some(l => !l.precio) ? " + por consultar" : "")
   : sumaTexto(lineas());
@@ -776,24 +779,29 @@ function pintarCarrito(){
   $("contador").textContent = lineas().reduce((s, l) => s + l.n, 0);
   $("total").textContent = totalTexto();
   $("rebaja").hidden = !ahorro();
-  $("rebaja").textContent = `Oferta del combo: −${dinero(ahorro())}`;
+  $("rebaja").innerHTML = ofertas().map(o => `<span>${esc(o.titulo)}: −${dinero(o.ahorro)}</span>`).join("");
   $("vaciar").hidden = !lineas().length;
 }
 
 const NUMEROS = ["", "", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce"];
 function pintarRutina(){
-  // los productos ocultos o eliminados salen solos del combo
-  RUTINA = COMBO && COMBO.activo ? COMBO.productos.map(c => ({...PRODUCTOS.find(p => p.id === c.id), cantidad: Math.max(1, c.cantidad || 1), nota: c.nota})).filter(p => p.nombre) : [];
-  document.querySelectorAll('#rutina, a[href="#rutina"]').forEach(e => e.hidden = !RUTINA.length);
-  if (!RUTINA.length) return;
-  $("comboEtiqueta").textContent = COMBO.etiqueta;
-  $("comboTitulo").textContent = COMBO.titulo;
-  $("rutinaCompleta").textContent = COMBO.boton;
-  $("comboLista").innerHTML = RUTINA.map(p => `<li><span><strong>${p.cantidad > 1 ? p.cantidad + " × " : ""}${esc(p.nombre)}</strong><small>${esc(p.nota)}</small></span><em>${dinero(p.precio * p.cantidad)}</em></li>`).join("");
-  const piezas = RUTINA.reduce((s, p) => s + p.cantidad, 0);
-  $("comboCuantos").textContent = piezas > 1 ? `Los ${NUMEROS[piezas] || piezas} productos:` : "Precio:";
-  const suma = sumaTexto(RUTINA.map(p => ({...p, n: p.cantidad})));
-  $("precioRutina").innerHTML = rebajaCombo() ? `<s>${suma}</s> <span class="oferta">Oferta ${dinero(COMBO.precio_oferta)}</span>` : suma;
+  // los productos ocultos o eliminados salen solos del combo, y entonces la oferta no se aplica
+  COMBOS = GUARDADOS.filter(c => c.activo).map(c => {
+    const piezas = c.productos.map(x => ({...PRODUCTOS.find(p => p.id === x.id), cantidad: Math.max(1, x.cantidad || 1), nota: x.nota})).filter(p => p.nombre);
+    const normal = piezas.reduce((s, p) => s + p.precio * p.cantidad, 0), oferta = Number(c.precio_oferta);
+    return {...c, piezas, rebaja: oferta && piezas.length === c.productos.length && piezas.every(p => p.precio) && normal > oferta ? normal - oferta : 0};
+  }).filter(c => c.piezas.length);
+  document.querySelectorAll('#rutina, a[href="#rutina"]').forEach(e => e.hidden = !COMBOS.length);
+  $("combos").innerHTML = COMBOS.map(c => {
+    const cuantas = c.piezas.reduce((s, p) => s + p.cantidad, 0), suma = sumaTexto(c.piezas.map(p => ({...p, n: p.cantidad})));
+    return `<div class="completa combo">
+      ${c.etiqueta ? `<span class="etiqueta">${esc(c.etiqueta)}</span>` : ""}
+      <h3>${esc(c.titulo)}</h3>
+      <ol class="lista-combo">${c.piezas.map(p => `<li><span><strong>${p.cantidad > 1 ? p.cantidad + " × " : ""}${esc(p.nombre)}</strong><small>${esc(p.nota)}</small></span><em>${dinero(p.precio * p.cantidad)}</em></li>`).join("")}</ol>
+      <p>${cuantas > 1 ? `Los ${NUMEROS[cuantas] || cuantas} productos:` : "Precio:"} <strong class="precio-combo">${c.rebaja ? `<s>${suma}</s> <span class="oferta">Oferta ${dinero(c.precio_oferta)}</span>` : suma}</strong></p>
+      <button data-combo="${c.id}">${esc(c.boton)}</button>
+    </div>`;
+  }).join("");
 }
 
 async function cargarProductos(){
@@ -802,11 +810,10 @@ async function cargarProductos(){
   pintarCatalogo(); pintarRutina();
   try {
     const pedir = ruta => fetch(`${SUPABASE_URL}/rest/v1/${ruta}`, {headers: {apikey: SUPABASE_KEY}});
-    const [r, c] = await Promise.all([pedir("productos?select=*&activo=is.true&order=id"), pedir("combo?select=*").catch(() => null)]);
+    const [r, c] = await Promise.all([pedir("productos?select=*&activo=is.true&order=id"), pedir("combo?select=*&order=id").catch(() => null)]);
     if (!r.ok) throw new Error(r.status);
     PRODUCTOS = (await r.json()).map(p => ({...p, precio: Number(p.precio), desc: p.descripcion}));
-    COMBO = c && c.ok ? (await c.json())[0] || null : null;
-    if (COMBO) COMBO.precio_oferta = Number(COMBO.precio_oferta);
+    GUARDADOS = c && c.ok ? await c.json() : [];
     estado = "";
   } catch {
     estado = "No pudimos cargar los productos. Recarga la página en un momento.";
@@ -827,7 +834,7 @@ document.addEventListener("click", e => {
   if (add && b.closest(".card, .paso, dialog")){ b.dataset.texto ??= b.textContent; b.textContent = "Agregado ✓"; clearTimeout(b.vuelve); b.vuelve = setTimeout(() => b.textContent = b.dataset.texto, 1200); }
   if (menos){ if (--carrito[menos] <= 0) delete carrito[menos]; pintarCarrito(); }
   if (filtro){ filtrosAbiertos = true; pintarCatalogo(filtro); }
-  if (b.id === "rutinaCompleta"){ RUTINA.forEach(p => carrito[p.id] = (carrito[p.id] || 0) + p.cantidad); pintarCarrito(); verCarrito(true); }
+  if (b.dataset.combo){ COMBOS.find(c => c.id == b.dataset.combo).piezas.forEach(p => carrito[p.id] = (carrito[p.id] || 0) + p.cantidad); pintarCarrito(); verCarrito(true); }
   if (b.id === "abrir") verCarrito(true);
   if (b.id === "cerrar") verCarrito(false);
   if (b.id === "pedir"){
@@ -844,20 +851,13 @@ document.addEventListener("click", e => {
       "",
       ...lineas().map(l => `• ${l.n} x ${l.nombre} - ${dinero(l.precio * l.n)}`),
       "",
-      ...(ahorro() ? [`Oferta del combo: -${dinero(ahorro())}`] : []),
+      ...ofertas().map(o => `Oferta ${o.titulo}: -${dinero(o.ahorro)}`),
       `*Total: ${totalTexto()}*`,
       "",
       `Mi nombre: ${nombre}`,
       "",
       "¡Gracias!"
     ].join("\n");
-    // Guarda el pedido en el historial del panel (no detiene el envío si falla)
-    if (typeof SUPABASE_URL !== "undefined" && SUPABASE_URL)
-      fetch(`${SUPABASE_URL}/rest/v1/rpc/crear_pedido`, {
-        method: "POST", keepalive: true,
-        headers: {apikey: SUPABASE_KEY, "Content-Type": "application/json"},
-        body: JSON.stringify({p_nombre: nombre, p_items: lineas().map(l => ({id: l.id, n: l.n}))})
-      }).catch(() => {});
     window.open(`https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(texto)}`, "_blank");
   }
 });

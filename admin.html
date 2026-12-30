@@ -31,10 +31,6 @@
   .borde:hover{color:var(--fondo)}
   header .borde{border-color:var(--fondo);color:var(--fondo)}
   .pestanas{display:flex;gap:8px;margin-bottom:20px}
-  .resumen{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
-  .resumen div{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:16px}
-  .resumen span{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fuerte)}
-  .resumen b{font:700 2rem "Cormorant Garamond",Georgia,serif;color:var(--vino)}
   .filtros{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:center;margin-bottom:8px}
   .filtros input,.filtros select{margin:0}
   table{width:100%;border-collapse:collapse}
@@ -123,33 +119,11 @@
 
   <div id="panel" hidden>
     <nav class="pestanas">
-      <button type="button" data-vista="pedidos">Pedidos nuevos</button>
-      <button type="button" data-vista="historial" class="borde">Historial</button>
-      <button type="button" data-vista="productos" class="borde">Productos</button>
-      <button type="button" data-vista="combo" class="borde">Combo</button>
+      <button type="button" data-vista="productos">Productos</button>
+      <button type="button" data-vista="combo" class="borde">Combos</button>
     </nav>
 
-    <section id="vista-pedidos">
-      <div class="resumen">
-        <div><span>Pedidos</span><b id="nTotal">0</b></div>
-        <div><span>Pendientes</span><b id="nPendientes">0</b></div>
-        <div><span>Vendidos</span><b id="nVendidos">0</b></div>
-        <div><span>Total vendido</span><b id="dinVendido">RD$0.00</b></div>
-      </div>
-      <div class="caja">
-        <div class="filtros">
-          <input id="buscar" type="search" placeholder="Buscar por cliente o producto" aria-label="Buscar">
-          <select id="filtroEstado" hidden aria-label="Filtrar por estado"><option value="">Vendidos y no vendidos</option><option value="vendido">Vendidos</option><option value="no vendido">No vendidos</option></select>
-          <button type="button" id="actualizar" class="borde">Actualizar</button>
-        </div>
-        <table>
-          <thead><tr><th>Fecha</th><th>Nombre</th><th>Producto pedido</th><th>Total</th><th>¿Se vendió?</th></tr></thead>
-          <tbody id="pedidos"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="vista-productos" hidden>
+    <section id="vista-productos">
     <form id="ficha" class="caja">
       <h2 id="titulo">Nuevo producto</h2>
       <label>Nombre<input id="nombre" required maxlength="80"></label>
@@ -175,8 +149,8 @@
 
     <section id="vista-combo" hidden>
     <form id="fichaCombo" class="caja">
-      <h2>Tu combo</h2>
-      <label class="casilla"><input id="comboActivo" type="checkbox"> Mostrar el combo en la tienda</label>
+      <h2 id="tituloCombo">Nuevo combo</h2>
+      <label class="casilla"><input id="comboActivo" type="checkbox" checked> Visible en la tienda</label>
       <label>Texto pequeño de arriba<input id="comboEtiqueta" maxlength="60" placeholder="Ej: Tu rutina en seis pasos"></label>
       <label>Título<input id="comboTitulo" maxlength="60" required></label>
       <h3>Productos del combo</h3>
@@ -184,12 +158,16 @@
       <label>Añadir un producto<select id="comboNuevo"></select></label>
       <label>Precio de oferta (RD$) · déjalo vacío si no hay oferta<input id="comboPrecio" type="text" inputmode="decimal" placeholder="Ej: 1,500.00"></label>
       <p id="comboCuenta"></p>
-      <label>Texto del botón<input id="comboBoton" maxlength="30" required></label>
+      <label>Texto del botón<input id="comboBoton" maxlength="30" value="Agregar el combo" required></label>
       <div class="fila">
         <button id="guardarCombo">Guardar combo</button>
-        <button type="button" id="deshacerCombo" class="borde">Deshacer cambios</button>
+        <button type="button" id="limpiarCombo" class="borde">Limpiar</button>
       </div>
     </form>
+    <div class="caja">
+      <h2>Tus combos</h2>
+      <div id="listaCombos"></div>
+    </div>
     </section>
   </div>
 </main>
@@ -227,9 +205,8 @@ async function cargar(){
     cerrarSesion();
     throw new Error("Esta cuenta no tiene permiso de administrador.");
   }
-  await cargarPedidos();
   productos = await api("/rest/v1/productos?select=*&order=id");
-  if (!combo) await cargarCombo(); else pintarCombo();
+  await cargarCombos();
   $("lista").innerHTML = productos.map(p => `
     <div class="producto fila">
       <div>${p.foto_url ? `<img src="${esc(p.foto_url)}" alt="">` : ""}<strong>${esc(p.nombre)}</strong> · ${dinero(p.precio)} · ${esc(p.tipo)}${p.activo ? "" : " · (oculto)"}</div>
@@ -237,7 +214,6 @@ async function cargar(){
     </div>`).join("") || "<p>Todavía no hay productos.</p>";
 }
 
-const ESTADOS = {pendiente: "Pendiente", vendido: "Sí, vendido", "no vendido": "No se vendió"};
 const miles = n => Number(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const dinero = n => "RD$" + miles(n);
 // acepta 1200, 1,200 o 1,200.50; devuelve null si no se entiende (p. ej. "12,50")
@@ -249,80 +225,13 @@ $("precio").addEventListener("blur", () => {
   const n = leerPrecio($("precio").value);
   if (n !== null) $("precio").value = miles(n);
 });
-let pedidos = [];
-let vistaPedidos = "pedidos"; // "pedidos": solo pendientes · "historial": ya marcados
-
-async function cargarPedidos(){
-  pedidos = await api("/rest/v1/pedidos?select=*&order=creado.desc&limit=1000");
-  pintarPedidos();
-}
-
-function pintarPedidos(){
-  const vendidos = pedidos.filter(p => p.estado === "vendido");
-  $("nTotal").textContent = pedidos.length;
-  $("nPendientes").textContent = pedidos.filter(p => p.estado === "pendiente").length;
-  $("nVendidos").textContent = vendidos.length;
-  $("dinVendido").textContent = dinero(vendidos.reduce((s, p) => s + Number(p.total), 0));
-
-  const texto = $("buscar").value.trim().toLowerCase();
-  const estado = $("filtroEstado").value;
-  const historial = vistaPedidos === "historial";
-  const deEstaVista = pedidos.filter(p => (p.estado !== "pendiente") === historial);
-  const filas = deEstaVista.filter(p => (!estado || p.estado === estado) &&
-    (!texto || (p.nombre + " " + p.productos.map(x => x.nombre).join(" ")).toLowerCase().includes(texto)));
-  $("pedidos").innerHTML = filas.map(p => `
-    <tr>
-      <td data-t="Fecha">${new Date(p.creado).toLocaleString("es-DO", {dateStyle: "medium", timeStyle: "short"})}</td>
-      <td data-t="Nombre"><strong>${esc(p.nombre)}</strong></td>
-      <td data-t="Producto"><div>${p.productos.map(x => `${Number(x.cantidad)} × ${esc(x.nombre)}`).join("<br>")}</div></td>
-      <td data-t="Total">${dinero(p.total)}</td>
-      <td data-t="¿Se vendió?"><div>
-        <select data-estado="${p.id}" data-v="${esc(p.estado)}" aria-label="¿Se vendió?">${Object.entries(ESTADOS).map(([v, t]) => `<option value="${v}"${v === p.estado ? " selected" : ""}>${t}</option>`).join("")}</select>
-        <button type="button" class="enlace" data-quitar="${p.id}">Eliminar</button>
-      </div></td>
-    </tr>`).join("") || `<tr><td colspan="5">${deEstaVista.length ? "Ningún pedido coincide." : historial ? "Todavía no hay pedidos en el historial." : "No tienes pedidos pendientes."}</td></tr>`;
-}
-
-$("buscar").addEventListener("input", pintarPedidos);
-$("filtroEstado").addEventListener("change", pintarPedidos);
-$("actualizar").addEventListener("click", () => cargarPedidos().then(() => aviso("Historial actualizado.")).catch(e => aviso(e.message)));
-
-$("pedidos").addEventListener("change", async e => {
-  const id = e.target.dataset.estado;
-  if (!id) return;
-  try {
-    const filas = await api("/rest/v1/pedidos?id=eq." + id, enJson("PATCH", {estado: e.target.value}));
-    if (!filas.length) throw new Error("No se guardó el cambio.");
-    pedidos.find(p => p.id == id).estado = e.target.value;
-    aviso(e.target.value === "pendiente" ? "El pedido volvió a Pedidos nuevos." : "Pedido guardado en el Historial.");
-  } catch (err){ aviso(err.message); }
-  pintarPedidos();
-});
-
-$("pedidos").addEventListener("click", async e => {
-  const id = e.target.dataset.quitar;
-  if (!id || !confirm("¿Eliminar este pedido del historial? No se puede deshacer.")) return;
-  try {
-    await api("/rest/v1/pedidos?id=eq." + id, {method: "DELETE"});
-    await cargarPedidos(); aviso("Pedido eliminado.");
-  } catch (err){ aviso(err.message); }
-});
-
 document.querySelector(".pestanas").addEventListener("click", e => {
   const vista = e.target.dataset.vista;
   if (!vista) return;
   for (const b of e.currentTarget.children) b.classList.toggle("borde", b !== e.target);
-  const otra = vista === "productos" || vista === "combo";
-  $("vista-pedidos").hidden = otra;
   $("vista-productos").hidden = vista !== "productos";
   $("vista-combo").hidden = vista !== "combo";
-  if (otra) return aviso("");
-  vistaPedidos = vista;
-  $("filtroEstado").hidden = vista !== "historial";
-  $("filtroEstado").value = "";
-  $("buscar").value = "";
   aviso("");
-  pintarPedidos();
 });
 
 function limpiar(){
@@ -393,18 +302,35 @@ $("lista").addEventListener("click", async e => {
 });
 
 
-// ----- Combo -----
-let combo = null;      // productos del combo tal como se están editando
-async function cargarCombo(){
-  const [c] = await api("/rest/v1/combo?select=*");
-  if (!c) throw new Error("No se encontró el combo en la base de datos.");
+// ----- Combos -----
+let combos = [], editandoCombo = null;
+let combo = [];        // productos del combo que se está escribiendo
+async function cargarCombos(){
+  combos = await api("/rest/v1/combo?select=*&order=id");
+  $("listaCombos").innerHTML = combos.map(c => `
+    <div class="producto fila">
+      <div><strong>${esc(c.titulo)}</strong> · ${c.productos.length} ${c.productos.length === 1 ? "producto" : "productos"} · ${c.precio_oferta === null ? "sin oferta" : "oferta " + dinero(c.precio_oferta)}${c.activo ? "" : " · (oculto)"}</div>
+      <div><button type="button" data-editar="${c.id}">Editar</button> <button type="button" class="borde" data-borrar="${c.id}">Eliminar</button></div>
+    </div>`).join("") || "<p>Todavía no hay combos.</p>";
+  pintarCombo();
+}
+function limpiarCombo(){
+  editandoCombo = null; combo = [];
+  $("fichaCombo").reset();
+  $("tituloCombo").textContent = "Nuevo combo";
+  pintarCombo();
+}
+function editarCombo(c){
+  editandoCombo = c.id;
   combo = c.productos.map(p => ({id: p.id, cantidad: p.cantidad || 1, nota: p.nota || ""}));
+  $("tituloCombo").textContent = "Editando: " + c.titulo;
   $("comboActivo").checked = c.activo;
   $("comboEtiqueta").value = c.etiqueta;
   $("comboTitulo").value = c.titulo;
   $("comboBoton").value = c.boton;
   $("comboPrecio").value = c.precio_oferta === null ? "" : miles(c.precio_oferta);
   pintarCombo();
+  $("fichaCombo").scrollIntoView({behavior: "smooth"});
 }
 const delCombo = c => productos.find(p => p.id === c.id);
 const sumaCombo = () => combo.reduce((s, c) => s + Number(delCombo(c)?.precio || 0) * c.cantidad, 0);
@@ -418,7 +344,7 @@ function pintarCombo(){
       <div class="campos"><label>Texto debajo del nombre<input data-campo="nota" maxlength="60" value="${esc(c.nota)}" placeholder="Ej: Antes del lavado"></label>
       <label>Cantidad<input data-campo="cantidad" type="number" min="1" max="20" value="${c.cantidad}"></label></div>
     </li>`;
-  }).join("") || "<li>El combo no tiene productos.</li>";
+  }).join("") || "<li>Todavía no has añadido productos.</li>";
   $("comboNuevo").innerHTML = `<option value="">Elige un producto…</option>` + productos.filter(p => p.activo && !combo.some(c => c.id === p.id))
     .map(p => `<option value="${p.id}">${esc(p.nombre)} · ${dinero(p.precio)}</option>`).join("");
   contarCombo();
@@ -450,7 +376,18 @@ $("comboNuevo").addEventListener("change", e => {
 });
 $("comboPrecio").addEventListener("input", contarCombo);
 $("comboPrecio").addEventListener("blur", () => { const n = leerPrecio($("comboPrecio").value); if (n !== null) $("comboPrecio").value = miles(n); });
-$("deshacerCombo").addEventListener("click", () => cargarCombo().then(() => aviso("El combo volvió a como estaba guardado.")).catch(e => aviso(e.message)));
+$("limpiarCombo").addEventListener("click", limpiarCombo);
+$("listaCombos").addEventListener("click", async e => {
+  const {editar, borrar} = e.target.dataset, c = combos.find(x => x.id == (editar || borrar));
+  if (!c) return;
+  if (editar) return editarCombo(c);
+  if (!confirm(`¿Eliminar el combo "${c.titulo}"? No se puede deshacer. Los productos no se borran.`)) return;
+  try {
+    await api("/rest/v1/combo?id=eq." + c.id, {method: "DELETE"});
+    if (editandoCombo === c.id) limpiarCombo();
+    await cargarCombos(); aviso("Combo eliminado.");
+  } catch (err){ aviso(err.message); }
+});
 
 $("fichaCombo").addEventListener("submit", async e => {
   e.preventDefault();
@@ -458,17 +395,20 @@ $("fichaCombo").addEventListener("submit", async e => {
   try {
     const texto = $("comboPrecio").value.trim(), oferta = texto ? leerPrecio(texto) : null;
     if (texto && !oferta) throw new Error("Revisa el precio de oferta: escríbelo así, 1500 o 1,500.00.");
-    if ($("comboActivo").checked && !combo.length) throw new Error("Añade al menos un producto al combo, o deja de mostrarlo en la tienda.");
+    if (!combo.length) throw new Error("Añade al menos un producto al combo.");
     if (combo.some(c => !delCombo(c))) throw new Error("Quita del combo el producto que ya no existe.");
     if (oferta && combo.length && oferta >= sumaCombo()) throw new Error(`La oferta tiene que ser menor que ${dinero(sumaCombo())}, lo que suman los productos.`);
     if (!$("comboTitulo").value.trim() || !$("comboBoton").value.trim()) throw new Error("Escribe el título y el texto del botón.");
     aviso("Guardando…");
-    const filas = await api("/rest/v1/combo?id=eq.1", enJson("PATCH", {
+    const datos = {
       activo: $("comboActivo").checked, etiqueta: $("comboEtiqueta").value.trim(), titulo: $("comboTitulo").value.trim(), boton: $("comboBoton").value.trim(),
       precio_oferta: oferta, productos: combo.map(c => ({id: c.id, cantidad: c.cantidad, nota: c.nota.trim()}))
-    }));
+    };
+    const filas = editandoCombo
+      ? await api("/rest/v1/combo?id=eq." + editandoCombo, enJson("PATCH", datos))
+      : await api("/rest/v1/combo", enJson("POST", datos));
     if (!filas.length) throw new Error("No se guardó: revisa que tu cuenta sea administradora.");
-    await cargarCombo(); aviso("Combo guardado. Ya se ve en la tienda.");
+    limpiarCombo(); await cargarCombos(); aviso("Combo guardado.");
   } catch (err){ aviso(err.message); }
   $("guardarCombo").disabled = false;
 });
