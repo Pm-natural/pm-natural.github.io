@@ -2,7 +2,11 @@
 (() => {
   const capa = document.getElementById("entrada");
   if (!capa) return;
-  const quitar = () => { capa.remove(); document.documentElement.classList.remove("con-entrada"); };
+  const mostrarTienda = () => {
+    document.documentElement.classList.remove("con-entrada");
+    const barra = document.querySelector("meta[name=theme-color]"); if (barra) barra.content = "#f1b4c7";      // color de las barras del navegador en el teléfono
+  };
+  const quitar = () => { capa.remove(); mostrarTienda(); };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return quitar();
 
   // logo con su flor a color, flores en las esquinas y el botón con forma de flor, igual que en la tienda
@@ -112,6 +116,10 @@
     puntos = nx.createImageData(niebla.width, niebla.height); relieve = new Float32Array(niebla.width * niebla.height);
     [rayos, rx2] = hoja(niebla.width, niebla.height); haces = rx2.createImageData(rayos.width, rayos.height); turno = 0;
   }
+  function cubrir(c){                                     // se pasa dos casillas de cada orilla, para que nunca se note dónde termina
+    const x = 2 * W / (c.width - 4), y = 2 * H / (c.height - 4);
+    g.drawImage(c, -x, -y, W + 2 * x, H + 2 * y);
+  }
   function pintarNiebla(t){
     if (turno++ % (lento ? 4 : 2) === 0){
       const {width: w, height: h, data: d} = puntos;
@@ -132,7 +140,7 @@
       nx.putImageData(puntos, 0, 0);
       calcularRayos(t);
     }
-    g.imageSmoothingQuality = "high"; g.drawImage(niebla, 0, 0, W, H);
+    g.imageSmoothingQuality = "high"; cubrir(niebla);
   }
 
   // luz volumétrica: rayos que salen de la pantalla de arriba a la izquierda y se ven al cruzar la neblina
@@ -148,7 +156,7 @@
     }
     rx2.putImageData(haces, 0, 0);
   }
-  function pintarRayos(a){ g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = a; g.drawImage(rayos, 0, 0, W, H); g.restore(); }
+  function pintarRayos(a){ g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = a; cubrir(rayos); g.restore(); }
 
   // partículas: polvo dorado y rosado que lleva el viento y brilla dentro de los rayos
   const CHISPAS = ["255,214,140", "255,190,205"].map(color => {
@@ -298,12 +306,16 @@
       f: entre(0, 6.28), vf: entre(1.8, 4.2), s: entre(0, 6.28), cae: entre(.05, .12), nace: reloj || -1, frente: azar() < .45});
   }
 
-  function preparar(logo, flor){
-    const d = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
+  function medirPantalla(){                              // el lienzo ocupa toda la capa, también detrás de las barras del navegador
+    const d = Math.min(devicePixelRatio || 1, lento ? 1.25 : 2);
+    W = capa.clientWidth; H = capa.clientHeight;
     lienzo.width = W * d; lienzo.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
     U = Math.min(W * .335, H * .25);
-    crearNiebla(); crearEstudio(); crearPolvo(); crearChica(logo, flor); peinar(0, 0, 0, 1);
+    crearNiebla(); crearEstudio(); crearPolvo();
+  }
+  addEventListener("resize", () => { if (chica && capa.isConnected && (capa.clientWidth !== W || capa.clientHeight !== H)) medirPantalla(); });
+  function preparar(logo, flor){
+    medirPantalla(); crearChica(logo, flor); peinar(0, 0, 0, 1);
     const m = chica.marco.getBoundingClientRect();
     X = m.left + m.width * .336; Y = m.top + m.height * .183;                              // la flor de su cabello, de donde salen los pétalos
     chica.marco.style.transformOrigin = "50% 40%";
@@ -378,7 +390,7 @@
     fuera = true;
     capa.classList.add("fuera");
     callar();
-    document.documentElement.classList.remove("con-entrada");
+    mostrarTienda();
     setTimeout(quitar, 700);
   }
   function cuadro(ahora){
