@@ -227,7 +227,7 @@
     .columnas{grid-template-columns:1fr}
     section{padding:40px 0}
   }
-  @media(max-width:480px){.logo{zoom:.8;gap:4px}#abrir{white-space:nowrap;padding:10px 16px}.compra{padding:26px}.logo{font-size:1.25rem}}
+  @media(max-width:480px){.logo{zoom:.92;gap:4px}#abrir{white-space:nowrap;padding:10px 16px}.compra{padding:26px}.logo{font-size:1.25rem}}
   /* Flores en movimiento: las grandes giran y las pequeñas se mecen */
   @keyframes girar{to{rotate:360deg}}
   @keyframes mecer{from{rotate:-18deg;scale:.9}to{rotate:18deg;scale:1.2}}
@@ -348,6 +348,19 @@
   .filtros .flor .icono{width:86px;height:86px}
   .boton-flor .icono{width:124px;height:124px}
   #contador{z-index:2}
+  /* logo de la barra: trazos con relieve, un brillo que los recorre y la flor del pelo con pétalos de verdad */
+  .logo{position:relative}
+  .isotipo,.letras{filter:drop-shadow(0 1px 0 rgba(255,240,245,.85)) drop-shadow(0 2px 2px rgba(79,28,52,.35))}
+  .logo::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:lighten;background:linear-gradient(105deg,transparent 42%,#c65f82 47%,#e48fab 50%,#c65f82 53%,transparent 58%) 130% 0/300% 100% no-repeat;animation:brilloLogo 6s ease-in-out infinite}
+  @keyframes brilloLogo{0%,45%{background-position:130% 0}100%{background-position:-30% 0}}
+  .isotipo{position:relative}
+  .isotipo img{position:relative}
+  .flor-original{position:absolute;left:-15px;top:0;width:105px;height:105px}
+  .flor-original .fp{transform-origin:390px 208px;animation:abreLogo 1.1s cubic-bezier(.2,1.2,.4,1) backwards;transition:filter .4s}
+  .flor-original .fp:nth-of-type(4){animation-delay:.12s}.flor-original .fp:nth-of-type(5){animation-delay:.24s}.flor-original .fp:nth-of-type(6){animation-delay:.36s}.flor-original .fp:nth-of-type(7){animation-delay:.48s}
+  @keyframes abreLogo{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+  .logo:hover .fp{filter:brightness(1.1) saturate(1.25)}
+  @media(prefers-reduced-motion:reduce){.logo::after,.flor-original .fp{animation:none}}
   /* detrás de cada producto: la flor se mueve y el frasco queda siempre delante */
   .card .foto.florece,.card .foto.florece:has(img){background:none!important;-webkit-mask:none;mask:none;perspective:900px}
   .card .florece .icono.icono{position:absolute;inset:0;width:100%;height:100%}
@@ -370,6 +383,51 @@
   .fusion.florece:is(:hover,.tocada) .rosa .petalo{transform:scale(1.025)}
   .fusion.florece:is(:hover,.tocada) .rosa .atras .petalo{transform:rotate(4deg) scale(1.03)}
   @media(prefers-reduced-motion:reduce){.florece,.florece *,.florece::before{transition:none!important}}
+  /* Carrito con flores */
+  #carrito{gap:12px;overflow:hidden auto;background:radial-gradient(ellipse 90% 45% at 15% 0,#f9d3de,transparent 70%),radial-gradient(ellipse 80% 50% at 100% 100%,#dd87a3,transparent 75%),linear-gradient(165deg,#f1b4c7,#e79ab3)}
+  #carrito>*{position:relative;z-index:1}
+  #carrito .adorno{position:absolute;z-index:0;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(79,28,52,.25))}
+  .adorno .rosa{width:100%;height:100%;overflow:visible}
+  #carrito .uno{width:190px;height:190px;left:-88px;top:-84px;opacity:.75}
+  #carrito .dos-flores{width:230px;height:230px;right:-110px;top:34%;opacity:.3}
+  .cabeza{display:flex;justify-content:space-between;align-items:center;padding-left:64px}
+  .cabeza h3{font-size:2.6rem;line-height:1.1}
+  #cerrar,#cerrar:hover{padding:0;border:0;background:none;border-radius:50%;--dibujo:26%}
+  #cerrar .icono{width:62px;height:62px}
+  #cerrar .icono.icono>svg:not(.rosa){stroke-width:4.5}
+  #vacio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+  #vacio[hidden],#items[hidden],#cierreCarrito[hidden]{display:none}
+  .flor-vacia .icono{width:210px;height:210px}
+  .titulo-vacio{margin-top:14px;font:400 2.1rem/1.2 "Great Vibes","Segoe Script",cursive;color:var(--vino)}
+  #vacio .btn{margin-top:14px}
+  #items{min-height:130px;padding:4px 8px 4px 2px}
+  .item{display:grid;grid-template-columns:84px 1fr;gap:4px 12px;padding:10px 14px 10px 8px;margin-bottom:12px;border:1px solid rgba(255,240,245,.65);border-radius:26px;background:linear-gradient(150deg,rgba(253,230,237,.9),rgba(247,199,214,.82));box-shadow:0 8px 18px rgba(131,48,79,.2)}
+  .item .mini{position:relative;grid-row:1/3;align-self:center;width:84px;height:84px;display:grid;place-items:center;filter:drop-shadow(0 4px 5px rgba(79,28,52,.3))}
+  .mini>*{grid-area:1/1}
+  .mini .rosa{width:100%;height:100%;overflow:visible}
+  .mini img,.mini>svg:not(.rosa){position:relative;width:auto;height:66px;max-width:58px;object-fit:contain}
+  .mini img:not(.recorte){width:50px;height:50px;border-radius:50%;background:#fff}
+  .item h4{font:italic 700 1.12rem/1.15 "Cormorant Garamond",Georgia,serif;color:var(--vino)}
+  .item .linea{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .item small{font-size:.92rem;color:var(--vino);letter-spacing:.04em}
+  .item .quitar{font-size:.76rem;color:var(--vino);text-transform:none;letter-spacing:.02em}
+  .cant{display:flex;align-items:center;gap:7px;font-weight:500}
+  .cant button{width:32px;height:32px;display:grid;place-items:center;border:0;background:var(--fuerte);-webkit-mask:var(--flor) center/contain no-repeat;mask:var(--flor) center/contain no-repeat;color:#fbe4ea;font-size:1.05rem;line-height:1;transition:rotate .4s}
+  .cant button:hover{rotate:45deg}
+  #cierreCarrito{display:flex;flex-direction:column}
+  #vaciar,#vaciar:hover{align-self:flex-end;padding:0 4px 6px;border:0;background:none;color:var(--vino);font-size:.76rem;text-decoration:underline;text-underline-offset:3px;text-transform:none;letter-spacing:.03em}
+  #rebaja{align-self:stretch;margin-bottom:8px;padding:7px 14px;border-radius:999px;background:rgba(253,230,237,.8);color:var(--vino);text-align:center}
+  #rebaja::before{content:"❀ "}
+  #carrito .total{align-items:baseline;padding:10px 0 12px;border-top:1px solid rgba(131,48,79,.4);font-size:1.2rem;color:var(--vino)}
+  #carrito #total{font-size:1.55rem;color:var(--vino);letter-spacing:.04em}
+  #carrito #nombre{background:#fbe4ea}
+  #carrito #nombre::placeholder{color:#7d3a55}
+  #errorNombre{min-height:1.3em;margin:3px 0 5px}
+  #pedir{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;box-shadow:0 10px 20px rgba(79,28,52,.35)}
+  #pedir svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  #cierreCarrito>small{margin-top:9px;text-align:center;font-size:.78rem;font-weight:400;color:var(--vino)}
+  @media(max-width:480px){#carrito{padding:18px 16px}.cabeza{padding-left:70px}}
+  @media(max-height:620px){.flor-vacia .icono{width:140px;height:140px}#cerrar .icono{width:50px;height:50px}}
   /* Entrada: los frascos llegan flotando antes de mostrar la tienda */
   html.con-entrada{overflow:hidden;background:#49112f}
   #entrada{position:fixed;inset:0;z-index:100;cursor:pointer;touch-action:none;background:radial-gradient(ellipse 85% 65% at 50% 55%,#c25a7d,#8b3155 60%,#49112f);animation:porSiAcaso 0s 12s forwards}
@@ -408,7 +466,18 @@
 
 <header>
   <div class="wrap barra">
-    <a href="#" class="logo" aria-label="P.M Natural"><span class="isotipo"><img src="logo.jpg" alt=""></span><span class="letras"><img src="logo.jpg" alt=""></span></a>
+    <a href="#" class="logo" aria-label="P.M Natural"><span class="isotipo"><svg class="flor-original" viewBox="0 0 1080 1080" aria-hidden="true"><defs>
+      <radialGradient id="flArriba" gradientUnits="userSpaceOnUse" cx="390" cy="208" r="165"><stop offset=".04" stop-color="#7c2447"/><stop offset=".3" stop-color="#d06a8e"/><stop offset=".68" stop-color="#f3a9c0"/><stop offset="1" stop-color="#fff0f4"/></radialGradient>
+      <radialGradient id="flAbajo" gradientUnits="userSpaceOnUse" cx="390" cy="208" r="150"><stop offset=".04" stop-color="#6d1c3d"/><stop offset=".34" stop-color="#bf5479"/><stop offset=".75" stop-color="#e88eab"/><stop offset="1" stop-color="#fbd3df"/></radialGradient>
+      <linearGradient id="flHoja" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8a3557"/><stop offset="1" stop-color="#d983a0"/></linearGradient></defs>
+      <g fill="url(#flHoja)"><path d="M186 150C218 146 246 164 261 209C236 202 214 180 186 150Z"/><path d="M177 178C202 172 221 182 232 201C210 204 192 196 177 178Z"/><path d="M203 230C222 221 240 224 255 236C238 240 220 239 203 230Z"/><path d="M172 292C196 262 228 236 274 260C250 282 218 302 184 298Z"/></g>
+      <g fill="url(#flAbajo)"><path d="M390 208C350 185 300 182 276 192C254 206 250 236 274 258C310 250 350 230 390 208Z"/><path d="M390 208C330 200 268 200 262 160C264 148 270 142 276 143Z"/><path d="M400 200C440 160 470 130 482 96C500 108 515 104 518 110C512 140 495 156 478 158Z"/></g>
+      <g class="fp" fill="url(#flAbajo)"><path d="M390 208C368 232 352 262 360 288C376 314 402 334 430 335C458 316 474 290 471 262C464 238 430 232 390 208Z"/></g>
+      <g class="fp" fill="url(#flArriba)"><path d="M390 208C372 238 348 288 316 289C296 288 290 270 279 264C272 234 300 204 338 192C358 190 376 196 390 208Z"/></g>
+      <g class="fp" fill="url(#flArriba)"><path d="M390 208C378 186 374 146 366 124C346 98 308 92 274 104C270 130 278 172 302 188C334 194 366 192 390 208Z"/></g>
+      <g class="fp" fill="url(#flArriba)"><path d="M390 208C372 172 368 106 384 80C402 54 432 48 444 62C452 60 460 58 464 62C484 88 486 126 464 146C432 166 406 182 390 208Z"/></g>
+      <g class="fp" fill="url(#flArriba)"><path d="M390 208C410 176 444 154 474 156C500 160 510 180 508 192C512 200 518 206 517 214C500 234 478 240 456 238C430 234 410 222 390 208Z"/></g>
+      <g fill="#f3c45f"><circle cx="372" cy="186" r="7"/><circle cx="410" cy="184" r="7"/><circle cx="418" cy="212" r="7"/><circle cx="398" cy="236" r="7"/><circle cx="366" cy="224" r="7"/><circle cx="391" cy="172" r="7"/></g></svg><img src="logo.jpg" alt=""></span><span class="letras"><img src="logo.jpg" alt=""></span></a>
     <nav>
       <a href="#productos">Productos</a>
       <a href="#rutina">Tu rutina</a>
@@ -524,18 +593,25 @@
 
 <div id="velo"></div>
 <aside id="carrito" aria-label="Carrito de compras">
-  <div class="pie"><h3>Tu carrito</h3><button id="cerrar">Cerrar</button></div>
+  <span class="adorno uno" aria-hidden="true"></span><span class="adorno dos-flores" aria-hidden="true"></span>
+  <div class="cabeza"><h3>Tu carrito</h3><button id="cerrar" aria-label="Cerrar el carrito"><span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 13l22 22M35 13L13 35"/></svg></span></button></div>
+  <div id="vacio">
+    <div class="flor-vacia"><span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 17h28l-3 23H13L10 17Z"/><path d="M17 21v-6a7 7 0 0 1 14 0v6"/></svg></span></div>
+    <p class="titulo-vacio">Tu carrito está vacío</p>
+    <p>Elige tus productos y aparecerán aquí.</p>
+    <a href="#productos" class="btn" id="irProductos">Ver productos</a>
+  </div>
   <div id="items"></div>
-  <button id="vaciar" class="borde">Vaciar carrito</button>
-  <div id="rebaja" class="rebaja" hidden></div>
-  <div class="total"><span>Total</span><span id="total"></span></div>
-  <div>
+  <div id="cierreCarrito">
+    <button id="vaciar">Vaciar carrito</button>
+    <div id="rebaja" class="rebaja" hidden></div>
+    <div class="total"><span>Total</span><span id="total"></span></div>
     <label for="nombre">Tu nombre (obligatorio)</label>
     <input id="nombre" type="text" autocomplete="off" maxlength="60" required aria-describedby="errorNombre" placeholder="Escribe tu nombre">
     <p id="errorNombre" role="alert"></p>
+    <button id="pedir"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l3-9a16 16 0 1 1 6 6l-9 3Z"/><path d="M18 18c0 7 5 12 12 12l2-4-5-2-2 2c-2-1-3-2-4-4l2-2-2-5-3 3Z"/></svg>Enviar pedido por WhatsApp</button>
+    <small>Al enviar, guardamos tu nombre y tu pedido para atenderte.</small>
   </div>
-  <button id="pedir">Enviar pedido por WhatsApp</button>
-  <small>Al enviar, guardamos tu nombre y tu pedido para atenderte.</small>
 </aside>
 
 <script src="config.js"></script>
@@ -645,6 +721,7 @@ const totalTexto = () => ahorro()
 // con el carrito abierto, la página de atrás no se mueve ni responde
 function verCarrito(abrir){
   $("carrito").classList.toggle("abierto", abrir);
+  document.querySelectorAll("#carrito .adorno").forEach(e => e.classList.toggle("abierta", abrir));      // las flores se abren con el carrito
   document.querySelectorAll("body > :not(#carrito):not(#velo):not(script)").forEach(e => e.inert = abrir);
   $(abrir ? "cerrar" : "abrir").focus({preventScroll: true});
 }
@@ -670,12 +747,15 @@ $("detalle").addEventListener("click", e => { if (e.target === e.currentTarget) 
 
 function pintarCarrito(){
   try { localStorage.setItem("pm_carrito", JSON.stringify(carrito)); } catch {}
+  const hay = lineas().length > 0;
+  $("vacio").hidden = hay; $("items").hidden = !hay; $("cierreCarrito").hidden = !hay;
   $("items").innerHTML = lineas().map(l => `
     <div class="item">
-      <div>${esc(l.nombre)}<br><small>${dinero(l.precio * l.n)}</small><br><button class="quitar" data-quitar="${l.id}" aria-label="Eliminar ${esc(l.nombre)}">Eliminar</button></div>
-      <div class="cant"><button data-menos="${l.id}" aria-label="Quitar uno">−</button> ${l.n}
-      <button data-add="${l.id}" aria-label="Agregar uno">+</button></div>
-    </div>`).join("") || "<p>Tu carrito está vacío.</p>";
+      <div class="mini abierta">${dibujarFlor({tono: "Grande", fondo: true})}${foto(l)}</div>
+      <div class="linea"><h4>${esc(l.nombre)}</h4><button class="quitar" data-quitar="${l.id}" aria-label="Eliminar ${esc(l.nombre)}">Eliminar</button></div>
+      <div class="linea"><small>${dinero(l.precio * l.n)}</small>
+        <div class="cant"><button data-menos="${l.id}" aria-label="Quitar uno de ${esc(l.nombre)}">−</button><span>${l.n}</span><button data-add="${l.id}" aria-label="Agregar uno de ${esc(l.nombre)}">+</button></div></div>
+    </div>`).join("");
   $("contador").textContent = lineas().reduce((s, l) => s + l.n, 0);
   $("total").textContent = totalTexto();
   $("rebaja").hidden = !ahorro();
@@ -795,6 +875,10 @@ function florecer(e, opciones){
 document.querySelectorAll(".compra li").forEach(e => florecer(e));
 document.querySelectorAll(".boton-flor").forEach(e => florecer(e, {tono: e.matches(".oscura") ? "Oscuro" : "Claro"}));
 florecer($("abrir"), {tono: "Oscuro", centro: 19});
+document.querySelectorAll("#carrito .adorno").forEach(e => e.innerHTML = dibujarFlor({tono: "Claro"}));
+florecer($("cerrar"), {tono: "Oscuro", centro: 19});
+florecer(document.querySelector(".flor-vacia"));
+$("irProductos").addEventListener("click", () => verCarrito(false));
 document.querySelector(".fusion").insertAdjacentHTML("afterbegin", `<span class="icono"></span>`);
 florecer(document.querySelector(".fusion"), {texto: true, tono: "Grande"});
 // la flor se inclina hacia el cursor y la luz lo sigue; en el teléfono, un toque la hace florecer un momento
