@@ -116,14 +116,16 @@
   }
 
   // unas 24 veces por segundo, y se detiene cuando no se ve: entrada, carrito o detalle abiertos, u otra pestaña
-  let antes = 0, tiempo = 20;
+  let antes = 0, tiempo = 20, costo = 3, ritmo = 40;
   const tapado = () => document.documentElement.classList.contains("con-entrada") || document.querySelector("dialog[open], aside.abierto");
   function cuadro(ahora){
     requestAnimationFrame(cuadro);
     const espera = ahora - antes;
-    if (espera < 40 || antes && tapado()) return;
+    if (espera < ritmo || antes && tapado()) return;
     antes = ahora; tiempo += Math.min(.1, espera / 1000);
-    medir(); pintar(tiempo);
+    medir();
+    const inicio = performance.now(); pintar(tiempo);
+    costo += (performance.now() - inicio - costo) * .1; ritmo = costo > 14 ? 110 : costo > 8 ? 70 : 40;      // en teléfonos lentos dibuja menos veces
   }
   medir(); pintar(tiempo);
   if (quieto) addEventListener("resize", () => { medir(); pintar(tiempo); });

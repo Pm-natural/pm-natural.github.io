@@ -5,22 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f1b4c7">
 <title>P.M Natural · Cuidado natural para tu cabello</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&family=Parisienne&display=swap" rel="stylesheet">
+<meta name="description" content="Shampoo, mascarillas, aceites y leave-in P.M Natural para cuidar tu cabello. Arma tu pedido y envíalo por WhatsApp.">
+<link rel="canonical" href="https://pm-natural.github.io/">
+<link rel="icon" href="logo.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="P.M Natural · Cuidado natural para tu cabello">
+<meta property="og:description" content="Productos naturales para tu cabello. Haz tu pedido por WhatsApp.">
+<meta property="og:url" content="https://pm-natural.github.io/">
+<meta property="og:image" content="https://pm-natural.github.io/logo.jpg">
+<meta property="og:locale" content="es_DO">
+<link rel="preload" href="logo.jpg" as="image">
+<link rel="preconnect" href="https://yrlxfdvfrkzqvbosmhtr.supabase.co" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Jost:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --fondo:#f0b8c9; --suave:#ebaabd; --medio:#e398af; --rosa:#c4617f;
-    --fuerte:#83304f; --vino:#4f1c34; --texto:#2f1621; --linea:#d98aa3;
-  }
+  :root{--fondo:#f0b8c9;--suave:#ebaabd;--medio:#e398af;--rosa:#c4617f;--fuerte:#83304f;--vino:#4f1c34;--texto:#2f1621;--linea:#d98aa3}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:90px}
   body{font-family:Jost,"Segoe UI",system-ui,sans-serif;font-weight:300;background:var(--fondo);color:var(--texto);line-height:1.65}
   h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.12;color:var(--vino)}
   a{color:inherit;text-decoration:none}
   .wrap{width:min(1150px,90%);margin:auto}
-  .etiqueta{display:block;font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--fuerte);font-weight:500;margin-bottom:12px}
-  .anuncio{background:var(--vino);color:var(--fondo);text-align:center;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px}
-
-  header{position:sticky;top:0;z-index:5;background:var(--fondo);border-bottom:1px solid var(--linea)}
+  .etiqueta{display:block;font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;margin-bottom:12px}
+  .anuncio{color:var(--fondo);text-align:center;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px}
+  header{position:sticky;top:0;z-index:5}
   .barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
   .logo{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.55rem;font-weight:700;color:var(--vino)}
   .isotipo,.letras{display:block;overflow:hidden}
@@ -30,75 +40,47 @@
   .letras img{display:block;width:314px;max-width:none;margin:-239px 0 0 -100px;filter:url(#tinta)}
   nav{display:flex;gap:28px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
   nav a:hover{color:var(--fuerte);text-decoration:underline;text-underline-offset:6px}
-
   button,.btn{font:inherit;font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:1px solid var(--fuerte);border-radius:999px;padding:11px 24px;background:var(--fuerte);color:var(--fondo);display:inline-block;transition:.2s}
   button:hover,.btn:hover{background:var(--vino);border-color:var(--vino);color:var(--fondo)}
-  .borde{background:transparent;color:var(--fuerte)}
-
-  .hero{background:linear-gradient(180deg,var(--fondo) 40%,var(--medio));padding:100px 0}
-  .hero{position:relative;isolation:isolate}
+  .borde{background:transparent}
+  .hero{position:relative}
   .hero .wrap{max-width:760px;text-align:center}
   .hero p{margin-left:auto;margin-right:auto}
   .hero .acciones{justify-content:center}
-  .hero h1{font-size:clamp(2.8rem,6.5vw,5rem);margin-bottom:22px}
-  .hero h1 em{color:var(--fuerte);font-weight:500}
-  .hero p{font-size:1.12rem;max-width:46ch;margin-bottom:30px}
+  .hero h1{margin-bottom:22px}
+  .hero p{font-size:1.12rem;max-width:46ch}
   .acciones{display:flex;gap:12px;flex-wrap:wrap}
-
-  section{padding:88px 0}
   .titulo{text-align:center;max-width:620px;margin:0 auto 46px}
   h2{font-size:clamp(2.2rem,4vw,3rem);margin-bottom:10px}
-
-
-  .banda{background:var(--suave)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px}
+  .grid{display:grid}
   .foto{height:250px;display:grid;place-items:center;position:relative}
   .info{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
   .info h3{font-size:1.6rem}
   .info p{flex:1;font-size:.95rem}
   .pie{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .precio{font:700 1.6rem "Cormorant Garamond",Georgia,serif;color:var(--fuerte)}
-
-  .rutina,.floral{position:relative;overflow:hidden;background:radial-gradient(circle at 12% 8%,#f6cdd9,transparent 45%),radial-gradient(circle at 90% 85%,#f6cdd9,transparent 45%),var(--suave);color:var(--texto)}
+  .precio{font:700 1.6rem "Cormorant Garamond",Georgia,serif}
+  .rutina,.floral{position:relative;color:var(--texto)}
   .rutina::before,.rutina::after,.floral::before,.floral::after{content:"";position:absolute;width:340px;height:340px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2383304f%22%20stroke-width%3D%221%22%20opacity%3D%22.35%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(60%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(120%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(240%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(300%2050%2050)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%228%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;pointer-events:none}
   .rutina::before,.floral::before{top:-190px;left:-190px}
   .rutina::after,.floral::after{bottom:-120px;right:-110px}
   .rutina .wrap,.floral .wrap{position:relative;z-index:1}
-  .rutina .etiqueta,.floral .etiqueta{color:var(--fuerte)}
-  .rutina h2,.floral h2,.completa h3{font-family:"Great Vibes","Segoe Script",cursive;font-weight:400;color:var(--vino)}
-  .rutina h2,.floral h2{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.25}
-  .rutina .titulo::after,.floral .titulo::after{content:"❀";display:block;color:var(--fuerte);font-size:1.5rem;margin-top:6px}
-  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px}
-  .paso{position:relative;background:linear-gradient(180deg,#f8d3de,#f3bdcd);border-radius:160px 160px 40px 40px;padding:34px 18px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 14px 30px rgba(131,48,79,.18);transition:.3s}
-  .paso::before{content:"";position:absolute;inset:9px;border:1px solid var(--rosa);border-radius:152px 152px 32px 32px;pointer-events:none}
-  .paso:hover{transform:translateY(-8px);box-shadow:0 22px 40px rgba(131,48,79,.28)}
-  .icono{width:108px;height:108px;display:grid;place-items:center;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;transition:transform .6s}
-  .paso:hover .icono{transform:rotate(45deg)}
-  .paso:hover .icono svg{transform:rotate(-45deg)}
+  .floral h2,.completa h3{font-family:Parisienne,"Segoe Script",cursive;font-weight:400;color:var(--vino)}
+  .floral h2{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.25}
+  .floral .titulo::after{content:"❀";color:var(--fuerte);font-size:1.5rem;margin-top:6px}
+  .icono{display:grid;place-items:center}
   .icono svg{width:40px;height:40px;fill:none;stroke:var(--vino);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s}
-  .numero{margin:8px 0 2px;font:400 1.7rem "Great Vibes","Segoe Script",cursive;color:var(--fuerte)}
-  .momento{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--fuerte)}
-  .paso h3{font:italic 600 2.1rem "Cormorant Garamond",Georgia,serif;margin:4px 0 8px}
-  .paso p{font-size:.93rem;flex:1}
-  .producto{width:100%;margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;z-index:1}
-  .producto::before{content:"─── ❀ ───";color:var(--rosa);font-size:.85rem}
-  .producto strong{font:600 1.15rem/1.2 "Cormorant Garamond",Georgia,serif;color:var(--vino);min-height:2.4em;display:grid;place-items:center}
-  .producto button{width:100%;padding:10px 6px;border:0;background:linear-gradient(135deg,#a84a6c,var(--fuerte))}
   .completa{margin-top:46px;background:linear-gradient(135deg,#e398af,#d98aa3);border-radius:999px;padding:24px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;box-shadow:0 14px 30px rgba(131,48,79,.2)}
   .completa h3{font-size:2.4rem;line-height:1.3}
   .completa p{color:var(--vino)}
   @media(max-width:700px){.completa{border-radius:36px;justify-content:center;text-align:center}}
-
   .dos{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
   .dos h2{margin-bottom:18px}
-  .tipo{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--linea)}
+  .tipo{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--linea)}
   .tipo b{font:700 1.45rem "Cormorant Garamond",Georgia,serif;color:var(--vino)}
   .tipo span{text-align:right;max-width:30ch}
-  .compra{background:var(--medio);border-radius:28px;padding:40px;counter-reset:n;list-style:none}
-  .compra li{counter-increment:n;display:flex;gap:18px;padding:14px 0}
-  .compra li::before{content:counter(n);flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--fuerte);color:var(--fondo);font-weight:500}
-  .compra h3{font-size:1.4rem}
-
+  .compra{counter-reset:n;list-style:none}
+  .compra li{counter-increment:n;gap:18px}
+  .compra li::before{content:counter(n);flex:0 0 40px;border-radius:50%;display:grid;place-items:center;background:var(--fuerte);font-weight:500}
   .preguntas{max-width:760px;margin:auto}
   details{background:var(--suave);border:1px solid var(--linea);border-radius:16px;padding:18px 24px;margin-bottom:12px}
   summary{cursor:pointer;font-weight:500;color:var(--vino)}
@@ -109,89 +91,78 @@
   details[open] summary::after{content:"−"}
   .grupo{font-size:1.7rem;margin:34px 0 14px}
   .titulo+.grupo{margin-top:0}
-
-  .cierre{background:linear-gradient(120deg,var(--medio),var(--rosa));text-align:center}
+  .cierre{text-align:center}
   .cierre p{margin-bottom:26px}
-
-  footer{background:var(--vino);color:var(--fondo);padding:56px 0 24px}
-  footer h3{color:var(--fondo);font-size:1.4rem;margin-bottom:10px}
+  footer{padding:56px 0 24px}
+  footer h3{margin-bottom:10px}
   .columnas{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
   footer a{display:block;padding:2px 0}
-  footer a:hover{color:var(--medio)}
   .legal{border-top:1px solid var(--fuerte);margin-top:36px;padding-top:18px;font-size:.82rem;text-align:center}
-
   aside{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--suave);z-index:20;padding:26px;display:flex;flex-direction:column;gap:16px;transform:translateX(100%);visibility:hidden;transition:.3s}
   aside.abierto{transform:none;visibility:visible;box-shadow:-10px 0 40px rgba(94,37,64,.3)}
-  aside h3{font-size:1.8rem}
   #items{flex:1;overflow:auto;padding-right:12px}
+
   /* barra de desplazamiento fina y rosada */
   #items::-webkit-scrollbar{width:6px}
   #items::-webkit-scrollbar-track{background:rgba(131,48,79,.14);border-radius:999px}
   #items::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#a84a6c,var(--fuerte));border-radius:999px}
   @supports not selector(::-webkit-scrollbar){#items{scrollbar-width:thin;scrollbar-color:var(--fuerte) transparent}}
-  .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--linea)}
+  .item{justify-content:space-between;align-items:center;border-bottom:1px solid var(--linea)}
   .cant{white-space:nowrap}
-  .cant button{padding:0;width:30px;height:30px}
+  .cant button{padding:0}
   .total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:500}
-
   label{display:block;font-weight:500;color:var(--vino);margin-bottom:6px}
   #nombre{width:100%;font:inherit;padding:12px 18px;border-radius:999px;border:1px solid var(--fuerte);background:var(--fondo);color:var(--texto)}
   #nombre::placeholder{color:var(--fuerte)}
   #nombre:focus{outline:2px solid var(--fuerte);outline-offset:2px}
+
   /* evita el amarillo del autocompletado del navegador */
   #nombre:-webkit-autofill,#nombre:-webkit-autofill:hover,#nombre:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px var(--fondo) inset;-webkit-text-fill-color:var(--texto);caret-color:var(--texto);transition:background-color 9999s}
   #nombre[aria-invalid="true"]{border:2px solid #8b0020}
-  #errorNombre{color:#8b0020;font-weight:500;font-size:.9rem;min-height:1.4em;margin-top:4px}
+  #errorNombre{color:#8b0020;font-weight:500;font-size:.9rem;margin-top:4px}
   .quitar,.quitar:hover{background:none;border:0;padding:4px 0 0;font-size:.72rem;color:var(--fuerte);text-decoration:underline;text-underline-offset:3px}
-  #vaciar{align-self:flex-end;padding:8px 18px}
   #vaciar[hidden]{display:none}
-  .foto:has(img){background:#f5b8ca!important;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+  .foto:has(img){grid-template:minmax(0,1fr)/minmax(0,1fr)}
   .foto img{width:100%;height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply}
-  .completa[hidden]{display:none}
-  .preguntas details{position:relative;background:linear-gradient(180deg,#f8d3de,#f3bdcd);border:0;border-radius:36px;padding:22px 30px;margin-bottom:16px;box-shadow:0 10px 22px rgba(131,48,79,.16);transition:box-shadow .3s,transform .3s}
+  .preguntas details{position:relative;border:0;border-radius:36px;padding:22px 30px;margin-bottom:16px;box-shadow:0 10px 22px rgba(131,48,79,.16);transition:box-shadow .3s,transform .3s}
   .preguntas details::before{content:"";position:absolute;inset:6px;border:1px solid var(--rosa);border-radius:30px;pointer-events:none}
   .preguntas details:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(131,48,79,.26)}
   .preguntas summary{position:relative;z-index:1;justify-content:flex-start;gap:12px}
   .preguntas summary::before{content:"❀";color:var(--fuerte);font-size:1.1rem}
   .preguntas summary::after{margin-left:auto;flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--medio);color:var(--vino)}
   .preguntas details p{font-size:.97rem;padding:12px 4px 2px}
-  .preguntas .grupo{font:400 2.4rem/1.3 "Great Vibes","Segoe Script",cursive;color:var(--vino);text-align:center;margin:40px 0 16px}
+  .preguntas .grupo{font:400 2.4rem/1.3 Parisienne,"Segoe Script",cursive;color:var(--vino);text-align:center;margin:40px 0 16px}
   .preguntas .titulo+.grupo{margin-top:0}
   @media(max-width:700px){.preguntas details{padding:18px 20px}}
+
   /* Estilo floral para el resto de la tienda */
   .anuncio{background:linear-gradient(90deg,var(--fuerte),#a84a6c,var(--fuerte))}
   .anuncio::before,.anuncio::after{content:" ❀ "}
-  h2,.hero h1,footer h3,aside h3,.compra h3{font-family:"Great Vibes","Segoe Script",cursive;font-weight:400}
-  .hero h1{line-height:1.25;font-size:clamp(3rem,7vw,5.4rem)}
+  h2,.combo h3,.compra h3,footer h3,aside h3,.grupo{-webkit-text-stroke:.35px currentColor}
+  h2,.hero h1,footer h3,aside h3,.compra h3{font-family:Parisienne,"Segoe Script",cursive;font-weight:400}
   .hero .etiqueta::before,.hero .etiqueta::after{content:" ❀ "}
   .card .pie button,#pedir,#abrir,.btn:not(.borde){border-color:transparent;background:linear-gradient(135deg,#a84a6c,var(--fuerte))}
-
-  .card .info{text-align:center;padding:20px 26px 28px}
+  .card .info{text-align:center}
   .card .info h3{font-style:italic;font-weight:600}
-  .card .info h3::after{content:"❀";display:block;font:normal .9rem sans-serif;color:var(--rosa)}
+  .card .info h3::after{content:"❀";font:normal .9rem sans-serif;color:var(--rosa)}
   .card .pie{flex-direction:column;position:relative;z-index:1}
-  .card,.paso:has([data-add]){cursor:pointer}
-
+  .card{cursor:pointer}
   .dos h2,.dos .etiqueta{text-align:center}
-  .tipo{background:linear-gradient(180deg,#f8d3de,#f3bdcd);border:1px solid var(--rosa);border-radius:999px;padding:14px 28px;margin-bottom:12px;align-items:center;box-shadow:0 8px 18px rgba(131,48,79,.14)}
+  .tipo{border:1px solid var(--rosa);border-radius:999px;padding:14px 28px;margin-bottom:12px;align-items:center;box-shadow:0 8px 18px rgba(131,48,79,.14)}
   .tipo b{font-style:italic}
-  .compra{background:linear-gradient(180deg,#f8d3de,#f3bdcd);border:1px solid var(--rosa);border-radius:160px 160px 40px 40px;padding:70px 34px 34px;box-shadow:0 14px 30px rgba(131,48,79,.18)}
-  .compra h3{font-size:1.9rem}
-
-  .cierre h2::before{content:"❀";display:block;font:normal 1.6rem sans-serif;color:var(--fuerte)}
-
-  footer{background:linear-gradient(180deg,#e398af,#d98aa3);color:var(--vino);border-radius:60px 60px 0 0}
+  .cierre h2::before{content:"❀";font:normal 1.6rem sans-serif;color:var(--fuerte)}
+  footer{color:var(--vino)}
   footer h3{color:var(--vino);font-size:2.1rem}
   footer a:hover{color:var(--fuerte);text-decoration:underline}
   .columnas{text-align:center}
   .legal{border-color:var(--fuerte)}
   .legal::before{content:"❀ ";color:var(--fuerte)}
-
   aside{border-radius:36px 0 0 36px}
   aside h3{font-size:2.4rem}
   @media(max-width:480px){aside{border-radius:0}.tipo{border-radius:28px;flex-direction:column;gap:4px;text-align:center}.tipo span{text-align:center}}
   dialog{margin:auto;width:min(420px,92%);max-height:92vh;overflow:auto;scrollbar-width:none;border:1px solid var(--rosa);border-radius:36px;padding:20px;background:linear-gradient(180deg,#f8d3de,#f3bdcd);color:var(--texto);text-align:center}
   dialog::backdrop{background:rgba(79,28,52,.82);backdrop-filter:blur(6px)}
+
   /* con el detalle abierto, el fondo no se mueve */
   html{scrollbar-gutter:stable}
   html:has(#detalle[open]){overflow:hidden}
@@ -204,20 +175,21 @@
   #detalleCuerpo h3{font:italic 600 1.9rem "Cormorant Garamond",Georgia,serif;color:var(--vino)}
   #detalleCuerpo .precio{font-size:1.3rem}
   #detalleCuerpo .ingredientes{white-space:pre-line}
-  #cerrarDetalle{display:block;margin-left:auto}
+
   /* los precios usan la misma letra que los botones */
   .precio,#detalleCuerpo .precio,.item small,#total,.precio-combo{font-family:Jost,"Segoe UI",system-ui,sans-serif;font-weight:500;font-style:normal;font-variant-numeric:lining-nums;letter-spacing:.09em;color:var(--fuerte)}
+
   /* Página unida: un solo fondo continuo, sin cortes entre secciones */
   html{overflow-x:clip}
   body{overflow-x:clip;background-color:#d9819e;background-image:radial-gradient(ellipse 70% 22% at 10% 25%,#e8a3b8,transparent),radial-gradient(ellipse 70% 22% at 90% 75%,#e8a3b8,transparent);background-size:100% 1400px}
   .etiqueta,.rutina .etiqueta,.floral .etiqueta,.card .precio,.borde{color:var(--vino)}
-  .hero h1{font-family:Parisienne,"Great Vibes","Segoe Script",cursive;font-size:clamp(2.3rem,10.4vw,4.4rem);line-height:1.5;-webkit-text-stroke:.6px currentColor}
+  .hero h1{font-family:Parisienne,"Segoe Script",cursive;font-size:clamp(2.3rem,10.4vw,4.4rem);line-height:1.5;-webkit-text-stroke:.6px currentColor}
   .hero h1 em{color:#6b2340;font-style:normal;font-weight:400}
   .hero h1,.hero p{text-shadow:0 0 6px #e2a0b6,0 0 12px #e2a0b6,0 0 3px #e2a0b6}
   .card .info p,.hero p{font-weight:400}
   #fondo{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;pointer-events:none}
-  header{background:rgba(240,184,201,.94);border-bottom:0;box-shadow:0 8px 24px rgba(131,48,79,.12)}
-  section,.hero,.banda,.rutina,.floral,.cierre{background:none;overflow:visible}
+  header{border-bottom:0;box-shadow:0 8px 24px rgba(131,48,79,.12)}
+  section,.hero,.rutina,.floral,.cierre{background:none;overflow:visible}
   .hero{isolation:auto}
   section{padding:56px 0}
   .hero{padding:90px 0 60px}
@@ -230,17 +202,20 @@
     section{padding:40px 0}
   }
   @media(max-width:480px){.logo{zoom:.92;gap:4px}#abrir{white-space:nowrap;padding:10px 16px}.compra{padding:26px}.logo{font-size:1.25rem}}
+
   /* Flores en movimiento: las grandes giran y las pequeñas se mecen */
   @keyframes girar{to{rotate:360deg}}
   @keyframes mecer{from{rotate:-18deg;scale:.9}to{rotate:18deg;scale:1.2}}
+  .lejos::before,.lejos::after,.lejos .titulo::after,.lejos h2::before,.lejos h3::after,.lejos summary::before{animation-play-state:paused!important}      /* lo que no está en pantalla no gasta */
   .rutina::before,.floral::before{animation:girar 30s linear infinite}
   .rutina::after,.floral::after{animation:girar 40s linear infinite reverse}
-  .rutina .titulo::after,.floral .titulo::after,.card .info h3::after,.cierre h2::before,.preguntas summary::before,.anuncio::before,.anuncio::after,.hero .etiqueta::before,.hero .etiqueta::after,.legal::before{display:inline-block;animation:mecer 2.4s ease-in-out infinite alternate}
-  .rutina .titulo::after,.floral .titulo::after,.card .info h3::after,.cierre h2::before{display:block;width:max-content;margin-inline:auto}
+  .floral .titulo::after,.card .info h3::after,.cierre h2::before,.preguntas summary::before,.anuncio::before,.anuncio::after,.hero .etiqueta::before,.hero .etiqueta::after,.legal::before{display:inline-block;animation:mecer 2.4s ease-in-out infinite alternate}
+  .floral .titulo::after,.card .info h3::after,.cierre h2::before{display:block;width:max-content;margin-inline:auto}
   @media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important}}
+
   /* Combo abreviado: una sola tarjeta, pensada para el teléfono */
   #rutina{padding:28px 0}
-  .completa.combo{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:440px;margin:0 auto;padding:24px 20px;border-radius:30px;background:#f6c6d4;text-align:center}
+  .completa.combo{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:440px;padding:24px 20px;border-radius:30px;text-align:center}
   #combos{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:26px}
   .completa.combo{width:min(440px,100%);margin:0}
   .combo h3{font-size:2rem}
@@ -251,36 +226,37 @@
   .lista-combo span{flex:1;min-width:0;line-height:1.3}
   .lista-combo strong{display:block;font-weight:500;font-size:.92rem}
   .lista-combo small{display:block;font-size:.76rem;color:var(--vino)}
-  .lista-combo em{font-style:normal;font-size:.8rem;color:var(--fuerte);white-space:nowrap}
-  .oferta{display:block;font-size:1.5rem;color:var(--fuerte)}
+  .lista-combo em{font-style:normal;font-size:.8rem;white-space:nowrap}
+  .oferta{display:block;font-size:1.5rem}
   .rebaja{font-size:.9rem;font-weight:500;color:var(--fuerte);text-align:right}
+
   /* Carrito abierto: el fondo se oscurece y queda quieto */
   html:has(#carrito.abierto){overflow:hidden}
   #velo{position:fixed;inset:0;z-index:15;background:rgba(79,28,52,.7);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.3s;touch-action:none}
   #velo:has(+ #carrito.abierto){opacity:1;visibility:visible}
   #carrito,#items{overscroll-behavior:contain}
+
   /* Cierre: invitación a comprar y dudas en una sola tarjeta */
   .cierre.floral{padding-top:0}
-  .fusion{max-width:620px;margin:0 auto;padding:28px 24px 32px;border-radius:36px;background:linear-gradient(180deg,#f8d3de,#f3bdcd);box-shadow:0 14px 30px rgba(131,48,79,.22)}
-  .fusion h2{font-size:clamp(2rem,7vw,2.8rem);line-height:1.2}
-  .fusion p{max-width:440px;margin:10px auto 22px}
-  .fusion .acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .fusion p{max-width:440px}
+  .fusion .acciones{display:flex;flex-wrap:wrap;justify-content:center}
+
   /* Categorías y filtros en uno: cada flor muestra sus productos */
   .filtros{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;margin-bottom:32px}
   .filtros .flor,.filtros .flor:hover{width:100px;padding:0;border:0;border-radius:18px;background:none;color:var(--vino);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.72rem;letter-spacing:.02em;text-transform:none}
-  .flor .icono{width:72px;height:72px;background:#f8d0db;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;transition:.4s}
-  .flor .icono svg{width:28px;height:28px}
   .flor.activo{font-weight:600}
   .filtros p{flex-basis:100%;text-align:center;font-size:.95rem}
+
   /* Logo de fondo del inicio: termina justo encima de los botones y su "P.M Natural" queda libre */
   .hero{--logo:min(100vw,540px)}
   .hero p{margin-bottom:calc(var(--logo)*.27)}
   .hero .acciones{position:relative}
   .hero .acciones::before{content:"";position:absolute;bottom:100%;left:50%;width:var(--logo);height:var(--logo);transform:translateX(-50%);z-index:-1;background:url(logo.jpg) center/contain no-repeat;mix-blend-mode:multiply;filter:brightness(1.12);opacity:.6;pointer-events:none}
+
   /* Productos: cada uno sobre su flor, igual que las categorías */
   .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:40px 24px}
   .card{position:relative;display:flex;flex-direction:column;text-align:center}
-  .card .foto,.card .foto:has(img){width:100%;max-width:280px;height:auto;aspect-ratio:1;margin:0 auto;padding:0;background:var(--petalo)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;transition:transform .6s}
+  .card .foto,.card .foto:has(img){width:100%;max-width:280px;height:auto;aspect-ratio:1;margin:0 auto;padding:0}
   .foto:has(img){background:var(--petalo)!important}
   .foto img.recorte{mix-blend-mode:normal;filter:drop-shadow(0 5px 6px rgba(79,28,52,.3))}
   .card .foto img.recorte{inset:13% 20%;width:60%;height:74%}
@@ -288,8 +264,7 @@
   .card .foto img{position:absolute;inset:9%;width:82%;height:82%}
   .card .foto>svg{height:70%}
   .card .foto img,.card .foto>svg{transition:transform .6s}
-  .sello.icono{position:absolute;right:max(4%,calc(50% - 130px));top:-50px;z-index:1;width:54px;height:54px;background:var(--fuerte);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
-  .sello svg{width:22px;height:22px;stroke:#fbe4ea}
+  .sello.icono{position:absolute;right:max(4%,calc(50% - 130px));top:-50px;z-index:1;width:54px;height:54px}
   .card .info{position:relative;padding:12px 4px 0;gap:6px}
   .card .info h3{line-height:1.15}
   .card .pie{gap:8px}
@@ -300,8 +275,8 @@
     .card .precio{font-size:1.1rem;letter-spacing:.04em}
     .card .pie button{padding:9px 14px;font-size:.72rem;letter-spacing:.06em}
     .sello.icono{width:42px;height:42px;top:-38px}
-    .sello svg{width:17px;height:17px}
   }
+
   /* Pasos de compra, cierre y carrito con la misma flor de las categorías */
   :root{--flor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E")}
   .compra{background:none;border:0;box-shadow:none;border-radius:0;padding:0;max-width:560px;margin:0 auto;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-self:center}
@@ -316,15 +291,32 @@
   .fusion p{margin:8px 0 14px;text-wrap:balance;font-size:.95rem;font-weight:400;line-height:1.45}
   .fusion .acciones{gap:8px}
   .boton-flor{display:flex;flex-direction:column;align-items:center;gap:6px;width:132px;color:var(--vino);text-decoration:none;font-size:1rem;font-weight:500;letter-spacing:.02em}
-  .boton-flor .icono{width:104px;height:104px;background:#f8d0db;-webkit-mask:var(--flor) center/contain no-repeat;mask:var(--flor) center/contain no-repeat;transition:rotate .6s}
+  .boton-flor .icono{background:#f8d0db;-webkit-mask:var(--flor) center/contain no-repeat;mask:var(--flor) center/contain no-repeat;transition:rotate .6s}
   #abrir,#abrir:hover{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0 4px;border:0;border-radius:14px;background:none;color:var(--vino);font-size:.7rem;letter-spacing:.06em;text-transform:none}
   #abrir .icono{width:62px;height:62px;margin-bottom:-2px}
   #contador{position:absolute;top:-3px;right:0;min-width:22px;height:22px;padding:0 5px;border-radius:999px;display:grid;place-items:center;background:#fbe4ea;border:1px solid var(--fuerte);color:var(--vino);font-size:.74rem;font-weight:500;letter-spacing:0}
+
+  /* Ventana de detalle con la misma flor de los productos */
+  dialog{padding:0;border:0;border-radius:36px;background:radial-gradient(ellipse 90% 40% at 50% 0,#f9d3de,transparent 75%),linear-gradient(170deg,#f1b4c7,#e9a2b9);box-shadow:0 24px 60px rgba(48,12,30,.5)}
+  #detalleCuerpo{padding:22px 22px 26px;gap:8px}
+  #detalleCuerpo .foto,#detalleCuerpo .foto:has(img){align-self:center;width:min(290px,78vw);height:auto;aspect-ratio:1;margin:6px 0 2px;overflow:visible;border-radius:0;background:none!important;display:grid;place-items:center}
+  #detalleCuerpo .foto>*{grid-area:1/1}
+  #detalleCuerpo .foto .rosa{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(79,28,52,.35))}
+  #detalleCuerpo .foto img,#detalleCuerpo .foto img.recorte{position:relative;width:auto;max-width:180px;height:calc(min(290px,78vw)*.8);padding:0;object-fit:contain}
+  #detalleCuerpo .foto img:not(.recorte){width:180px;height:180px;border-radius:50%;background:#fff;mix-blend-mode:normal}
+  #detalleCuerpo h3{font-size:2rem;line-height:1.1}
+  #detalleCuerpo .ingredientes{align-self:stretch;padding:12px 16px;border-radius:20px;background:rgba(253,230,237,.6);font-size:.95rem;font-weight:400;line-height:1.55}
+  #detalleCuerpo .ingredientes strong{display:block;font:italic 700 1.2rem "Cormorant Garamond",Georgia,serif;color:var(--vino)}
+  #detalleCuerpo .precio{font-size:1.6rem;color:var(--vino);margin-top:4px}
+  #cerrarDetalle,#cerrarDetalle:hover{position:sticky;float:right;z-index:3;top:10px;margin:10px 10px -72px 0;padding:0;border:0;background:none;border-radius:50%;--dibujo:26%}
+  #cerrarDetalle .icono{width:58px;height:58px}
+  #cerrarDetalle .icono.icono>svg:not(.rosa){fill:none;stroke:var(--vino);stroke-width:4.5;stroke-linecap:round}
   /* Un mismo rosado para la barra, las flores claras, el combo, la guía y el fondo de las fotos */
   :root{--petalo:#f1b4c7}
   header,.completa.combo,.tipo,.preguntas details{background:var(--petalo)}
   .lista-combo em,.oferta,.completa.combo p,.tipo span{color:var(--vino)}
   .lista-combo em,.lista-combo small,.completa.combo p,.tipo span,.preguntas details p{font-weight:400}
+
   /* Flores realistas: se abren al llegar a ellas y reaccionan al cursor o al toque */
   .florece{perspective:600px;-webkit-tap-highlight-color:transparent}
   .florece .icono.icono{position:relative;background:none;-webkit-mask:none;mask:none;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .24s ease-out,filter .35s;filter:drop-shadow(0 6px 7px rgba(79,28,52,.32))}
@@ -352,6 +344,7 @@
   .filtros .flor .icono{width:86px;height:86px}
   .boton-flor .icono{width:124px;height:124px}
   #contador{z-index:2}
+
   /* logo de la barra: trazos con relieve, un brillo que los recorre y la flor del pelo con pétalos de verdad */
   .logo{position:relative}
   .isotipo,.letras{filter:drop-shadow(0 1px 0 rgba(255,240,245,.85)) drop-shadow(0 2px 2px rgba(79,28,52,.35))}
@@ -361,10 +354,14 @@
   .isotipo img{position:relative}
   .flor-original{position:absolute;left:-15px;top:0;width:105px;height:105px}
   .flor-original .fp{transform-origin:390px 208px;animation:abreLogo .8s cubic-bezier(.2,1.2,.4,1) backwards;transition:filter .4s}
-  .flor-original .fp:nth-of-type(4){animation-delay:.08s}.flor-original .fp:nth-of-type(5){animation-delay:.16s}.flor-original .fp:nth-of-type(6){animation-delay:.24s}.flor-original .fp:nth-of-type(7){animation-delay:.32s}
+  .flor-original .fp:nth-of-type(4){animation-delay:.08s}
+  .flor-original .fp:nth-of-type(5){animation-delay:.16s}
+  .flor-original .fp:nth-of-type(6){animation-delay:.24s}
+  .flor-original .fp:nth-of-type(7){animation-delay:.32s}
   @keyframes abreLogo{from{transform:scale(.2) rotate(-25deg);opacity:0}}
   .logo:hover .fp{filter:brightness(1.1) saturate(1.25)}
   @media(prefers-reduced-motion:reduce){.logo::after,.flor-original .fp{animation:none}}
+
   /* detrás de cada producto: la flor se mueve y el frasco queda siempre delante */
   .card .foto.florece,.card .foto.florece:has(img){background:none!important;-webkit-mask:none;mask:none;perspective:900px}
   .card .florece .icono.icono{position:absolute;inset:0;width:100%;height:100%}
@@ -376,6 +373,7 @@
   .card .sello>*{grid-area:1/1}
   .card .sello .rosa.rosa{width:100%;height:100%;overflow:visible;stroke:none}
   .card .sello.icono>svg:not(.rosa){width:33%;height:33%;stroke:var(--vino);stroke-width:3.6}
+
   /* la del cierre es grande y lleva el texto en su centro */
   .fusion.florece{perspective:1600px}
   .florece .icono>svg:not(.rosa){z-index:1}
@@ -387,6 +385,7 @@
   .fusion.florece:is(:hover,.tocada) .rosa .petalo{transform:scale(1.025)}
   .fusion.florece:is(:hover,.tocada) .rosa .atras .petalo{transform:rotate(4deg) scale(1.03)}
   @media(prefers-reduced-motion:reduce){.florece,.florece *,.florece::before{transition:none!important}}
+
   /* Carrito con flores */
   #carrito{gap:12px;overflow:hidden auto;background:radial-gradient(ellipse 90% 45% at 15% 0,#f9d3de,transparent 70%),radial-gradient(ellipse 80% 50% at 100% 100%,#dd87a3,transparent 75%),linear-gradient(165deg,#f1b4c7,#e79ab3)}
   #carrito>*{position:relative;z-index:1}
@@ -402,7 +401,7 @@
   #vacio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
   #vacio[hidden],#items[hidden],#cierreCarrito[hidden]{display:none}
   .flor-vacia .icono{width:210px;height:210px}
-  .titulo-vacio{margin-top:14px;font:400 2.1rem/1.2 "Great Vibes","Segoe Script",cursive;color:var(--vino)}
+  .titulo-vacio{margin-top:14px;font:400 2.1rem/1.2 Parisienne,"Segoe Script",cursive;color:var(--vino)}
   #vacio .btn{margin-top:14px}
   #items{min-height:130px;padding:4px 8px 4px 2px}
   .item{display:grid;grid-template-columns:84px 1fr;gap:4px 12px;padding:10px 14px 10px 8px;margin-bottom:12px;border:1px solid rgba(255,240,245,.65);border-radius:26px;background:linear-gradient(150deg,rgba(253,230,237,.9),rgba(247,199,214,.82));box-shadow:0 8px 18px rgba(131,48,79,.2)}
@@ -433,10 +432,13 @@
   #cierreCarrito>small{margin-top:9px;text-align:center;font-size:.78rem;font-weight:400;color:var(--vino)}
   @media(max-width:480px){#carrito{padding:18px 16px}.cabeza{padding-left:70px}}
   @media(max-height:620px){.flor-vacia .icono{width:140px;height:140px}#cerrar .icono{width:50px;height:50px}}
+
   /* Entrada: los frascos llegan flotando antes de mostrar la tienda */
   html.con-entrada{overflow:hidden;scrollbar-gutter:auto;background:#b85a7e}
-  html.con-entrada body{background:#b85a7e}               /* Safari pinta con este color la zona del reloj y la de abajo */
-  html.con-entrada body>:not(#entrada):not(svg){visibility:hidden}      /* la tienda no gasta mientras está la entrada */
+  html.con-entrada body{background:#b85a7e}
+               /* Safari pinta con este color la zona del reloj y la de abajo */
+  html.con-entrada body>:not(#entrada):not(svg){visibility:hidden}
+      /* la tienda no gasta mientras está la entrada */
   #entrada{--arriba:1px;--abajo:1px;position:fixed;left:-1px;top:calc(0px - var(--arriba));width:calc(100vw + 2px);height:calc(100vh + var(--arriba) + var(--abajo));height:calc(100lvh + var(--arriba) + var(--abajo));overflow:hidden;z-index:100;cursor:pointer;touch-action:none;background:#b85a7e radial-gradient(ellipse 85% 65% at 50% 55%,#e092ac,#cf7292 60%,#ab4c71);animation:porSiAcaso 0s 12s forwards}
   #entrada canvas{position:absolute;inset:0;width:100%;height:100%}
   #entrada .esquina{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(79,28,52,.3))}
@@ -447,9 +449,10 @@
   #entrada p b{display:block;position:relative;width:min(66vw,36vh,340px);aspect-ratio:685/1025;margin:0 auto 16px;will-change:transform}
   #entrada p canvas{left:-13.14%;top:0;width:126.28%;height:100%}
   #entrada.medio p{opacity:1}
-  #entrada q{quotes:none;display:block;width:max-content;max-width:100%;margin:0 auto;padding:4px 14px 8px;text-wrap:balance;font:400 clamp(1.8rem,8.7vw,2.4rem)/1.25 Parisienne,"Great Vibes","Segoe Script",cursive;letter-spacing:.01em;color:var(--vino);text-shadow:0 0 6px #edbccb,0 0 14px #edbccb;opacity:0;-webkit-mask:linear-gradient(100deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;mask:linear-gradient(100deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat}
+  #entrada q{quotes:none;display:block;width:max-content;max-width:100%;margin:0 auto;padding:4px 14px 8px;text-wrap:balance;font:400 clamp(1.8rem,8.7vw,2.4rem)/1.25 Parisienne,"Segoe Script",cursive;letter-spacing:.01em;color:var(--vino);text-shadow:0 0 6px #edbccb,0 0 14px #edbccb;opacity:0;-webkit-mask:linear-gradient(100deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;mask:linear-gradient(100deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat}
   #entrada q::after{content:"❀";display:block;margin-top:2px;font:400 1.05rem/1 sans-serif;color:var(--fuerte)}
-  #entrada.frase q{opacity:1;-webkit-mask-position:0 0;mask-position:0 0;transition:opacity .3s .3s,-webkit-mask-position 1.5s .3s ease-in-out,mask-position 1.5s .3s ease-in-out}      /* aparece como si se escribiera a mano */
+  #entrada.frase q{opacity:1;-webkit-mask-position:0 0;mask-position:0 0;transition:opacity .3s .3s,-webkit-mask-position 1.5s .3s ease-in-out,mask-position 1.5s .3s ease-in-out}
+      /* aparece como si se escribiera a mano */
   #entrada>span{position:absolute;right:calc(18px + env(safe-area-inset-right));top:calc(16px + var(--arriba) + env(safe-area-inset-top));font-size:.78rem;letter-spacing:.06em;color:var(--vino);background:rgba(248,211,222,.7);border-radius:999px;padding:5px 14px}
   #entrada.fuera{opacity:0;transition:opacity .7s ease;pointer-events:none}
   #entrada.lista{animation:none}
@@ -461,6 +464,7 @@
   #entrada.espera>span{display:none}
   @keyframes latir{to{scale:1.06}}
   @keyframes porSiAcaso{to{visibility:hidden}}
+
   /* iPhone: la entrada se pasa por detrás de las barras de Safari y sus orillas se funden con el color de ellas */
   @supports(-webkit-touch-callout:none){
     #entrada{--arriba:70px;--abajo:140px}
@@ -601,7 +605,7 @@
 </footer>
 
 <dialog id="detalle" aria-labelledby="detalleNombre">
-  <button type="button" id="cerrarDetalle" class="borde">Cerrar</button>
+  <button type="button" id="cerrarDetalle" aria-label="Cerrar el detalle"><span class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 13l22 22M35 13L13 35"/></svg></span></button>
   <div id="detalleCuerpo"></div>
 </dialog>
 
@@ -639,15 +643,7 @@ window.addEventListener("load", () => window.scrollTo({top:0, behavior:"instant"
 const WHATSAPP = "18296265571"; // código de país + número, solo dígitos
 document.getElementById("consulta").href = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent("¡Hola, P.M Natural! 🌸 Tengo una consulta: ")}`;
 const MONEDA = "RD$";
-// Ejemplos: solo se muestran mientras config.js no esté conectado a Supabase
-let PRODUCTOS = [
-  {id:1, paso_rutina:1, nombre:"Champú de Romero",        tipo:"Champú",         precio:12, forma:"botella", desc:"Limpieza suave para el uso diario."},
-  {id:2, paso_rutina:2, nombre:"Acondicionador de Aloe",  tipo:"Acondicionador", precio:12, forma:"botella", desc:"Ayuda a desenredar y suavizar."},
-  {id:3, paso_rutina:3, nombre:"Mascarilla de Karité",    tipo:"Tratamiento",    precio:18, forma:"tarro",   desc:"Nutrición intensa para cabello seco."},
-  {id:4, paso_rutina:4, nombre:"Aceite de Argán",         tipo:"Aceite",         precio:15, forma:"gotero",  desc:"Brillo y suavidad en las puntas."},
-  {id:5, nombre:"Aceite de Ricino",        tipo:"Aceite",         precio:10, forma:"gotero",  desc:"Para masajes en el cuero cabelludo."},
-  {id:6, nombre:"Crema para Peinar de Coco", tipo:"Tratamiento",  precio:14, forma:"tarro",   desc:"Define y controla el frizz."}
-];
+let PRODUCTOS = [];
 // ======================
 
 const $ = id => document.getElementById(id);
@@ -677,12 +673,11 @@ const FORMAS = {
 const dibujo = f => `<svg width="130" height="200" viewBox="0 0 120 195" fill="#f0b8c9" stroke="#83304f" stroke-width="1.8" aria-hidden="true">${FORMAS[f]}
   <text x="60" y="145" text-anchor="middle" font-family="Georgia" font-size="19" fill="#83304f" stroke="none">P.M</text></svg>`;
 const FORMA_DE = {Aceite:"gotero", Tratamiento:"tarro"};
-const FONDOS = ["#e398af", "#ebaabd", "#d98aa3"];
 // las fotos propias tienen versión recortada, que no se tiñe con el fondo; las que se suben desde el panel se mezclan con él
 const foto = p => {
   if (!p.foto_url) return dibujo(p.forma || FORMA_DE[p.tipo] || "botella");
-  const propia = /^productos\/([\w-]+)\.jpg$/.exec(p.foto_url);
-  return `<img src="${propia ? `productos/entrada/${propia[1]}.webp` : esc(p.foto_url)}" alt="${esc(p.nombre)}"${propia ? ' class="recorte"' : ""}>`;
+  const propia = /^productos\/([\w-]+)\.(?:jpg|webp)$/.exec(p.foto_url), recorte = propia || p.foto_url.includes("/recorte-");
+  return `<img loading="lazy" decoding="async" src="${propia ? `productos/${propia[1]}.webp` : esc(p.foto_url)}" alt="${esc(p.nombre)}"${recorte ? ' class="recorte"' : ""}>`;
 };
 
 // icono y frase de cada categoría
@@ -698,7 +693,7 @@ let filtrosAbiertos = false;
 function pintarCatalogo(filtro = "Todos"){
   $("catalogo").innerHTML = estado ? `<p>${estado}</p>` : PRODUCTOS.filter(p => filtro === "Todos" || p.tipo === filtro).map(p => `
     <article class="card">
-      <div class="foto" style="background:${FONDOS[p.id % 3]}">${foto(p)}</div>
+      <div class="foto">${foto(p)}</div>
       <div class="info"><span class="sello icono" role="img" aria-label="${esc(p.tipo)}" title="${esc(p.tipo)}">${(CATEGORIAS[p.tipo] || CATEGORIAS.Todos)[1]}</span>
         <h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
         <div class="pie"><span class="precio">${dinero(p.precio)}</span><button data-add="${p.id}">Agregar</button><button type="button" class="ver" data-detalle="${p.id}">Ver detalle</button></div>
@@ -749,15 +744,14 @@ function verCarrito(abrir){
 function verDetalle(id){
   const p = PRODUCTOS.find(x => x.id == id);
   if (!p) return;
-  const paso = document.querySelectorAll(".paso")[p.paso_rutina - 1];
   $("detalleCuerpo").innerHTML = `
-    <div class="foto" style="background:${FONDOS[p.id % 3]}">${foto(p)}</div>
+    <div class="foto abierta">${dibujarFlor({tono: "Grande", fondo: true})}${foto(p)}</div>
     <span class="etiqueta">${esc(p.tipo)}</span>
     <h3 id="detalleNombre">${esc(p.nombre)}</h3>
     <p>${esc(p.desc)}</p>
-    ${p.ingredientes ? `<p class="ingredientes"><strong>Ingredientes:</strong> ${esc(p.ingredientes)}</p>` : ""}
-    ${p.beneficios ? `<p class="ingredientes"><strong>Beneficios:</strong>\n${p.beneficios.split("\n").map(b => "✓ " + esc(b)).join("\n")}</p>` : ""}
-    ${p.modo_uso ? `<p class="ingredientes"><strong>Modo de uso:</strong> ${esc(p.modo_uso)}</p>` : paso ? `<p><strong>Cómo usarlo:</strong> ${esc(paso.querySelector("p").textContent)} (${esc(paso.querySelector(".momento").textContent.toLowerCase())})</p>` : ""}
+    ${p.ingredientes ? `<p class="ingredientes"><strong>Ingredientes</strong>${esc(p.ingredientes)}</p>` : ""}
+    ${p.beneficios ? `<p class="ingredientes"><strong>Beneficios</strong>${p.beneficios.split("\n").map(b => "✓ " + esc(b)).join("\n")}</p>` : ""}
+    ${p.modo_uso ? `<p class="ingredientes"><strong>Modo de uso</strong>${esc(p.modo_uso)}</p>` : ""}
     <span class="precio">${dinero(p.precio)}</span>
     <button type="button" data-add="${p.id}">Agregar al carrito</button>`;
   $("detalle").showModal();
@@ -804,26 +798,42 @@ function pintarRutina(){
   }).join("");
 }
 
-async function cargarProductos(){
-  if (typeof SUPABASE_URL === "undefined" || !SUPABASE_URL) return;   // sin conectar: ejemplos
-  PRODUCTOS = []; estado = "Cargando productos…";
-  pintarCatalogo(); pintarRutina();
-  try {
-    const pedir = ruta => fetch(`${SUPABASE_URL}/rest/v1/${ruta}`, {headers: {apikey: SUPABASE_KEY}});
-    const [r, c] = await Promise.all([pedir("productos?select=*&activo=is.true&order=id"), pedir("combo?select=*&order=id").catch(() => null)]);
-    if (!r.ok) throw new Error(r.status);
-    PRODUCTOS = (await r.json()).map(p => ({...p, precio: Number(p.precio), desc: p.descripcion}));
-    GUARDADOS = c && c.ok ? await c.json() : [];
-    estado = "";
-  } catch {
-    estado = "No pudimos cargar los productos. Recarga la página en un momento.";
-  }
+// El último catálogo queda guardado en el teléfono: la tienda abre al instante y sigue funcionando aunque el servidor tarde o falle.
+const GUARDADO = "pm_catalogo";
+function usarCatalogo(texto){
+  const {productos, combos} = JSON.parse(texto);
+  PRODUCTOS = productos.map(p => ({...p, precio: Number(p.precio), desc: p.descripcion})); GUARDADOS = combos; estado = "";
   pintarCatalogo(); pintarRutina(); pintarCarrito();
+}
+async function pedirCatalogo(){
+  const pedir = async ruta => {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${ruta}`, {headers: {apikey: SUPABASE_KEY}, signal: AbortSignal.timeout?.(9000)});
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  };
+  const [productos, combos] = await Promise.all([
+    pedir("productos?select=id,nombre,tipo,precio,descripcion,foto_url,ingredientes,beneficios,modo_uso&activo=is.true&order=id"),
+    pedir("combo?select=id,etiqueta,titulo,boton,precio_oferta,productos,activo&activo=is.true&order=id")]);
+  return JSON.stringify({productos, combos});
+}
+async function cargarProductos(){
+  let anterior = null;
+  try { anterior = localStorage.getItem(GUARDADO); if (anterior) usarCatalogo(anterior); } catch { anterior = null; }
+  if (!anterior){ estado = "Cargando productos…"; pintarCatalogo(); pintarRutina(); }
+  for (let intento = 0; intento < 3; intento++){
+    try {
+      const nuevo = await pedirCatalogo();
+      if (nuevo !== anterior) usarCatalogo(nuevo);
+      try { localStorage.setItem(GUARDADO, nuevo); } catch {}
+      return;
+    } catch { await new Promise(r => setTimeout(r, 1000 * 2 ** intento + Math.random() * 1500)); }      // espera distinta para cada visita: así no vuelven todas a la vez
+  }
+  if (!anterior){ estado = `No pudimos cargar los productos. Recarga la página en un momento o <a href="${$("consulta").href}" target="_blank" rel="noopener"><u>escríbenos por WhatsApp</u></a>.`; pintarCatalogo(); }
 }
 
 document.addEventListener("click", e => {
   // tocar cualquier parte de la tarjeta equivale a pulsar su botón Agregar
-  const b = e.target.closest("button") || e.target.closest(".card, .paso")?.querySelector("[data-add]");
+  const b = e.target.closest("button") || e.target.closest(".card")?.querySelector("[data-add]");
   if (!b) return;
   if (b.dataset.detalle){ verDetalle(b.dataset.detalle); return; }
   if (b.id === "cerrarDetalle") $("detalle").close();
@@ -831,7 +841,7 @@ document.addEventListener("click", e => {
   if (quitar){ delete carrito[quitar]; pintarCarrito(); }
   if (b.id === "vaciar"){ Object.keys(carrito).forEach(id => delete carrito[id]); pintarCarrito(); }
   if (add){ carrito[add] = (carrito[add] || 0) + 1; pintarCarrito(); }
-  if (add && b.closest(".card, .paso, dialog")){ b.dataset.texto ??= b.textContent; b.textContent = "Agregado ✓"; clearTimeout(b.vuelve); b.vuelve = setTimeout(() => b.textContent = b.dataset.texto, 1200); }
+  if (add && b.closest(".card, dialog")){ b.dataset.texto ??= b.textContent; b.textContent = "Agregado ✓"; clearTimeout(b.vuelve); b.vuelve = setTimeout(() => b.textContent = b.dataset.texto, 1200); }
   if (menos){ if (--carrito[menos] <= 0) delete carrito[menos]; pintarCarrito(); }
   if (filtro){ filtrosAbiertos = true; pintarCatalogo(filtro); }
   if (b.dataset.combo){ COMBOS.find(c => c.id == b.dataset.combo).piezas.forEach(p => carrito[p.id] = (carrito[p.id] || 0) + p.cantidad); pintarCarrito(); verCarrito(true); }
@@ -893,7 +903,7 @@ document.querySelectorAll(".compra li").forEach(e => florecer(e));
 document.querySelectorAll(".boton-flor").forEach(e => florecer(e, {tono: e.matches(".oscura") ? "Oscuro" : "Claro"}));
 florecer($("abrir"), {tono: "Oscuro", centro: 19});
 document.querySelectorAll("#carrito .adorno").forEach(e => e.innerHTML = dibujarFlor({tono: "Claro"}));
-florecer($("cerrar"), {tono: "Oscuro", centro: 19});
+florecer($("cerrar"), {tono: "Oscuro", centro: 19}); florecer($("cerrarDetalle"), {tono: "Oscuro", centro: 19});
 florecer(document.querySelector(".flor-vacia"));
 $("irProductos").addEventListener("click", () => verCarrito(false));
 document.querySelector(".fusion").insertAdjacentHTML("afterbegin", `<span class="icono"></span>`);
@@ -914,6 +924,8 @@ document.addEventListener("click", e => {
   flor.classList.add("tocada"); clearTimeout(flor.cierra); flor.cierra = setTimeout(() => flor.classList.remove("tocada"), 1400);
 });
 
+const enPantalla = new IntersectionObserver(v => v.forEach(e => e.target.classList.toggle("lejos", !e.isIntersecting)), {rootMargin: "120px"});
+document.querySelectorAll(".floral,.rutina").forEach(e => enPantalla.observe(e));
 $("anio").textContent = new Date().getFullYear();
 pintarCatalogo();
 pintarRutina();

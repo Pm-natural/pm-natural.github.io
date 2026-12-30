@@ -4,114 +4,107 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1b4c7">
 <title>Panel · P.M Natural</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Jost:wght@400;500&family=Parisienne&display=swap" rel="stylesheet">
 <style>
-  :root{--fondo:#f0b8c9;--suave:#ebaabd;--tarjeta:#f6cdd9;--fuerte:#83304f;--vino:#4f1c34;--texto:#2f1621;--linea:#d98aa3}
+  :root{--petalo:#f1b4c7;--claro:#fbe4ea;--fuerte:#83304f;--vino:#4f1c34;--texto:#2f1621;--linea:#d98aa3;--flor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23e398af%22%20opacity%3D%221%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(90%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(135%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(225%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(270%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(315%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2217%22%20fill%3D%22%23e398af%22%20opacity%3D%221%22%2F%3E%3C%2Fsvg%3E")}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Jost,"Segoe UI",system-ui,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5}
-  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--vino);line-height:1.15}
-  header{background:var(--vino);color:var(--fondo);padding:18px 0}
-  header h1{color:var(--fondo);font-size:1.9rem}
-  header small{letter-spacing:.24em;text-transform:uppercase;font-size:.7rem}
-  .wrap{width:min(1000px,92%);margin:auto}
+  [hidden]{display:none!important}
+  body{font-family:Jost,"Segoe UI",system-ui,sans-serif;color:var(--texto);line-height:1.5;min-height:100vh;background:#d9819e radial-gradient(ellipse 80% 50% at 10% 0,#ecabbf,transparent) fixed}
+  .wrap{width:min(1080px,92%);margin:auto}
   .fila{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  main{padding:22px 0 60px}
-  .caja{background:var(--tarjeta);border:1px solid var(--linea);border-radius:18px;padding:22px;margin-bottom:20px;box-shadow:0 8px 24px rgba(79,28,52,.08)}
-  #entrar{max-width:420px;margin:40px auto}
-  label{display:block;margin-bottom:12px;font-weight:500}
-  input,select,textarea{display:block;width:100%;font:inherit;margin-top:4px;padding:10px 14px;border:1px solid var(--linea);border-radius:12px;background:#f9dbe4;color:var(--texto)}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--fuerte)}
-  .casilla{display:flex;gap:8px;align-items:center}
-  .casilla input{width:auto;margin:0}
-  button{font:inherit;font-weight:500;cursor:pointer;border:1px solid var(--fuerte);border-radius:999px;padding:9px 20px;background:var(--fuerte);color:var(--fondo)}
-  button:hover{background:var(--vino)}
-  button:disabled{opacity:.6;cursor:wait}
-  .borde{background:transparent;color:var(--fuerte)}
-  .borde:hover{color:var(--fondo)}
-  header .borde{border-color:var(--fondo);color:var(--fondo)}
-  .pestanas{display:flex;gap:8px;margin-bottom:20px}
-  .filtros{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:center;margin-bottom:8px}
-  .filtros input,.filtros select{margin:0}
-  table{width:100%;border-collapse:collapse}
-  th{text-align:left;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fuerte);padding:12px 8px;border-bottom:2px solid var(--linea)}
-  td{padding:14px 8px;border-bottom:1px solid var(--linea);vertical-align:top}
-  td select{margin:0;min-width:140px;font-weight:500}
-  select[data-v="vendido"]{background:#cfe8cf;border-color:#2f6b35;color:#1d4a23}
-  select[data-v="no vendido"]{background:#f3c2c2;border-color:#8b0020;color:#6d0019}
-  select[data-v="pendiente"]{background:#f8e2b8;border-color:#8a6100;color:#5c4100}
-  .enlace,.enlace:hover{background:none;border:0;padding:4px 0;font-size:.82rem;color:var(--fuerte);text-decoration:underline}
-  .producto{padding:12px 0;border-bottom:1px solid var(--linea)}
-  .producto img{width:56px;height:56px;object-fit:cover;border-radius:10px;vertical-align:middle;margin-right:10px}
-  #aviso{font-weight:500;color:var(--vino);min-height:1.6em}
-  /* el mensaje queda a la vista aunque se esté abajo en el formulario */
-  #aviso:not(:empty){position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100% - 32px);background:var(--vino);color:#fbe4ea;border-radius:20px;padding:12px 22px;box-shadow:0 10px 26px rgba(79,28,52,.35);text-align:center}
-  [hidden]{display:none !important}
-  @media(max-width:700px){
-    .resumen{grid-template-columns:1fr 1fr}
-    .filtros{grid-template-columns:1fr}
-    thead{display:none}
-    tr{display:block;padding:12px 0;border-bottom:2px solid var(--linea)}
-    td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 0;text-align:right}
-    td::before{content:attr(data-t);font-weight:500;color:var(--fuerte);text-align:left}
-  }
+  h2,h3{color:var(--vino)}
+  h2{font:400 2.3rem/1.25 Parisienne,"Segoe Script",cursive;-webkit-text-stroke:.4px currentColor}
+  h3{font:italic 700 1.4rem/1.2 "Cormorant Garamond",Georgia,serif}
 
-  /* Estilo floral, igual que la tienda */
-  body{position:relative;min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 10% 10%,#f6cdd9,transparent 40%),radial-gradient(circle at 90% 80%,#f6cdd9,transparent 40%),var(--suave)}
-  body::before,body::after{content:"";position:fixed;width:340px;height:340px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2383304f%22%20stroke-width%3D%221%22%20opacity%3D%22.35%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(0%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(60%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(120%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(180%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(240%2050%2050)%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2224%22%20rx%3D%2217%22%20ry%3D%2223%22%20transform%3D%22rotate(300%2050%2050)%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%228%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;pointer-events:none;z-index:-1}
-  body::before{top:40px;left:-190px}
-  body::after{bottom:-130px;right:-120px}
-  body{z-index:0}
-  header{background:linear-gradient(90deg,var(--vino),#a84a6c,var(--vino));border-radius:0 0 40px 40px;box-shadow:0 10px 24px rgba(131,48,79,.25)}
-  header small::before,header small::after{content:" ❀ "}
-  header h1,h2{font-family:"Great Vibes","Segoe Script",cursive;font-weight:400}
-  header h1{font-size:clamp(2.2rem,6vw,3rem)}
-  h2{font-size:2.4rem;text-align:center}
-  h2::after{content:"❀";display:block;font:normal 1rem sans-serif;color:var(--rosa,#c4617f);margin-bottom:12px}
-  button{border-color:transparent;background:linear-gradient(135deg,#a84a6c,var(--fuerte))}
-  .borde{background:#f8d3de;border-color:var(--fuerte);color:var(--fuerte)}
-  header .borde{background:transparent}
-  .borde:hover{color:var(--fondo);background:var(--vino)}
-  .caja,.resumen div{position:relative;background:linear-gradient(180deg,#f8d3de,#f3bdcd);border:0;box-shadow:0 14px 30px rgba(131,48,79,.18)}
-  .caja::before,.resumen div::before{content:"";position:absolute;inset:7px;border:1px solid #c4617f;pointer-events:none}
-  .caja{border-radius:36px;padding:28px}
-  .caja::before{border-radius:30px}
-  #entrar{border-radius:160px 160px 36px 36px;padding:80px 36px 36px;text-align:center}
-  #entrar::before{border-radius:152px 152px 30px 30px}
-  #entrar::after{content:"❀";position:absolute;top:24px;left:0;right:0;font-size:2.2rem;color:var(--fuerte)}
-  #entrar label,#entrar button,.caja form,.filtros,table,.producto{position:relative;z-index:1}
-  #entrar input{text-align:center}
-  .resumen div{border-radius:80px 80px 24px 24px;padding:24px 14px 18px;text-align:center}
-  .resumen div::before{border-radius:73px 73px 18px 18px}
-  .resumen b{font-style:italic;font-weight:600;font-variant-numeric:lining-nums}
-  #dinVendido{font:500 1.5rem/2.3 Jost,"Segoe UI",system-ui,sans-serif;letter-spacing:.06em}
-  input,select,textarea{border-radius:999px;background:#fbe4ea}
-  textarea{border-radius:20px}
-  .enlace,.enlace:hover{background:none}
-  .pestanas{flex-wrap:wrap}
-  .filtros:has(select[hidden]){grid-template-columns:1fr auto}
-  #fichaCombo h3{margin:18px 0 4px;font-size:1.5rem}
-  #comboLista{list-style:none;margin-bottom:14px}
+  header{position:sticky;top:0;z-index:5;background:var(--petalo);box-shadow:0 8px 24px rgba(131,48,79,.2);padding:6px 0}
+  .marca{display:flex;align-items:center;gap:8px;color:var(--vino)}
+  .marca span{width:56px;height:62px;overflow:hidden}
+  .marca img{display:block;width:84px;margin-left:-12px;filter:url(#tinta)}
+  .marca b{font:400 1.7rem/1.1 Parisienne,cursive}
+  .marca small{display:block;font:500 .66rem Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+  .acceso{display:flex;gap:8px;flex-wrap:wrap}
+
+  button,.boton{font:inherit;font-weight:500;cursor:pointer;text-decoration:none;border:1px solid transparent;border-radius:999px;padding:9px 20px;background:linear-gradient(135deg,#a84a6c,var(--fuerte));color:var(--claro);transition:.2s}
+  button:hover,.boton:hover{filter:brightness(1.12)}
+  button:disabled{opacity:.5;cursor:default}
+  .borde{background:rgba(251,228,234,.6);border-color:var(--fuerte);color:var(--vino)}
+  :focus-visible{outline:2px solid var(--vino);outline-offset:2px}
+
+  main{padding:22px 0 90px}
+  .pestanas{display:flex;justify-content:center;gap:10px;margin-bottom:20px}
+  .pestanas button{min-width:130px;padding:12px 24px;font-size:1.05rem}
+  .caja{background:linear-gradient(170deg,#f8d0dc,var(--petalo));border-radius:32px;padding:24px;box-shadow:0 16px 34px rgba(79,28,52,.25)}
+  .ficha{max-width:680px;margin:0 auto}
+  #entrar{max-width:400px;margin:36px auto;text-align:center}
+  #entrar img{width:170px;filter:url(#tinta);clip-path:inset(0 0 3% 0)}
+  #entrar button{margin-top:6px;width:100%;padding:13px}
+
+  label{display:block;margin-top:14px;font-weight:500;color:var(--vino)}
+  input,select,textarea{display:block;width:100%;font:inherit;font-weight:400;margin-top:5px;padding:11px 16px;border:1px solid var(--linea);border-radius:20px;background:var(--claro);color:var(--texto)}
+  textarea{resize:vertical}
+  .casilla{display:flex;align-items:center;gap:10px}
+  .casilla input{width:20px;height:20px;margin:0;accent-color:var(--fuerte)}
+  .doble{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .final{margin-top:20px;justify-content:flex-start}
+  .final button:first-child{padding:12px 28px}
+
+  .barra{margin-bottom:18px}
+  .barra input{flex:1;min-width:180px;margin:0;border-radius:999px}
+  .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .lista>p{grid-column:1/-1;text-align:center;font-weight:500;color:var(--vino)}
+  .tarjeta{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;align-items:center;padding:14px;border-radius:26px;background:linear-gradient(160deg,#fbdfe7,#f3bccd);box-shadow:0 10px 22px rgba(79,28,52,.2)}
+  .tarjeta.oculta{filter:saturate(.55);opacity:.85}
+  .tarjeta .flor{grid-row:1/3;width:96px;height:96px;display:grid;place-items:center;background:radial-gradient(circle,#c46c8a,#efabc0 62%);-webkit-mask:var(--flor) center/contain no-repeat;mask:var(--flor) center/contain no-repeat;color:var(--claro);font-size:1.6rem}
+  .flor img{height:74px;max-width:64px;object-fit:contain}
+  .flor img.redonda{width:58px;height:58px;border-radius:50%;background:#fff}
+  .tarjeta p{font-size:.92rem;color:var(--vino)}
+  .tarjeta p b{font-weight:500;font-size:1.05rem}
+  .nota{display:inline-block;padding:1px 10px;border-radius:999px;background:var(--vino);color:var(--claro);font-size:.74rem}
+  .tarjeta .botones{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
+  .botones button{flex:1;padding:8px 6px;font-size:.92rem}
+  #vista-combo .tarjeta{grid-template-columns:1fr}
+
+  #muestra{display:flex;align-items:center;gap:16px;margin-top:12px}
+  #muestra .flor{flex:none;width:130px;height:130px;display:grid;place-items:center;background:radial-gradient(circle,#c46c8a,#efabc0 62%);-webkit-mask:var(--flor) center/contain no-repeat;mask:var(--flor) center/contain no-repeat}
+  #muestra .flor img{height:100px;max-width:86px}
+  #muestra .flor img.redonda{width:80px;height:80px}
+  #muestra label{margin:0}
+  .ayuda{font-size:.88rem;font-weight:400}
+
+  #comboLista{list-style:none}
   #comboLista li{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
-  #comboLista .campos{grid-column:1 / -1;display:grid;grid-template-columns:1fr 100px;gap:10px}
+  #comboLista .campos{grid-column:1/-1;display:grid;grid-template-columns:1fr 100px;gap:10px}
   #comboLista label{margin:0;font-size:.85rem}
   #comboLista button{padding:4px 13px}
-  #comboLista .falta{color:#8b0020;font-weight:500}
-  #comboCuenta{margin-bottom:14px;font-weight:500;color:var(--vino)}
-  @media(max-width:700px){.filtros:has(select[hidden]){grid-template-columns:1fr}}
+  .falta{color:#8b0020;font-weight:500}
+  #comboCuenta{margin-top:8px;font-weight:500;color:var(--vino)}
+
+  #aviso:not(:empty){position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100% - 32px);padding:12px 24px;border-radius:22px;background:var(--vino);color:var(--claro);font-weight:500;text-align:center;box-shadow:0 12px 28px rgba(47,22,33,.45)}
+  @media(max-width:560px){
+    .marca b{font-size:1.4rem}.acceso .boton{display:none}.caja{padding:20px 16px;border-radius:26px}
+    .doble{grid-template-columns:1fr}.lista{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tinta" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .31  0 0 0 0 .11  0 0 0 0 .2  -2 0 0 0 1.9"/></filter></svg>
 <header>
   <div class="wrap fila">
-    <div><small>P.M Natural</small><h1>Panel de administración</h1></div>
-    <button type="button" id="salir" class="borde" hidden>Cerrar sesión</button>
+    <div class="marca"><span><img src="logo.jpg" alt=""></span><b>P.M Natural<small>Panel</small></b></div>
+    <div class="acceso"><a class="boton borde" href="./" target="_blank" rel="noopener">Ver la tienda</a><button type="button" id="salir" class="borde" hidden>Cerrar sesión</button></div>
   </div>
 </header>
 <main class="wrap">
   <p id="aviso" role="status"></p>
 
   <form id="entrar" class="caja" hidden>
+    <img src="logo.jpg" alt="P.M Natural">
     <label>Correo<input id="correo" type="email" autocomplete="username" required></label>
     <label>Contraseña<input id="clave" type="password" autocomplete="current-password" required></label>
     <button>Entrar</button>
@@ -124,50 +117,47 @@
     </nav>
 
     <section id="vista-productos">
-    <form id="ficha" class="caja">
-      <h2 id="titulo">Nuevo producto</h2>
-      <label>Nombre<input id="nombre" required maxlength="80"></label>
-      <label>Categoría<select id="tipo"><option>Champú</option><option>Acondicionador</option><option>Tratamiento</option><option>Aceite</option></select></label>
-      <label>Precio (RD$)<input id="precio" type="text" inputmode="decimal" placeholder="Ej: 1,200.00" required></label>
-      <label>Descripción<textarea id="descripcion" rows="2" maxlength="200"></textarea></label>
-      <label>Ingredientes (se ven en “Ver detalle”)<textarea id="ingredientes" rows="3" maxlength="1000"></textarea></label>
-      <label>Beneficios (uno por línea)<textarea id="beneficios" rows="6" maxlength="1000"></textarea></label>
-      <label>Modo de uso<textarea id="modo_uso" rows="3" maxlength="1000"></textarea></label>
-      <label>Foto (JPG, PNG o WebP, máximo 3 MB)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
-      <label class="casilla"><input id="activo" type="checkbox" checked> Visible en la tienda</label>
-      <div class="fila">
-        <button id="guardar">Guardar producto</button>
-        <button type="button" id="cancelar" class="borde">Limpiar</button>
+      <div id="todosProductos">
+        <div class="fila barra"><input id="buscar" type="search" placeholder="Buscar producto" aria-label="Buscar producto"><button type="button" id="nuevo">+ Nuevo producto</button></div>
+        <div id="lista" class="lista"></div>
       </div>
-    </form>
-
-    <div class="caja">
-      <h2>Tus productos</h2>
-      <div id="lista"></div>
-    </div>
+      <form id="ficha" class="caja ficha" hidden>
+        <h2 id="titulo">Nuevo producto</h2>
+        <label>Nombre<input id="nombre" required maxlength="80"></label>
+        <div class="doble">
+          <label>Categoría<select id="tipo"><option>Champú</option><option>Acondicionador</option><option>Tratamiento</option><option>Aceite</option></select></label>
+          <label>Precio (RD$)<input id="precio" type="text" inputmode="decimal" placeholder="Ej: 1,200.00" required></label>
+        </div>
+        <label>Descripción corta<textarea id="descripcion" rows="2" maxlength="200"></textarea></label>
+        <label>Ingredientes<textarea id="ingredientes" rows="3" maxlength="1000"></textarea></label>
+        <label>Beneficios (uno por línea)<textarea id="beneficios" rows="6" maxlength="1000"></textarea></label>
+        <label>Modo de uso<textarea id="modo_uso" rows="3" maxlength="1000"></textarea></label>
+        <label>Foto<input id="foto" type="file" accept="image/*"></label>
+        <div id="muestra" hidden><div class="flor"><img alt="Así se verá la foto"></div>
+          <div><label class="casilla"><input id="recortar" type="checkbox"> Quitar el fondo blanco</label><p class="ayuda">Así se verá en la tienda. Si el recorte se come parte del frasco, desmárcalo.</p></div></div>
+        <label class="casilla"><input id="activo" type="checkbox" checked> Visible en la tienda</label>
+        <div class="fila final"><button id="guardar">Guardar producto</button><button type="button" id="cancelar" class="borde">Volver sin guardar</button></div>
+      </form>
     </section>
 
     <section id="vista-combo" hidden>
-    <form id="fichaCombo" class="caja">
-      <h2 id="tituloCombo">Nuevo combo</h2>
-      <label class="casilla"><input id="comboActivo" type="checkbox" checked> Visible en la tienda</label>
-      <label>Texto pequeño de arriba<input id="comboEtiqueta" maxlength="60" placeholder="Ej: Tu rutina en seis pasos"></label>
-      <label>Título<input id="comboTitulo" maxlength="60" required></label>
-      <h3>Productos del combo</h3>
-      <ol id="comboLista"></ol>
-      <label>Añadir un producto<select id="comboNuevo"></select></label>
-      <label>Precio de oferta (RD$) · déjalo vacío si no hay oferta<input id="comboPrecio" type="text" inputmode="decimal" placeholder="Ej: 1,500.00"></label>
-      <p id="comboCuenta"></p>
-      <label>Texto del botón<input id="comboBoton" maxlength="30" value="Agregar el combo" required></label>
-      <div class="fila">
-        <button id="guardarCombo">Guardar combo</button>
-        <button type="button" id="limpiarCombo" class="borde">Limpiar</button>
+      <div id="todosCombos">
+        <div class="fila barra"><h2>Tus combos</h2><button type="button" id="nuevoCombo">+ Nuevo combo</button></div>
+        <div id="listaCombos" class="lista"></div>
       </div>
-    </form>
-    <div class="caja">
-      <h2>Tus combos</h2>
-      <div id="listaCombos"></div>
-    </div>
+      <form id="fichaCombo" class="caja ficha" hidden>
+        <h2 id="tituloCombo">Nuevo combo</h2>
+        <label>Título<input id="comboTitulo" maxlength="60" required placeholder="Ej: Llévate el combo completo"></label>
+        <label>Texto pequeño de arriba<input id="comboEtiqueta" maxlength="60" placeholder="Ej: Tu rutina en seis pasos"></label>
+        <h3 style="margin-top:20px">Productos del combo</h3>
+        <ol id="comboLista"></ol>
+        <label>Añadir un producto<select id="comboNuevo"></select></label>
+        <label>Precio de oferta (RD$) · déjalo vacío si no hay oferta<input id="comboPrecio" type="text" inputmode="decimal" placeholder="Ej: 1,500.00"></label>
+        <p id="comboCuenta"></p>
+        <label>Texto del botón<input id="comboBoton" maxlength="30" value="Agregar el combo" required></label>
+        <label class="casilla"><input id="comboActivo" type="checkbox" checked> Visible en la tienda</label>
+        <div class="fila final"><button id="guardarCombo">Guardar combo</button><button type="button" id="limpiarCombo" class="borde">Volver sin guardar</button></div>
+      </form>
     </section>
   </div>
 </main>
@@ -176,44 +166,6 @@
 <script>
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-let token = sessionStorage.getItem("pm_token");
-let productos = [];
-let editando = null;
-
-const aviso = t => $("aviso").textContent = t;
-
-async function api(ruta, opciones = {}){
-  const headers = {apikey: SUPABASE_KEY, ...opciones.headers};
-  if (token) headers.Authorization = "Bearer " + token;
-  const r = await fetch(SUPABASE_URL + ruta, {...opciones, headers});
-  if (r.status === 401 && token){ cerrarSesion(); throw new Error("Tu sesión venció. Entra de nuevo."); }
-  const datos = await r.json().catch(() => null);
-  if (!r.ok) throw new Error(datos?.msg || datos?.message || datos?.error_description || "Error " + r.status);
-  return datos;
-}
-const enJson = (method, cuerpo) => ({method, headers: {"Content-Type": "application/json", Prefer: "return=representation"}, body: JSON.stringify(cuerpo)});
-
-function mostrar(){
-  $("salir").hidden = !token;
-  $("entrar").hidden = !!token;
-  $("panel").hidden = !token;
-}
-function cerrarSesion(){ token = null; sessionStorage.removeItem("pm_token"); mostrar(); }
-
-async function cargar(){
-  if (!await api("/rest/v1/rpc/es_admin", enJson("POST", {}))){
-    cerrarSesion();
-    throw new Error("Esta cuenta no tiene permiso de administrador.");
-  }
-  productos = await api("/rest/v1/productos?select=*&order=id");
-  await cargarCombos();
-  $("lista").innerHTML = productos.map(p => `
-    <div class="producto fila">
-      <div>${p.foto_url ? `<img src="${esc(p.foto_url)}" alt="">` : ""}<strong>${esc(p.nombre)}</strong> · ${dinero(p.precio)} · ${esc(p.tipo)}${p.activo ? "" : " · (oculto)"}</div>
-      <div><button type="button" data-editar="${p.id}">Editar</button> <button type="button" class="borde" data-borrar="${p.id}">Eliminar</button></div>
-    </div>`).join("") || "<p>Todavía no hay productos.</p>";
-}
-
 const miles = n => Number(n).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const dinero = n => "RD$" + miles(n);
 // acepta 1200, 1,200 o 1,200.50; devuelve null si no se entiende (p. ej. "12,50")
@@ -221,120 +173,192 @@ function leerPrecio(texto){
   const t = texto.replace(/RD\$|\s/gi, "");
   return /^(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/.test(t) ? Number(t.replaceAll(",", "")) : null;
 }
-$("precio").addEventListener("blur", () => {
-  const n = leerPrecio($("precio").value);
-  if (n !== null) $("precio").value = miles(n);
-});
+let reloj;
+function aviso(t, fijo){ clearTimeout(reloj); $("aviso").textContent = t; if (t && !fijo) reloj = setTimeout(() => $("aviso").textContent = "", 6000); }
+
+// ----- Sesión -----
+let token = sessionStorage.getItem("pm_token"), renovar = sessionStorage.getItem("pm_renovar");
+function guardarSesion(s){
+  token = s?.access_token ?? null; renovar = s?.refresh_token ?? null;
+  for (const [k, v] of [["pm_token", token], ["pm_renovar", renovar]]) v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k);
+}
+async function api(ruta, opciones = {}, repetida){
+  const headers = {apikey: SUPABASE_KEY, ...opciones.headers};
+  if (token) headers.Authorization = "Bearer " + token;
+  let r;
+  try { r = await fetch(SUPABASE_URL + ruta, {...opciones, headers}); } catch { throw new Error("No hay conexión. Revisa tu internet e inténtalo otra vez."); }
+  if (r.status === 401 && token){
+    // la sesión dura una hora: se renueva sola para no perder lo que se está escribiendo
+    if (!repetida && renovar){
+      const s = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {method: "POST", headers: {apikey: SUPABASE_KEY, "Content-Type": "application/json"}, body: JSON.stringify({refresh_token: renovar})}).catch(() => null);
+      if (s?.ok){ guardarSesion(await s.json()); return api(ruta, opciones, true); }
+    }
+    guardarSesion(null); mostrar(); throw new Error("Tu sesión venció. Entra de nuevo.");
+  }
+  const datos = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(datos?.msg || datos?.message || datos?.error_description || "Error " + r.status);
+  return datos;
+}
+const enJson = (method, cuerpo) => ({method, headers: {"Content-Type": "application/json", Prefer: "return=representation"}, body: JSON.stringify(cuerpo)});
+const intentar = async (accion, boton) => { if (boton) boton.disabled = true; try { await accion(); } catch (e){ aviso(e.message); } if (boton) boton.disabled = false; };
+function mostrar(){ $("salir").hidden = !token; $("entrar").hidden = !!token; $("panel").hidden = !token; }
+
+async function cargar(){
+  if (!await api("/rest/v1/rpc/es_admin", enJson("POST", {}))){ guardarSesion(null); mostrar(); throw new Error("Esta cuenta no tiene permiso de administrador."); }
+  [productos, combos] = await Promise.all([api("/rest/v1/productos?select=*&order=id"), api("/rest/v1/combo?select=*&order=id")]);
+  pintarProductos(); pintarCombos(); pintarCombo();
+}
+$("entrar").addEventListener("submit", e => { e.preventDefault(); intentar(async () => {
+  aviso("Entrando…", true);
+  guardarSesion(null);
+  guardarSesion(await api("/auth/v1/token?grant_type=password", enJson("POST", {email: $("correo").value, password: $("clave").value})));
+  $("clave").value = "";
+  await cargar(); mostrar(); aviso("");
+}, e.submitter); });
+$("salir").addEventListener("click", () => { guardarSesion(null); mostrar(); aviso(""); });
 document.querySelector(".pestanas").addEventListener("click", e => {
   const vista = e.target.dataset.vista;
   if (!vista) return;
   for (const b of e.currentTarget.children) b.classList.toggle("borde", b !== e.target);
-  $("vista-productos").hidden = vista !== "productos";
-  $("vista-combo").hidden = vista !== "combo";
-  aviso("");
+  $("vista-productos").hidden = vista !== "productos"; $("vista-combo").hidden = vista !== "combo"; aviso("");
 });
+const abrirFicha = (ficha, lista, abierta) => { $(ficha).hidden = !abierta; $(lista).hidden = abierta; scrollTo({top: 0, behavior: "instant"}); };
 
-function limpiar(){
-  editando = null;
-  $("ficha").reset();
-  $("titulo").textContent = "Nuevo producto";
+// ----- Productos -----
+let productos = [], editando = null, fotoLista = null;
+// las fotos de la casa están en la carpeta productos; las recortadas desde el panel empiezan por "recorte-"
+function foto(p){
+  if (!p.foto_url) return "❀";
+  const propia = /^productos\/([\w-]+)\.(?:jpg|webp)$/.exec(p.foto_url), recorte = propia || p.foto_url.includes("/recorte-");
+  return `<img loading="lazy" src="${propia ? `productos/${propia[1]}.webp` : esc(p.foto_url)}" alt=""${recorte ? "" : ' class="redonda"'}>`;
 }
+function pintarProductos(){
+  const t = $("buscar").value.trim().toLowerCase(), v = productos.filter(p => (p.nombre + " " + p.tipo).toLowerCase().includes(t));
+  $("lista").innerHTML = v.map(p => `
+    <article class="tarjeta${p.activo ? "" : " oculta"}">
+      <div class="flor">${foto(p)}</div>
+      <h3>${esc(p.nombre)}</h3>
+      <p>${esc(p.tipo)}<br><b>${Number(p.precio) ? dinero(p.precio) : "Sin precio"}</b>${p.activo ? "" : ' <span class="nota">Oculto</span>'}</p>
+      <div class="botones"><button type="button" data-editar="${p.id}">Editar</button><button type="button" class="borde" data-ver="${p.id}">${p.activo ? "Ocultar" : "Mostrar"}</button><button type="button" class="borde" data-borrar="${p.id}">Eliminar</button></div>
+    </article>`).join("") || `<p>${productos.length ? "Ningún producto coincide." : "Todavía no hay productos."}</p>`;
+}
+$("buscar").addEventListener("input", pintarProductos);
+$("precio").addEventListener("blur", () => { const n = leerPrecio($("precio").value); if (n !== null) $("precio").value = miles(n); });
+function editarProducto(p){
+  $("ficha").reset(); editando = p?.id ?? null; fotoLista = null; $("muestra").hidden = true;
+  $("titulo").textContent = p ? "Editar producto" : "Nuevo producto";
+  if (p){
+    for (const c of ["nombre", "tipo", "descripcion", "ingredientes", "beneficios", "modo_uso"]) $(c).value = p[c] ?? "";
+    $("precio").value = miles(p.precio); $("activo").checked = p.activo;
+  }
+  abrirFicha("ficha", "todosProductos", true);
+}
+$("nuevo").addEventListener("click", () => editarProducto());
+$("cancelar").addEventListener("click", () => abrirFicha("ficha", "todosProductos", false));
 
-async function subirFoto(archivo){
-  if (archivo.size > 3 * 1024 * 1024) throw new Error("La foto pesa más de 3 MB.");
-  const ruta = `${crypto.randomUUID()}.${archivo.type.split("/")[1]}`;
-  await api("/storage/v1/object/fotos/" + ruta, {method: "POST", headers: {"Content-Type": archivo.type}, body: archivo});
+// La foto se achica antes de subirla (carga rápido en la tienda) y, si tiene fondo blanco, se recorta
+async function prepararFoto(){
+  const archivo = $("foto").files[0];
+  if (!archivo) return;
+  const im = await createImageBitmap(archivo).catch(() => { throw new Error("No se pudo abrir esa foto. Prueba con otra en JPG o PNG."); });
+  const e = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+  c.width = Math.round(im.width * e); c.height = Math.round(im.height * e);
+  const x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(im, 0, 0, c.width, c.height);
+  fotoLista = {lienzo: c, original: x.getImageData(0, 0, c.width, c.height)};
+  const {data: d} = fotoLista.original, w = c.width, h = c.height; let blancos = 0, borde = 0;
+  for (let k = 0; k < w * h; k++) if (k < w || k >= w * (h - 1) || k % w === 0 || k % w === w - 1){ borde++; if (d[k * 4 + 3] < 10 || Math.min(d[k * 4], d[k * 4 + 1], d[k * 4 + 2]) > 236) blancos++; }
+  $("recortar").checked = blancos / borde > .85;
+  await mostrarFoto();
+}
+function recortarFondo({width: w, height: h, data}){
+  // borra lo blanco que toca las orillas, sin entrar en el producto
+  const d = new Uint8ClampedArray(data), visto = new Uint8Array(w * h), cola = [];
+  const claro = k => d[k * 4 + 3] < 10 || Math.min(d[k * 4], d[k * 4 + 1], d[k * 4 + 2]) > 243;
+  const mirar = k => { if (!visto[k] && claro(k)){ visto[k] = 1; cola.push(k); } };
+  for (let x = 0; x < w; x++){ mirar(x); mirar((h - 1) * w + x); } for (let y = 0; y < h; y++){ mirar(y * w); mirar(y * w + w - 1); }
+  while (cola.length){ const k = cola.pop(), x = k % w; if (x) mirar(k - 1); if (x < w - 1) mirar(k + 1); if (k >= w) mirar(k - w); if (k < w * (h - 1)) mirar(k + w); }
+  let x0 = w, x1 = 0, y0 = h, y1 = 0;
+  for (let k = 0; k < w * h; k++){
+    const x = k % w, y = (k - x) / w;
+    if (visto[k]) d[k * 4 + 3] = 0;
+    else {
+      if ((x && visto[k - 1]) || (x < w - 1 && visto[k + 1]) || (y && visto[k - w]) || (y < h - 1 && visto[k + w])) d[k * 4 + 3] = 140;      // orilla suave
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+  }
+  return x1 > x0 && y1 > y0 ? {foto: new ImageData(d, w, h), x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1} : null;
+}
+async function mostrarFoto(){
+  const {original: o} = fotoLista, r = $("recortar").checked ? recortarFondo(o) : null, c = fotoLista.lienzo;
+  c.width = r ? r.w : o.width; c.height = r ? r.h : o.height;
+  c.getContext("2d").putImageData(r ? r.foto : o, r ? -r.x : 0, r ? -r.y : 0);
+  const salida = (tipo, q) => new Promise(s => c.toBlob(s, tipo, q));
+  let blob = await salida("image/webp", .86);
+  if (blob?.type !== "image/webp") blob = await salida(r ? "image/png" : "image/jpeg", .86);       // algunos iPhone no crean WebP
+  fotoLista.blob = blob; fotoLista.recorte = !!r;
+  const im = $("muestra").querySelector("img"); URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(blob); im.classList.toggle("redonda", !r);
+  $("muestra").hidden = false;
+}
+$("foto").addEventListener("change", () => intentar(prepararFoto));
+$("recortar").addEventListener("change", () => intentar(mostrarFoto));
+async function subirFoto({blob, recorte}){
+  if (blob.size > 3 * 1024 * 1024) throw new Error("La foto pesa demasiado. Prueba con otra.");
+  const ruta = `${recorte ? "recorte-" : ""}${crypto.randomUUID()}.${blob.type.split("/")[1]}`;
+  await api("/storage/v1/object/fotos/" + ruta, {method: "POST", headers: {"Content-Type": blob.type, "Cache-Control": "max-age=31536000"}, body: blob});
   return `${SUPABASE_URL}/storage/v1/object/public/fotos/${ruta}`;
 }
-
-$("entrar").addEventListener("submit", async e => {
-  e.preventDefault();
-  try {
-    aviso("Entrando…");
-    const s = await api("/auth/v1/token?grant_type=password", enJson("POST", {email: $("correo").value, password: $("clave").value}));
-    token = s.access_token;
-    sessionStorage.setItem("pm_token", token);
-    $("clave").value = "";
-    await cargar();
-    mostrar(); aviso("");
-  } catch (err){ aviso(err.message); }
-});
-
-$("ficha").addEventListener("submit", async e => {
-  e.preventDefault();
-  $("guardar").disabled = true;
-  try {
-    aviso("Guardando…");
-    const datos = {
-      nombre: $("nombre").value.trim(), tipo: $("tipo").value, precio: leerPrecio($("precio").value),
-      descripcion: $("descripcion").value.trim(), ingredientes: $("ingredientes").value.trim(),
-      beneficios: $("beneficios").value.split("\n").map(l => l.trim()).filter(Boolean).join("\n"), modo_uso: $("modo_uso").value.trim(), activo: $("activo").checked
-    };
-    if (datos.precio === null) throw new Error("Revisa el precio: escríbelo así, 1200 o 1,200.50.");
-    if ($("foto").files[0]) datos.foto_url = await subirFoto($("foto").files[0]);
-    const filas = editando
-      ? await api("/rest/v1/productos?id=eq." + editando, enJson("PATCH", datos))
-      : await api("/rest/v1/productos", enJson("POST", datos));
-    if (!filas.length) throw new Error("No se guardó: revisa que tu cuenta sea administradora.");
-    limpiar(); await cargar(); aviso("Producto guardado.");
-  } catch (err){ aviso(err.message); }
-  $("guardar").disabled = false;
-});
-
-$("lista").addEventListener("click", async e => {
-  const {editar, borrar} = e.target.dataset;
-  const p = productos.find(x => x.id == (editar || borrar));
+$("ficha").addEventListener("submit", e => { e.preventDefault(); intentar(async () => {
+  const datos = {
+    nombre: $("nombre").value.trim(), tipo: $("tipo").value, precio: leerPrecio($("precio").value), descripcion: $("descripcion").value.trim(),
+    ingredientes: $("ingredientes").value.trim(), beneficios: $("beneficios").value.split("\n").map(l => l.trim()).filter(Boolean).join("\n"),
+    modo_uso: $("modo_uso").value.trim(), activo: $("activo").checked
+  };
+  if (!datos.nombre) throw new Error("Escribe el nombre del producto.");
+  if (datos.precio === null) throw new Error("Revisa el precio: escríbelo así, 1200 o 1,200.50.");
+  aviso("Guardando…", true);
+  if (fotoLista?.blob) datos.foto_url = await subirFoto(fotoLista);
+  const filas = editando ? await api("/rest/v1/productos?id=eq." + editando, enJson("PATCH", datos)) : await api("/rest/v1/productos", enJson("POST", datos));
+  if (!filas.length) throw new Error("No se guardó: revisa que tu cuenta sea administradora.");
+  await cargar(); abrirFicha("ficha", "todosProductos", false); aviso("Producto guardado.");
+}, $("guardar")); });
+$("lista").addEventListener("click", e => {
+  const {editar, ver, borrar} = e.target.dataset, p = productos.find(x => x.id == (editar || ver || borrar));
   if (!p) return;
-  if (editar){
-    limpiar(); editando = p.id;
-    $("titulo").textContent = "Editando: " + p.nombre;
-    for (const c of ["nombre", "tipo", "descripcion", "ingredientes", "beneficios", "modo_uso"]) $(c).value = p[c];
-    $("precio").value = miles(p.precio);
-    $("activo").checked = p.activo;
-    $("ficha").scrollIntoView({behavior: "smooth"});
-  } else if (confirm(`¿Eliminar "${p.nombre}"? No se puede deshacer.`)){
-    try {
-      await api("/rest/v1/productos?id=eq." + p.id, {method: "DELETE"});
-      if (editando === p.id) limpiar();
-      await cargar(); aviso("Producto eliminado.");
-    } catch (err){ aviso(err.message); }
-  }
+  if (editar) return editarProducto(p);
+  const usado = combos.filter(c => c.productos.some(x => x.id === p.id)).map(c => c.titulo);
+  if (borrar && !confirm(`¿Eliminar "${p.nombre}"? No se puede deshacer.${usado.length ? `\n\nEstá en: ${usado.join(", ")}. Saldrá de ahí y su oferta dejará de aplicarse.` : ""}`)) return;
+  intentar(async () => {
+    if (borrar) await api("/rest/v1/productos?id=eq." + p.id, {method: "DELETE"});
+    else await api("/rest/v1/productos?id=eq." + p.id, enJson("PATCH", {activo: !p.activo}));
+    await cargar(); aviso(borrar ? "Producto eliminado." : p.activo ? "Producto oculto en la tienda." : "Producto visible en la tienda.");
+  }, e.target);
 });
-
 
 // ----- Combos -----
 let combos = [], editandoCombo = null;
 let combo = [];        // productos del combo que se está escribiendo
-async function cargarCombos(){
-  combos = await api("/rest/v1/combo?select=*&order=id");
+const delCombo = c => productos.find(p => p.id === c.id);
+const sumaCombo = (lista = combo) => lista.reduce((s, c) => s + Number(delCombo(c)?.precio || 0) * (c.cantidad || 1), 0);
+function pintarCombos(){
   $("listaCombos").innerHTML = combos.map(c => `
-    <div class="producto fila">
-      <div><strong>${esc(c.titulo)}</strong> · ${c.productos.length} ${c.productos.length === 1 ? "producto" : "productos"} · ${c.precio_oferta === null ? "sin oferta" : "oferta " + dinero(c.precio_oferta)}${c.activo ? "" : " · (oculto)"}</div>
-      <div><button type="button" data-editar="${c.id}">Editar</button> <button type="button" class="borde" data-borrar="${c.id}">Eliminar</button></div>
-    </div>`).join("") || "<p>Todavía no hay combos.</p>";
-  pintarCombo();
-}
-function limpiarCombo(){
-  editandoCombo = null; combo = [];
-  $("fichaCombo").reset();
-  $("tituloCombo").textContent = "Nuevo combo";
-  pintarCombo();
+    <article class="tarjeta${c.activo ? "" : " oculta"}">
+      <h3>${esc(c.titulo)}</h3>
+      <p>${c.productos.map(x => esc(delCombo(x)?.nombre || "Producto eliminado")).join(" · ") || "Sin productos"}<br><b>${c.precio_oferta === null ? dinero(sumaCombo(c.productos)) + " · sin oferta" : `Oferta ${dinero(c.precio_oferta)}`}</b>${c.activo ? "" : ' <span class="nota">Oculto</span>'}</p>
+      <div class="botones"><button type="button" data-editar="${c.id}">Editar</button><button type="button" class="borde" data-ver="${c.id}">${c.activo ? "Ocultar" : "Mostrar"}</button><button type="button" class="borde" data-borrar="${c.id}">Eliminar</button></div>
+    </article>`).join("") || "<p>Todavía no hay combos.</p>";
 }
 function editarCombo(c){
-  editandoCombo = c.id;
-  combo = c.productos.map(p => ({id: p.id, cantidad: p.cantidad || 1, nota: p.nota || ""}));
-  $("tituloCombo").textContent = "Editando: " + c.titulo;
-  $("comboActivo").checked = c.activo;
-  $("comboEtiqueta").value = c.etiqueta;
-  $("comboTitulo").value = c.titulo;
-  $("comboBoton").value = c.boton;
-  $("comboPrecio").value = c.precio_oferta === null ? "" : miles(c.precio_oferta);
-  pintarCombo();
-  $("fichaCombo").scrollIntoView({behavior: "smooth"});
+  $("fichaCombo").reset(); editandoCombo = c?.id ?? null;
+  combo = (c?.productos ?? []).map(p => ({id: p.id, cantidad: p.cantidad || 1, nota: p.nota || ""}));
+  $("tituloCombo").textContent = c ? "Editar combo" : "Nuevo combo";
+  if (c){
+    $("comboActivo").checked = c.activo; $("comboEtiqueta").value = c.etiqueta; $("comboTitulo").value = c.titulo; $("comboBoton").value = c.boton;
+    $("comboPrecio").value = c.precio_oferta === null ? "" : miles(c.precio_oferta);
+  }
+  pintarCombo(); abrirFicha("fichaCombo", "todosCombos", true);
 }
-const delCombo = c => productos.find(p => p.id === c.id);
-const sumaCombo = () => combo.reduce((s, c) => s + Number(delCombo(c)?.precio || 0) * c.cantidad, 0);
-
+$("nuevoCombo").addEventListener("click", () => editarCombo());
+$("limpiarCombo").addEventListener("click", () => abrirFicha("fichaCombo", "todosCombos", false));
 function pintarCombo(){
   $("comboLista").innerHTML = combo.map((c, i) => {
     const p = delCombo(c), falta = !p ? "Este producto ya no existe: quítalo." : !p.activo ? "Está oculto en la tienda: no saldrá en el combo." : !Number(p.precio) ? "No tiene precio: la oferta no se aplicará." : "";
@@ -376,48 +400,36 @@ $("comboNuevo").addEventListener("change", e => {
 });
 $("comboPrecio").addEventListener("input", contarCombo);
 $("comboPrecio").addEventListener("blur", () => { const n = leerPrecio($("comboPrecio").value); if (n !== null) $("comboPrecio").value = miles(n); });
-$("limpiarCombo").addEventListener("click", limpiarCombo);
-$("listaCombos").addEventListener("click", async e => {
-  const {editar, borrar} = e.target.dataset, c = combos.find(x => x.id == (editar || borrar));
+$("fichaCombo").addEventListener("submit", e => { e.preventDefault(); intentar(async () => {
+  const texto = $("comboPrecio").value.trim(), oferta = texto ? leerPrecio(texto) : null;
+  if (!$("comboTitulo").value.trim() || !$("comboBoton").value.trim()) throw new Error("Escribe el título y el texto del botón.");
+  if (!combo.length) throw new Error("Añade al menos un producto al combo.");
+  if (combo.some(c => !delCombo(c))) throw new Error("Quita del combo el producto que ya no existe.");
+  if (texto && !oferta) throw new Error("Revisa el precio de oferta: escríbelo así, 1500 o 1,500.00.");
+  if (oferta && oferta >= sumaCombo()) throw new Error(`La oferta tiene que ser menor que ${dinero(sumaCombo())}, lo que suman los productos.`);
+  aviso("Guardando…", true);
+  const datos = {
+    activo: $("comboActivo").checked, etiqueta: $("comboEtiqueta").value.trim(), titulo: $("comboTitulo").value.trim(), boton: $("comboBoton").value.trim(),
+    precio_oferta: oferta, productos: combo.map(c => ({id: c.id, cantidad: c.cantidad, nota: c.nota.trim()}))
+  };
+  const filas = editandoCombo ? await api("/rest/v1/combo?id=eq." + editandoCombo, enJson("PATCH", datos)) : await api("/rest/v1/combo", enJson("POST", datos));
+  if (!filas.length) throw new Error("No se guardó: revisa que tu cuenta sea administradora.");
+  await cargar(); abrirFicha("fichaCombo", "todosCombos", false); aviso("Combo guardado.");
+}, $("guardarCombo")); });
+$("listaCombos").addEventListener("click", e => {
+  const {editar, ver, borrar} = e.target.dataset, c = combos.find(x => x.id == (editar || ver || borrar));
   if (!c) return;
   if (editar) return editarCombo(c);
-  if (!confirm(`¿Eliminar el combo "${c.titulo}"? No se puede deshacer. Los productos no se borran.`)) return;
-  try {
-    await api("/rest/v1/combo?id=eq." + c.id, {method: "DELETE"});
-    if (editandoCombo === c.id) limpiarCombo();
-    await cargarCombos(); aviso("Combo eliminado.");
-  } catch (err){ aviso(err.message); }
+  if (borrar && !confirm(`¿Eliminar el combo "${c.titulo}"? No se puede deshacer. Los productos no se borran.`)) return;
+  intentar(async () => {
+    if (borrar) await api("/rest/v1/combo?id=eq." + c.id, {method: "DELETE"});
+    else await api("/rest/v1/combo?id=eq." + c.id, enJson("PATCH", {activo: !c.activo}));
+    await cargar(); aviso(borrar ? "Combo eliminado." : c.activo ? "Combo oculto en la tienda." : "Combo visible en la tienda.");
+  }, e.target);
 });
 
-$("fichaCombo").addEventListener("submit", async e => {
-  e.preventDefault();
-  $("guardarCombo").disabled = true;
-  try {
-    const texto = $("comboPrecio").value.trim(), oferta = texto ? leerPrecio(texto) : null;
-    if (texto && !oferta) throw new Error("Revisa el precio de oferta: escríbelo así, 1500 o 1,500.00.");
-    if (!combo.length) throw new Error("Añade al menos un producto al combo.");
-    if (combo.some(c => !delCombo(c))) throw new Error("Quita del combo el producto que ya no existe.");
-    if (oferta && combo.length && oferta >= sumaCombo()) throw new Error(`La oferta tiene que ser menor que ${dinero(sumaCombo())}, lo que suman los productos.`);
-    if (!$("comboTitulo").value.trim() || !$("comboBoton").value.trim()) throw new Error("Escribe el título y el texto del botón.");
-    aviso("Guardando…");
-    const datos = {
-      activo: $("comboActivo").checked, etiqueta: $("comboEtiqueta").value.trim(), titulo: $("comboTitulo").value.trim(), boton: $("comboBoton").value.trim(),
-      precio_oferta: oferta, productos: combo.map(c => ({id: c.id, cantidad: c.cantidad, nota: c.nota.trim()}))
-    };
-    const filas = editandoCombo
-      ? await api("/rest/v1/combo?id=eq." + editandoCombo, enJson("PATCH", datos))
-      : await api("/rest/v1/combo", enJson("POST", datos));
-    if (!filas.length) throw new Error("No se guardó: revisa que tu cuenta sea administradora.");
-    limpiarCombo(); await cargarCombos(); aviso("Combo guardado.");
-  } catch (err){ aviso(err.message); }
-  $("guardarCombo").disabled = false;
-});
-
-$("cancelar").addEventListener("click", limpiar);
-$("salir").addEventListener("click", () => { cerrarSesion(); aviso(""); });
-
-if (!SUPABASE_URL || !SUPABASE_KEY) aviso("Falta conectar Supabase: completa el archivo config.js.");
-else { mostrar(); if (token) cargar().catch(err => aviso(err.message)); }
+if (!SUPABASE_URL || !SUPABASE_KEY) aviso("Falta conectar Supabase: completa el archivo config.js.", true);
+else { mostrar(); if (token) intentar(cargar); }
 </script>
 </body>
 </html>
